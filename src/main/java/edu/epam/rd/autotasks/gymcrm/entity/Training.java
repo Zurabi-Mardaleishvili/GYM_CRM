@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
 import java.time.Duration;
-
 public class Training {
     // Relationship keys
     private Long traineeId;

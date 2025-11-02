@@ -1,14 +1,15 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
 
-public class Trainee extends User{
+public class Trainee{
     private String dateOfBirth;
     private String address;
+    User user;
 
-    public Trainee(Long userId, String firstName, String lastName, String username, String password, boolean isActive, String dateOfBirth, String address) {
-        super(userId, firstName, lastName, username, password, isActive);
+    public Trainee(User user, String dateOfBirth, String address) {
         this.dateOfBirth = dateOfBirth;
         this.address = address;
+        this.user=user;
     }
 
     public String getDateOfBirth() {
@@ -25,5 +26,13 @@ public class Trainee extends User{
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

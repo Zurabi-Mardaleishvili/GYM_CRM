@@ -1,11 +1,12 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
-public class Trainer extends User{
+public class Trainer {
     private String specialization;
+    User user;
 
-    public Trainer(Long userId, String firstName, String lastName, String username, String password, boolean isActive, String specialization) {
-        super(userId, firstName, lastName, username, password, isActive);
+    public Trainer(User user,String specialization) {
         this.specialization = specialization;
+        this.user=user;
     }
 
     public String getSpecialization() {
@@ -14,5 +15,13 @@ public class Trainer extends User{
 
     public void setSpecialization(String specialization) {
         this.specialization = specialization;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
