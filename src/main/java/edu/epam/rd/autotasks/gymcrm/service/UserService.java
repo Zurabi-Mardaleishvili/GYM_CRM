@@ -2,6 +2,7 @@ package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -10,6 +11,7 @@ import java.security.SecureRandom;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Slf4j
 @Service
 public class UserService {
     private PasswordEncoder passwordEncoder;
@@ -38,18 +40,24 @@ public class UserService {
 
     // utility methods
     public long generateTraineeId() {
-        return this.traineeIdCounter.getAndIncrement();
+        long id = this.traineeIdCounter.getAndIncrement();
+        log.info("Generated new Trainee ID: {}", id);
+        return id;
     }
 
     // utility methods
     public long generateTrainerId() {
-        return this.trainerIdCounter.getAndIncrement();
+        long id = this.trainerIdCounter.getAndIncrement();
+        log.info("Generated new Trainer ID: {}", id);
+        return id;
     }
 
     public boolean isUsernameTaken(String username) {
-        // checks if username is taken in either Trainer or Trainee storage
-        return this.traineeStorage.values().stream().anyMatch(t -> t.getUsername().equals(username)) ||
-                this.trainerStorage.values().stream().anyMatch(t -> t.getUsername().equals(username));
+        boolean taken = this.traineeStorage.values().stream().anyMatch(t -> t.getUsername().equals(username))
+                || this.trainerStorage.values().stream().anyMatch(t -> t.getUsername().equals(username));
+
+        log.debug("Checked if username '{}' is taken: {}", username, taken);
+        return taken;
         }
 
     public String generateUsername(String firstName, String lastName) {
@@ -62,7 +70,7 @@ public class UserService {
             username = base + counter;
             counter++;
         }
-
+        log.info("Generated unique username: {}", username);
         return username;
     }
 
@@ -75,7 +83,9 @@ public class UserService {
                 .mapToObj(allowedChars::charAt) // Convert indices to characters
                 .collect(StringBuilder::new, StringBuilder::append, StringBuilder::append).toString();
 
-        // encode password and return hashed password
-        return passwordEncoder.encode(rawPassword);
+        String hashedPassword = passwordEncoder.encode(rawPassword);
+        log.info("Generated and encoded password for new user");
+
+        return hashedPassword;
     }
 }

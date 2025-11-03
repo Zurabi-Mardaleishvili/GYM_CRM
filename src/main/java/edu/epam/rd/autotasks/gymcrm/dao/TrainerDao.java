@@ -1,6 +1,7 @@
 package edu.epam.rd.autotasks.gymcrm.dao;
 
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -12,6 +13,7 @@ import java.util.Optional;
  * It provides basic CRU operation in memory-storage represented by
  * a Map<Long, Trainer> trainerStorage field as injected bean.
  */
+@Slf4j
 @Repository
 public class TrainerDao {
     private Map<Long, Trainer> trainerStorage;
@@ -30,11 +32,13 @@ public class TrainerDao {
      * @throws IllegalArgumentException if Trainer object with same ID already exists
      */
     public Trainer saveTrainer(Trainer trainer) {
-        if (trainerStorage.containsKey(trainer.getUserId()))
+        if (trainerStorage.containsKey(trainer.getUserId())) {
+            log.warn("Failed to save trainer: ID {} already exists", trainer.getUserId());
             throw new IllegalArgumentException("Trainer with ID " + trainer.getUserId() + " already exists");
-
+        }
         trainerStorage.put(trainer.getUserId(), trainer);
-
+        log.info("Trainer saved: ID={}, Username={}, Specialization={}",
+                trainer.getUserId(), trainer.getUsername(), trainer.getSpecialization());
         return trainer;
     }
 
@@ -44,7 +48,13 @@ public class TrainerDao {
      * @return Optional<Trainer> - Optional with Trainer object if found, empty Optional otherwise
      */
     public Optional<Trainer> getTrainer(Long userId) {
-        return Optional.ofNullable(trainerStorage.get(userId));
+        Optional<Trainer> trainer = Optional.ofNullable(trainerStorage.get(userId));
+        if (trainer.isPresent()) {
+            log.info("Fetched trainer: ID={}, Username={}, Specialization={}", userId, trainer.get().getUsername(), trainer.get().getSpecialization());
+        } else {
+            log.warn("Trainer with ID {} not found", userId);
+        }
+        return trainer;
     }
 
     /*
@@ -53,10 +63,12 @@ public class TrainerDao {
      *
      */
     public Trainer updateTrainer(Trainer trainer) {
-        if (!trainerStorage.containsKey(trainer.getUserId()))
+        if (!trainerStorage.containsKey(trainer.getUserId())) {
+            log.warn("Failed to update trainer: ID {} does not exist", trainer.getUserId());
             throw new IllegalArgumentException("Trainer with ID " + trainer.getUserId() + " does not exist");
-
+        }
         trainerStorage.put(trainer.getUserId(), trainer);
+        log.info("Trainer updated: ID={}, New Specialization={}", trainer.getUserId(), trainer.getSpecialization());
         return trainer;
     }
 }
