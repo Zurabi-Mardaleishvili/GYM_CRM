@@ -17,6 +17,10 @@ public class User {
         this.isActive = isActive;
     }
 
+    public User(){
+
+    }
+
     public String getPassword() {
         return password;
     }

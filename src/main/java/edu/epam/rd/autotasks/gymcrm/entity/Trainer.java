@@ -1,12 +1,16 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
-public class Trainer {
+public class Trainer{
     private String specialization;
     User user;
 
     public Trainer(User user,String specialization) {
         this.specialization = specialization;
         this.user=user;
+    }
+
+    public Trainer(){
+
     }
 
     public String getSpecialization() {

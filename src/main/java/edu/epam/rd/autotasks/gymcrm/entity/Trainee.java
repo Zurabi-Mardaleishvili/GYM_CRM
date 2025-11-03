@@ -12,6 +12,10 @@ public class Trainee{
         this.user=user;
     }
 
+    public Trainee() {
+
+    }
+
     public String getDateOfBirth() {
         return dateOfBirth;
     }

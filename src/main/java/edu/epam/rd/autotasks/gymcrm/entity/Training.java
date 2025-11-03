@@ -21,6 +21,10 @@ public class Training {
         this.trainingDuration = trainingDuration;
     }
 
+    public Training(){
+
+    }
+
     public Long getTraineeId() {
         return traineeId;
     }
