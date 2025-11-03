@@ -10,10 +10,11 @@ import java.util.Optional;
 
 @Repository
 public class TrainingDao {
-    private final Map<String, Training> trainingStorage;
+    private Map<String, Training> trainingStorage;
 
+    //setter injection for trainingStorage
     @Autowired
-    public TrainingDao(Map<String, Training> trainingStorage) {
+    public void setTrainingStorage(Map<String, Training> trainingStorage) {
         this.trainingStorage = trainingStorage;
     }
 

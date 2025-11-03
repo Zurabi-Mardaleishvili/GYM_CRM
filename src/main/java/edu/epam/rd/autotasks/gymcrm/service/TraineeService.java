@@ -9,13 +9,18 @@ import java.util.Optional;
 
 @Service
 public class TraineeService {
-    private final UserService userService;
-    private final TraineeDao traineeDao;
+    private UserService userService;
+    private TraineeDao traineeDao;
+
+    // Setter injections (according to task requirements)
+    @Autowired
+    public void setUserService(UserService userService) {
+            this.userService = userService;
+    }
 
     @Autowired
-    public TraineeService(UserService userService, TraineeDao traineeDao) {
-        this.userService = userService;
-        this.traineeDao = traineeDao;
+    public void setTraineeDao(TraineeDao traineeDao) {
+            this.traineeDao = traineeDao;
     }
 
     public Trainee createTrainee(String firstName, String lastName, String dateOfBirth, String address) {

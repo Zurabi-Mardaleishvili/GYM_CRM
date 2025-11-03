@@ -11,10 +11,11 @@ import java.util.Optional;
 
 @Service
 public class TrainingService {
-    private final TrainingDao trainingDao;
+    private TrainingDao trainingDao;
 
+    //setter injection
     @Autowired
-    public TrainingService(TrainingDao trainingDao) {
+    public void setTrainingDao(TrainingDao trainingDao) {
         this.trainingDao = trainingDao;
     }
 
