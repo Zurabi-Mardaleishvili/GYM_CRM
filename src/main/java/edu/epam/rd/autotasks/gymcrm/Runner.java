@@ -21,6 +21,6 @@ public class Runner {
 
 
         // Search for trainee
-       gymFacade.getTrainee(trainee.getUser().getUserId());
+       gymFacade.getTrainee(trainee.getUserId());
     }
 }

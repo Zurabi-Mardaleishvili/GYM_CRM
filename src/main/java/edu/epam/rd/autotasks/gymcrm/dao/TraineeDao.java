@@ -1,8 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.dao;
 
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
-import edu.epam.rd.autotasks.gymcrm.entity.User;
-import edu.epam.rd.autotasks.gymcrm.storage.MemoryStorage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -11,22 +9,16 @@ import java.util.Optional;
 
 @Repository
 public class TraineeDao {
-    private final UserDao userDao;
     private final Map<Long, Trainee> traineeStorage;
 
     @Autowired
-    public TraineeDao(MemoryStorage memoryStorage, UserDao userDao) {
-        this.userDao = userDao;
-        this.traineeStorage = memoryStorage.getTraineeStorage();
+    public TraineeDao(Map<Long, Trainee> traineeStorage) {
+        this.traineeStorage = traineeStorage;
     }
 
-    public Trainee createTrainee(String firstName, String lastName, String dateOfBirth, String address) {
-        User user = userDao.createUser(firstName, lastName);
 
-        // create trainee object and store it in the map
-        Trainee trainee = new Trainee(user, dateOfBirth, address);
-
-        traineeStorage.put(user.getUserId(), trainee);
+    public Trainee saveTrainee(Trainee trainee) {
+        traineeStorage.put(trainee.getUserId(), trainee);
 
         return trainee;
     }
@@ -40,6 +32,6 @@ public class TraineeDao {
     }
 
     public Trainee updateTrainee(Trainee trainee) {
-        return traineeStorage.put(trainee.getUser().getUserId(), trainee);
+        return traineeStorage.put(trainee.getUserId(), trainee);
     }
 }

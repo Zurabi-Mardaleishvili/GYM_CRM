@@ -1,8 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.dao;
 
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
-import edu.epam.rd.autotasks.gymcrm.entity.User;
-import edu.epam.rd.autotasks.gymcrm.storage.MemoryStorage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -11,21 +9,15 @@ import java.util.Optional;
 
 @Repository
 public class TrainerDao {
-    private final UserDao userDao;
     private final Map<Long, Trainer> trainerStorage;
 
     @Autowired
-    public TrainerDao(MemoryStorage memoryStorage, UserDao userDao) {
-        this.userDao = userDao;
-        this.trainerStorage = memoryStorage.getTrainerStorage();
+    public TrainerDao(Map<Long, Trainer> trainerStorage) {
+        this.trainerStorage = trainerStorage;
     }
 
-    public Trainer createTrainer(String firstName, String lastName, String specialization) {
-        User user = userDao.createUser(firstName, lastName);
-
-        Trainer trainer = new Trainer(user, specialization);
-
-        trainerStorage.put(user.getUserId(), trainer);
+    public Trainer saveTrainer(Trainer trainer) {
+        trainerStorage.put(trainer.getUserId(), trainer);
 
         return trainer;
     }
@@ -35,6 +27,6 @@ public class TrainerDao {
     }
 
     public Trainer updateTrainer(Trainer trainer) {
-        return trainerStorage.put(trainer.getUser().getUserId(), trainer);
+        return trainerStorage.put(trainer.getUserId(), trainer);
     }
 }

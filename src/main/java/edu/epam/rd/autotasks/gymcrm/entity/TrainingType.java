@@ -7,6 +7,10 @@ public class TrainingType {
         this.trainingTypeName = trainingTypeName;
     }
 
+    public TrainingType(){
+
+    }
+
     public String getTrainingTypeName() {
         return trainingTypeName;
     }

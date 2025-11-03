@@ -1,4 +1,4 @@
-package edu.epam.rd.autotasks.gymcrm.config;
+package edu.epam.rd.autotasks.gymcrm.seed;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
@@ -49,22 +49,22 @@ public class StorageSeed {
             // Load trainees
             for (Trainee trainee : seedData.getTrainees()) {
                 Trainee createdTrainee = traineeService.createTrainee(
-                        trainee.getUser().getFirstName(),
-                        trainee.getUser().getLastName(),
+                        trainee.getFirstName(),
+                        trainee.getLastName(),
                         trainee.getDateOfBirth(),
                         trainee.getAddress()
                 );
-                logger.info("Seeded Trainee: " + createdTrainee.getUser().getUsername());
+                logger.info("Seeded Trainee: " + createdTrainee.getUsername());
             }
 
             // Load trainers
             for (Trainer trainer : seedData.getTrainers()) {
                 Trainer createdTrainer = trainerService.createTrainer(
-                        trainer.getUser().getFirstName(),
-                        trainer.getUser().getLastName(),
+                        trainer.getFirstName(),
+                        trainer.getLastName(),
                         trainer.getSpecialization()
                 );
-                logger.info("Seeded Trainer: " + createdTrainer.getUser().getUsername());
+                logger.info("Seeded Trainer: " + createdTrainer.getUsername());
             }
 
             // Load trainings

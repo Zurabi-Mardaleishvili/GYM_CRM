@@ -1,12 +1,12 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
-public class User {
+public abstract class User {
     private Long userId;
     private String firstName;
     private String lastName;
     private String username;
     private String password;
-    private boolean isActive;
+    private boolean isActive=true;
 
     public User(Long userId, String firstName, String lastName, String username, String password, boolean isActive) {
         this.userId = userId;

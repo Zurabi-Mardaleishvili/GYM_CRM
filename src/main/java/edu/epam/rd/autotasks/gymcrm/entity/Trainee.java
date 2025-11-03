@@ -1,15 +1,13 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
 
-public class Trainee{
+public class Trainee extends User{
     private String dateOfBirth;
     private String address;
-    User user;
 
-    public Trainee(User user, String dateOfBirth, String address) {
+    public Trainee(String dateOfBirth, String address) {
         this.dateOfBirth = dateOfBirth;
         this.address = address;
-        this.user=user;
     }
 
     public Trainee() {
@@ -30,13 +28,5 @@ public class Trainee{
 
     public void setAddress(String address) {
         this.address = address;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
     }
 }
