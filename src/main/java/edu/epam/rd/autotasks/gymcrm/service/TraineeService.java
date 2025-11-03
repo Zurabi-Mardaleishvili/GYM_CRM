@@ -19,18 +19,18 @@ public class TraineeService {
     }
 
     public Trainee createTrainee(String firstName, String lastName, String dateOfBirth, String address) {
-        Trainee trainee = new Trainee();
-        trainee.setDateOfBirth(dateOfBirth);
-        trainee.setAddress(address);
+        Trainee trainee = new Trainee(
+                userService.generateTraineeId(),
+                firstName,
+                lastName,
+                userService.generateUsername(firstName, lastName),
+                userService.generatePassword(),
+                dateOfBirth,
+                address
+        );
 
-        // User base fields
-        trainee.setUserId(userService.generateTraineeId());
-        trainee.setFirstName(firstName);
-        trainee.setLastName(lastName);
-        trainee.setUsername(userService.generateUsername(firstName, lastName));
-        trainee.setPassword(userService.generatePassword());
-
-        return traineeDao.saveTrainee(trainee);    }
+        return traineeDao.saveTrainee(trainee);
+    }
 
     public Optional<Trainee> getTrainee(Long userId) {
         return traineeDao.getTrainee(userId);
