@@ -1,5 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
+import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
 import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,7 +34,8 @@ class TrainerServiceTest {
     @Test
     void testCreateTrainer() {
         when(userService.generateTrainerId()).thenReturn(1L);
-        when(userService.generateUsername("John", "Doe")).thenReturn("John.Doe");
+        // Username uniqueness checks
+        when(trainerDao.existsByUsername("John.Doe")).thenReturn(false);
         when(userService.generatePassword()).thenReturn("securePass123");
 
         Trainer trainer = new Trainer(1L, "John", "Doe", "John.Doe", "securePass123", "Fitness");

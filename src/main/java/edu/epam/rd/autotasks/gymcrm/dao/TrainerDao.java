@@ -16,6 +16,7 @@ import java.util.Optional;
 @Slf4j
 @Repository
 public class TrainerDao {
+
     private Map<Long, Trainer> trainerStorage;
 
     // Setter injection for trainerStorage
@@ -70,5 +71,10 @@ public class TrainerDao {
         trainerStorage.put(trainer.getUserId(), trainer);
         log.info("Trainer updated: ID={}, New Specialization={}", trainer.getUserId(), trainer.getSpecialization());
         return trainer;
+    }
+
+    // Utility to check if a username exists among trainers
+    public boolean existsByUsername(String username) {
+        return trainerStorage.values().stream().anyMatch(t -> username.equals(t.getUsername()));
     }
 }

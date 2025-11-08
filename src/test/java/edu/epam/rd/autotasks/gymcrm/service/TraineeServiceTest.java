@@ -1,6 +1,7 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
+import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -8,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -33,13 +35,14 @@ class TraineeServiceTest {
     @Test
     void testCreateTrainee() {
         when(userService.generateTraineeId()).thenReturn(1L);
-        when(userService.generateUsername("John", "Doe")).thenReturn("John.Doe");
+        // Username uniqueness checks
+        when(traineeDao.existsByUsername("John.Doe")).thenReturn(false);
         when(userService.generatePassword()).thenReturn("randomPass123");
 
-        Trainee trainee = new Trainee(1L, "John", "Doe", "John.Doe", "randomPass123", "2000-01-15", "123 Main St");
+        Trainee trainee = new Trainee(1L, "John", "Doe", "John.Doe", "randomPass123", LocalDate.of(2000, 1,15), "123 Main St");
         when(traineeDao.saveTrainee(any(Trainee.class))).thenReturn(trainee);
 
-        Trainee createdTrainee = traineeService.createTrainee("John", "Doe", "2000-01-15", "123 Main St");
+        Trainee createdTrainee = traineeService.createTrainee("John", "Doe", LocalDate.of(2000, 1,15), "123 Main St");
 
         assertNotNull(createdTrainee);
         assertEquals("John.Doe", createdTrainee.getUsername());
@@ -52,7 +55,7 @@ class TraineeServiceTest {
     @Test
     void testGetTrainee() {
         Long traineeId = 1L;
-        Trainee trainee = new Trainee(traineeId, "Alice", "Smith", "Alice.Smith", "securePass", "1995-05-20", "456 Elm St");
+        Trainee trainee = new Trainee(traineeId, "Alice", "Smith", "Alice.Smith", "securePass", LocalDate.of(1995, 5,20), "456 Elm St");
         when(traineeDao.getTrainee(traineeId)).thenReturn(Optional.of(trainee));
 
         Optional<Trainee> foundTrainee = traineeService.getTrainee(traineeId);
@@ -91,7 +94,7 @@ class TraineeServiceTest {
 
     @Test
     void testUpdateTrainee() {
-        Trainee trainee = new Trainee(1L, "Mark", "Brown", "Mark.Brown", "newPass", "1998-03-10", "789 Oak St");
+        Trainee trainee = new Trainee(1L, "Mark", "Brown", "Mark.Brown", "newPass", LocalDate.of(1998, 3,10), "789 Oak St");
         when(traineeDao.updateTrainee(trainee)).thenReturn(trainee);
 
         Trainee updatedTrainee = traineeService.updateTrainee(trainee);

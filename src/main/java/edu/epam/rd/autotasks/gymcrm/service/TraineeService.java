@@ -1,17 +1,20 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
+import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Slf4j
 @Service
 public class TraineeService {
     private UserService userService;
+    @Autowired
     private TraineeDao traineeDao;
 
     // Setter injections (according to task requirements)
@@ -20,22 +23,24 @@ public class TraineeService {
             this.userService = userService;
     }
 
-    @Autowired
-    public void setTraineeDao(TraineeDao traineeDao) {
-            this.traineeDao = traineeDao;
-    }
 
-    public Trainee createTrainee(String firstName, String lastName, String dateOfBirth, String address) {
+    public Trainee createTrainee(String firstName, String lastName, LocalDate dateOfBirth, String address) {
         log.info("Creating new trainee: {} {}, Date of Birth={}, Address={}", firstName, lastName, dateOfBirth, address);
+        String username = generateUsername(firstName, lastName);
+        String password = userService.generatePassword();
+        long userId = userService.generateUserId();
+        long traineeId = userService.generateTraineeId();
         Trainee trainee = new Trainee(
-                userService.generateTraineeId(),
+                userId,
                 firstName,
                 lastName,
-                userService.generateUsername(firstName, lastName),
-                userService.generatePassword(),
+                username,
+                password,
                 dateOfBirth,
                 address
         );
+        // Assign distinct primary traineeId separate from userId (userId acts as FK)
+        trainee.setTraineeId(traineeId);
 
         Trainee savedTrainee = traineeDao.saveTrainee(trainee);
 
@@ -70,7 +75,7 @@ public class TraineeService {
         } else {
             log.warn("Failed to delete trainee: ID {} does not exist", userId);
         }
-
+        
         return deleted;
     }
 
@@ -84,5 +89,22 @@ public class TraineeService {
                 updatedTrainee.getUserId(), updatedTrainee.getAddress());
 
         return updatedTrainee;
+    }
+
+    // Move username uniqueness logic into service level using DAOs
+    private boolean isUsernameTaken(String username) {
+        return traineeDao.existsByUsername(username);
+    }
+
+    private String generateUsername(String firstName, String lastName) {
+        String base = firstName + "." + lastName;
+        String username = base;
+        int counter = 1;
+        while (isUsernameTaken(username)) {
+            username = base + counter;
+            counter++;
+        }
+        log.info("Generated unique username for trainee: {}", username);
+        return username;
     }
 }

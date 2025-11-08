@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -40,21 +41,21 @@ class FacadeTest {
 
     @Test
     void testCreateTrainee() {
-        Trainee trainee = new Trainee(1L, "John", "Doe", "John.Doe", "securePass", "2000-02-15", "123 Main St");
-        when(traineeService.createTrainee("John", "Doe", "2000-02-15", "123 Main St")).thenReturn(trainee);
+        Trainee trainee = new Trainee(1L, "John", "Doe", "John.Doe", "securePass", LocalDate.of(2000,2,15), "123 Main St");
+        when(traineeService.createTrainee("John", "Doe", LocalDate.of(2000,2,15), "123 Main St")).thenReturn(trainee);
 
-        Trainee createdTrainee = gymFacade.createTrainee("John", "Doe", "2000-02-15", "123 Main St");
+        Trainee createdTrainee = gymFacade.createTrainee("John", "Doe", LocalDate.of(2000,2,15), "123 Main St");
 
         assertNotNull(createdTrainee);
         assertEquals("John.Doe", createdTrainee.getUsername());
 
-        verify(traineeService, times(1)).createTrainee("John", "Doe", "2000-02-15", "123 Main St");
+        verify(traineeService, times(1)).createTrainee("John", "Doe", LocalDate.of(2000,2,15), "123 Main St");
     }
 
     @Test
     void testGetTrainee() {
         Long traineeId = 1L;
-        Trainee trainee = new Trainee(traineeId, "Alice", "Smith", "Alice.Smith", "randomPass", "1998-05-10", "456 Elm St");
+        Trainee trainee = new Trainee(traineeId, "Alice", "Smith", "Alice.Smith", "randomPass", LocalDate.of(1998,5,10), "456 Elm St");
         when(traineeService.getTrainee(traineeId)).thenReturn(Optional.of(trainee));
 
         Optional<Trainee> foundTrainee = gymFacade.getTrainee(traineeId);
@@ -79,7 +80,7 @@ class FacadeTest {
 
     @Test
     void testUpdateTrainee() {
-        Trainee trainee = new Trainee(1L, "Mark", "Brown", "Mark.Brown", "newPass", "1997-03-10", "789 Oak St");
+        Trainee trainee = new Trainee(1L, "Mark", "Brown", "Mark.Brown", "newPass", LocalDate.of(1997,3,10), "789 Oak St");
         when(traineeService.updateTrainee(trainee)).thenReturn(trainee);
 
         Trainee updatedTrainee = gymFacade.updateTrainee(trainee);
@@ -136,7 +137,7 @@ class FacadeTest {
         Long trainerId = 2L;
         String trainingName = "Weight Training";
         TrainingType trainingType = new TrainingType("Weight Training");
-        String trainingDate = "2025-04-20";
+        LocalDate trainingDate = LocalDate.of(2025,4,20);
         Duration trainingDuration = Duration.ofHours(1);
 
         Training training = new Training(traineeId, trainerId, trainingName, trainingType, trainingDate, trainingDuration);
@@ -156,7 +157,7 @@ class FacadeTest {
     void testGetTraining() {
         Long traineeId = 1L;
         Long trainerId = 2L;
-        Training training = new Training(traineeId, trainerId, "Cardio", new TrainingType("Cardio"), "2025-04-21", Duration.ofMinutes(45));
+        Training training = new Training(traineeId, trainerId, "Cardio", new TrainingType("Cardio"), LocalDate.of(2025,4,21), Duration.ofMinutes(45));
         when(trainingService.getTraining(traineeId, trainerId)).thenReturn(Optional.of(training));
 
         Optional<Training> foundTraining = gymFacade.getTraining(traineeId, trainerId);

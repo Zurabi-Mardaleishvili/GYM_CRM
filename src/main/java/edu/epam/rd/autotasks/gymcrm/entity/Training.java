@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Duration;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -19,6 +20,6 @@ public class Training {
 
     private String trainingName;
     private TrainingType trainingTypeName;
-    private String trainingDate;
+    private LocalDate trainingDate;
     private Duration trainingDuration;
 }

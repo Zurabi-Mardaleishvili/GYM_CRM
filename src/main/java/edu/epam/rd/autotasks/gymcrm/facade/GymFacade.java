@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Slf4j
@@ -24,7 +25,7 @@ public class GymFacade {
     private final TrainingService trainingService;
 
 
-    public Trainee createTrainee(String firstName, String lastName, String dateOfBirth, String address) {
+    public Trainee createTrainee(String firstName, String lastName, LocalDate dateOfBirth, String address) {
         log.info("Attempting to register new trainee: {} {}", firstName, lastName);
         Trainee trainee = traineeService.createTrainee(firstName, lastName, dateOfBirth, address);
         log.info("Trainee registered successfully: Username={}, ID={}", trainee.getUsername(), trainee.getUserId());
@@ -89,7 +90,7 @@ public class GymFacade {
     }
 
 
-    public Training createTraining(Long traineeId, Long trainerId, String trainingName, TrainingType trainingTypeName, String trainingDate, Duration trainingDuration) {
+    public Training createTraining(Long traineeId, Long trainerId, String trainingName, TrainingType trainingTypeName, LocalDate trainingDate, Duration trainingDuration) {
         log.info("Scheduling training: Name={}, Type={}, Duration={} mins, TraineeID={}, TrainerID={}",
                 trainingName, trainingTypeName.getTrainingTypeName(), trainingDuration.toMinutes(), traineeId, trainerId);
         Training training = trainingService.createTraining(traineeId, trainerId, trainingName, trainingTypeName, trainingDate, trainingDuration);

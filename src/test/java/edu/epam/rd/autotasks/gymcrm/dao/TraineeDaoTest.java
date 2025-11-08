@@ -5,6 +5,7 @@ import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -28,7 +29,7 @@ public class TraineeDaoTest {
                 "Johnson",
                 "Alice.Johnson",
                 "password",
-                "1995-04-20",
+                LocalDate.of(1995,4,20),
                 "123 Main St"
         );
     }

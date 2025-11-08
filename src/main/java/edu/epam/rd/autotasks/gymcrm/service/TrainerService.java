@@ -1,5 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
+import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
 import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import lombok.extern.slf4j.Slf4j;
@@ -12,6 +13,7 @@ import java.util.Optional;
 @Service
 public class TrainerService {
     private UserService userService;
+    @Autowired
     private TrainerDao trainerDao;
 
     //setter injections
@@ -20,21 +22,22 @@ public class TrainerService {
         this.userService = userService;
     }
 
-    @Autowired
-    public void setTrainerDao(TrainerDao trainerDao) {
-        this.trainerDao = trainerDao;
-    }
-
     public Trainer createTrainer(String firstName, String lastName, String specialization) {
         log.info("Creating new trainer: {} {}, Specialization={}", firstName, lastName, specialization);
+        String username = generateUsername(firstName, lastName);
+        String password = userService.generatePassword();
+        long userId = userService.generateUserId();
+        long trainerId = userService.generateTrainerId();
         Trainer trainer = new Trainer(
-                userService.generateTrainerId(),
+                userId,
                 firstName,
                 lastName,
-                userService.generateUsername(firstName, lastName),
-                userService.generatePassword(),
+                username,
+                password,
                 specialization
         );
+        // Assign distinct primary trainerId separate from userId (userId acts as FK)
+        trainer.setTrainerId(trainerId);
 
         Trainer savedTrainer = trainerDao.saveTrainer(trainer);
 
@@ -69,5 +72,22 @@ public class TrainerService {
                 updatedTrainer.getUserId(), updatedTrainer.getSpecialization());
 
         return updatedTrainer;
+    }
+
+    // Move username uniqueness logic into service level using DAOs
+    private boolean isUsernameTaken(String username) {
+        return trainerDao.existsByUsername(username);
+    }
+
+    private String generateUsername(String firstName, String lastName) {
+        String base = firstName + "." + lastName;
+        String username = base;
+        int counter = 1;
+        while (isUsernameTaken(username)) {
+            username = base + counter;
+            counter++;
+        }
+        log.info("Generated unique username for trainer: {}", username);
+        return username;
     }
 }

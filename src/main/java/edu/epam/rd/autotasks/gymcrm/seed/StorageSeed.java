@@ -11,6 +11,7 @@ import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
 import jakarta.annotation.PostConstruct;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.logging.Logger;
 
 import lombok.Getter;
@@ -104,7 +105,7 @@ public class StorageSeed {
         private Long trainerId;
         private String trainingName;
         private String trainingType;
-        private String trainingDate;
+        private LocalDate trainingDate;
         private int trainingDurationMinutes;
     }
 }

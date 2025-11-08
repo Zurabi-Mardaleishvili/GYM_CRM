@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -35,7 +36,7 @@ class TrainingServiceTest {
         Long trainerId = 2L;
         String trainingName = "Strength Training";
         TrainingType trainingType = new TrainingType("Strength Training");
-        String trainingDate = "2025-03-10";
+        LocalDate trainingDate = LocalDate.of(2025,3,10);
         Duration trainingDuration = Duration.ofHours(1);
 
         Training training = new Training(traineeId, trainerId, trainingName, trainingType, trainingDate, trainingDuration);
@@ -55,7 +56,7 @@ class TrainingServiceTest {
     void testGetTraining() {
         Long traineeId = 1L;
         Long trainerId = 2L;
-        Training training = new Training(traineeId, trainerId, "Yoga", new TrainingType("Yoga"), "2025-04-15", Duration.ofMinutes(45));
+        Training training = new Training(traineeId, trainerId, "Yoga", new TrainingType("Yoga"), LocalDate.of(2025,4,15), Duration.ofMinutes(45));
         when(trainingDao.getTraining(traineeId, trainerId)).thenReturn(Optional.of(training));
 
         Optional<Training> foundTraining = trainingService.getTraining(traineeId, trainerId);
