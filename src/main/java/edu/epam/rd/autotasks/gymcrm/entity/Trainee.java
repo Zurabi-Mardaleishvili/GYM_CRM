@@ -1,6 +1,12 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
 public class Trainee extends User{
     private String dateOfBirth;
     private String address;
@@ -11,26 +17,6 @@ public class Trainee extends User{
 
         // Trainee fields
         this.dateOfBirth = dateOfBirth;
-        this.address = address;
-    }
-
-    public Trainee() {
-
-    }
-
-    public String getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(String dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
         this.address = address;
     }
 }
