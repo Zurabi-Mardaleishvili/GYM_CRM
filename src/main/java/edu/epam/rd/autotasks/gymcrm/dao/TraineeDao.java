@@ -16,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Repository
 public class TraineeDao {
+
     private Map<Long, Trainee> traineeStorage;
 
     // Setter injection for traineeStorage
@@ -92,5 +93,10 @@ public class TraineeDao {
         traineeStorage.put(trainee.getUserId(), trainee);
         log.info("Trainee updated: ID={}, New Address={}", trainee.getUserId(), trainee.getAddress());
         return trainee;
+    }
+
+    // Utility to check if a username exists among trainees
+    public boolean existsByUsername(String username) {
+        return traineeStorage.values().stream().anyMatch(t -> username.equals(t.getUsername()));
     }
 }

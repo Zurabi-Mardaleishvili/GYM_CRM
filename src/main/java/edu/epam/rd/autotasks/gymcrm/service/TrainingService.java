@@ -8,20 +8,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Slf4j
 @Service
 public class TrainingService {
+    @Autowired
     private TrainingDao trainingDao;
 
-    //setter injection
-    @Autowired
-    public void setTrainingDao(TrainingDao trainingDao) {
-        this.trainingDao = trainingDao;
-    }
-
-    public Training createTraining(Long traineeId, Long trainerId, String trainingName, TrainingType trainingTypeName, String trainingDate, Duration trainingDuration) {
+    public Training createTraining(Long traineeId, Long trainerId, String trainingName, TrainingType trainingTypeName, LocalDate trainingDate, Duration trainingDuration) {
         log.info("Creating training session: Name={}, Type={}, Date={}, Duration={} mins, TraineeID={}, TrainerID={}",
                 trainingName, trainingTypeName.getTrainingTypeName(), trainingDate, trainingDuration.toMinutes(), traineeId, trainerId);
 

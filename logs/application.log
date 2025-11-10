@@ -1,0 +1,232 @@
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Alice.Johnson1
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 1
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 2
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 1
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 2
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Alice.Johnson
+2025-11-08 20:50:17 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-08 21:04:44 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 1
+2025-11-08 21:04:44 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 2
+2025-11-08 21:04:44 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 1
+2025-11-08 21:04:44 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 2
+2025-11-08 21:04:44 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-08 21:05:24 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 not found
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 successfully deleted
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to update trainee: ID 1 does not exist
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee updated: ID=1, New Address=Wall St
+2025-11-08 21:05:24 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 21:05:24 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to delete trainee: ID 1 does not exist
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer updated: ID=1, New Specialization=Cardio
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Trainer with ID 1 not found
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 22:56:29 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Failed to update trainer: ID 1 does not exist
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Generated unique username for trainee: John.Doe
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: ID=1, Username=John.Doe, Address=123 Main St
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=99
+2025-11-08 22:57:16 [main] WARN  e.e.r.a.g.service.TraineeService - No trainee found with ID=99
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=1
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee found: ID=1, Username=Alice.Smith, Address=456 Elm St
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Updating trainee: ID=1, Username=Mark.Brown, New Address=789 Oak St
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully updated: ID=1, New Address=789 Oak St
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Deleting trainee with ID=1
+2025-11-08 22:57:16 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully deleted: ID=1
+2025-11-08 22:57:44 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=Fitness
+2025-11-08 22:57:44 [main] INFO  e.e.r.a.g.service.TrainerService - Generated unique username for trainer: John.Doe
+2025-11-08 22:57:44 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=1, Username=John.Doe, Specialization=Fitness
+2025-11-08 22:57:45 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=1
+2025-11-08 22:57:45 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer found: ID=1, Username=Alice.Smith, Specialization=Yoga
+2025-11-08 22:57:45 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer: ID=1, Username=Mark.Brown, Specialization=CrossFit
+2025-11-08 22:57:45 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully updated: ID=1, New Specialization=CrossFit
+2025-11-08 22:57:45 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=99
+2025-11-08 22:57:45 [main] WARN  e.e.r.a.g.service.TrainerService - No trainer found with ID=99
+2025-11-08 22:58:05 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 22:58:05 [main] INFO  e.e.r.a.g.service.TrainingService - Training session found: ID=1-2, Name=Yoga, Type=Yoga, Date=2025-04-15, Duration=45 mins
+2025-11-08 22:58:05 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 22:58:05 [main] WARN  e.e.r.a.g.service.TrainingService - No training session found for TraineeID=1 and TrainerID=2
+2025-11-08 22:58:05 [main] INFO  e.e.r.a.g.service.TrainingService - Creating training session: Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-08 22:58:05 [main] INFO  e.e.r.a.g.service.TrainingService - Training session successfully created: ID=1-2, Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training session found: Type=Cardio, Date=2025-04-21, Duration=45 mins
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainee: John Doe
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee registered successfully: Username=John.Doe, ID=1
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainer: Mike Johnson
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer registered successfully: Username=Mike.Johnson, ID=1, Specialization=Strength Training
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainee with ID=1
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee found: Username=Alice.Smith
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainer with ID=1
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer found: Username=Sarah.Parker
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainee: ID=1, Username=Mark.Brown
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee updated successfully: ID=1, New Address=789 Oak St
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainer: ID=1, Username=Paul.Walker
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer updated successfully: ID=1, New Specialization=CrossFit
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to delete trainee with ID=1
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee with ID=1 successfully deleted
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Scheduling training: Name=Weight Training, Type=Weight Training, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-08 22:58:31 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training successfully scheduled: Name=Weight Training, Date=2025-04-20, Duration=60 mins
+2025-11-08 22:59:07 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 1
+2025-11-08 22:59:07 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 2
+2025-11-08 22:59:07 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 1
+2025-11-08 22:59:07 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 2
+2025-11-08 22:59:07 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Generated unique username for trainee: John.Doe
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: ID=1, Username=John.Doe, Address=123 Main St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=99
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.g.service.TraineeService - No trainee found with ID=99
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee found: ID=1, Username=Alice.Smith, Address=456 Elm St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Updating trainee: ID=1, Username=Mark.Brown, New Address=789 Oak St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully updated: ID=1, New Address=789 Oak St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Deleting trainee with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully deleted: ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Training saved: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Fetched training: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Training saved: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Fetched training: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TrainingDao - Training with ID 1-2 not found
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=Fitness
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Generated unique username for trainer: John.Doe
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=1, Username=John.Doe, Specialization=Fitness
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer found: ID=1, Username=Alice.Smith, Specialization=Yoga
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer: ID=1, Username=Mark.Brown, Specialization=CrossFit
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully updated: ID=1, New Specialization=CrossFit
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=99
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.g.service.TrainerService - No trainer found with ID=99
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 not found
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 successfully deleted
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to update trainee: ID 1 does not exist
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee updated: ID=1, New Address=Wall St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to delete trainee: ID 1 does not exist
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training session found: Type=Cardio, Date=2025-04-21, Duration=45 mins
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainee: John Doe
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee registered successfully: Username=John.Doe, ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainer: Mike Johnson
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer registered successfully: Username=Mike.Johnson, ID=1, Specialization=Strength Training
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainee with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee found: Username=Alice.Smith
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainer with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer found: Username=Sarah.Parker
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainee: ID=1, Username=Mark.Brown
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee updated successfully: ID=1, New Address=789 Oak St
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainer: ID=1, Username=Paul.Walker
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer updated successfully: ID=1, New Specialization=CrossFit
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to delete trainee with ID=1
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee with ID=1 successfully deleted
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Scheduling training: Name=Weight Training, Type=Weight Training, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training successfully scheduled: Name=Weight Training, Date=2025-04-20, Duration=60 mins
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer updated: ID=1, New Specialization=Cardio
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Trainer with ID 1 not found
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Failed to update trainer: ID 1 does not exist
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainingService - Training session found: ID=1-2, Name=Yoga, Type=Yoga, Date=2025-04-15, Duration=45 mins
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] WARN  e.e.r.a.g.service.TrainingService - No training session found for TraineeID=1 and TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainingService - Creating training session: Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-08 23:00:50 [main] INFO  e.e.r.a.g.service.TrainingService - Training session successfully created: ID=1-2, Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Generated unique username for trainee: John.Doe
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: ID=1, Username=John.Doe, Address=123 Main St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=99
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.g.service.TraineeService - No trainee found with ID=99
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee found: ID=1, Username=Alice.Smith, Address=456 Elm St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Updating trainee: ID=1, Username=Mark.Brown, New Address=789 Oak St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully updated: ID=1, New Address=789 Oak St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Deleting trainee with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully deleted: ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Training saved: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Fetched training: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Training saved: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainingDao - Fetched training: ID=1-2, Type=Cardio, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TrainingDao - Training with ID 1-2 not found
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=Fitness
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Generated unique username for trainer: John.Doe
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=1, Username=John.Doe, Specialization=Fitness
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer found: ID=1, Username=Alice.Smith, Specialization=Yoga
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer: ID=1, Username=Mark.Brown, Specialization=CrossFit
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully updated: ID=1, New Specialization=CrossFit
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with ID=99
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.g.service.TrainerService - No trainer found with ID=99
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 not found
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee with ID 1 successfully deleted
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to update trainee: ID 1 does not exist
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee saved: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Trainee updated: ID=1, New Address=Wall St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TraineeDao - Fetched trainee: ID=1, Username=Alice.Johnson
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TraineeDao - Failed to delete trainee: ID 1 does not exist
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainee ID: 2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated new Trainer ID: 2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training session found: Type=Cardio, Date=2025-04-21, Duration=45 mins
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainee: John Doe
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee registered successfully: Username=John.Doe, ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to register new trainer: Mike Johnson
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer registered successfully: Username=Mike.Johnson, ID=1, Specialization=Strength Training
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainee with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee found: Username=Alice.Smith
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Fetching trainer with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer found: Username=Sarah.Parker
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainee: ID=1, Username=Mark.Brown
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee updated successfully: ID=1, New Address=789 Oak St
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Updating trainer: ID=1, Username=Paul.Walker
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainer updated successfully: ID=1, New Specialization=CrossFit
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Attempting to delete trainee with ID=1
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Trainee with ID=1 successfully deleted
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Scheduling training: Name=Weight Training, Type=Weight Training, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.facade.GymFacade - Training successfully scheduled: Name=Weight Training, Date=2025-04-20, Duration=60 mins
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer updated: ID=1, New Specialization=Cardio
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Trainer with ID 1 not found
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Trainer saved: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.gymcrm.dao.TrainerDao - Fetched trainer: ID=1, Username=John.Doe, Specialization=Cardio
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.gymcrm.dao.TrainerDao - Failed to update trainer: ID 1 does not exist
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Training session found: ID=1-2, Name=Yoga, Type=Yoga, Date=2025-04-15, Duration=45 mins
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Fetching training session: TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] WARN  e.e.r.a.g.service.TrainingService - No training session found for TraineeID=1 and TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Creating training session: Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins, TraineeID=1, TrainerID=2
+2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Training session successfully created: ID=1-2, Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins

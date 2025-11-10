@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -30,7 +31,7 @@ public class TrainingDaoTest {
                 2L,
                 "Cardio",
                 new TrainingType("Cardio"),
-                "2021-08-01",
+                LocalDate.of(2021,8,1),
                 Duration.ofMinutes(30)
         );
     }

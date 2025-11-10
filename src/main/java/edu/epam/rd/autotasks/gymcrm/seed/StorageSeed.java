@@ -11,8 +11,10 @@ import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
 import jakarta.annotation.PostConstruct;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.logging.Logger;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -89,55 +91,21 @@ public class StorageSeed {
     }
 
     // Internal class for JSON parsing
+    @Getter
     private static class SeedData {
         private List<Trainee> trainees;
         private List<Trainer> trainers;
         private List<TrainingData> trainings;
-
-        public List<Trainee> getTrainees() {
-            return trainees;
-        }
-
-        public List<Trainer> getTrainers() {
-            return trainers;
-        }
-
-        public List<TrainingData> getTrainings() {
-            return trainings;
-        }
     }
 
 
+    @Getter
     private static class TrainingData {
         private Long traineeId;
         private Long trainerId;
         private String trainingName;
         private String trainingType;
-        private String trainingDate;
+        private LocalDate trainingDate;
         private int trainingDurationMinutes;
-
-        public Long getTraineeId() {
-            return traineeId;
-        }
-
-        public Long getTrainerId() {
-            return trainerId;
-        }
-
-        public String getTrainingName() {
-            return trainingName;
-        }
-
-        public String getTrainingType() {
-            return trainingType;
-        }
-
-        public String getTrainingDate() {
-            return trainingDate;
-        }
-
-        public int getTrainingDurationMinutes() {
-            return trainingDurationMinutes;
-        }
     }
 }
