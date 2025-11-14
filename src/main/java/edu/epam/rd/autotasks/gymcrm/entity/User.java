@@ -1,5 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,11 +10,26 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity
+@Inheritance(strategy = InheritanceType.JOINED) // Ensures separate tables
+@Table(name = "users")
 public abstract class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long userId;
+
+    @Column(nullable = false)
     private String firstName;
+
+    @Column(nullable = false)
     private String lastName;
+
+    @Column(unique = true, nullable = false)
     private String username;
+
+    @Column(nullable = false)
     private String password;
-    private boolean isActive=true;
+
+    @Column(nullable = false)
+    private boolean isActive;
 }
