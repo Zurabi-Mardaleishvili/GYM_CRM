@@ -12,11 +12,15 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Entity
 @Table(name = "trainees")
-public class Trainee extends User{
+public class Trainee{
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long traineeId; // primary key for Trainee
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 
     @Column(nullable = false)
     private LocalDate dateOfBirth;
@@ -24,8 +28,8 @@ public class Trainee extends User{
     @Column(nullable = false)
     private String address;
 
-    public Trainee(Long userId, String firstName, String lastName, String username, String password, boolean isActive, LocalDate dateOfBirth, String address) {
-        super(userId, firstName, lastName, username, password, isActive);
+    public Trainee(User user, LocalDate dateOfBirth, String address) {
+        this.user=user;
         this.dateOfBirth = dateOfBirth;
         this.address = address;
     }

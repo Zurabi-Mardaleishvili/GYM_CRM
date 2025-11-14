@@ -8,7 +8,6 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "training_types")
@@ -19,4 +18,8 @@ public class TrainingType {
 
     @Column(nullable = false, unique = true)
     String trainingTypeName;
+
+    public TrainingType(String trainingTypeName) {
+        this.trainingTypeName = trainingTypeName;
+    }
 }
