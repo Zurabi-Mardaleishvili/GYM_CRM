@@ -1,0 +1,11 @@
+package edu.epam.rd.autotasks.gymcrm.repository;
+
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository  extends JpaRepository<User, Long> {
+    boolean existsByUsername(String username);
+    Optional<User> findByUsername(String username);
+}
