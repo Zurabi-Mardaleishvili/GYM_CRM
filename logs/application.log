@@ -230,3 +230,30 @@
 2025-11-09 01:41:04 [main] WARN  e.e.r.a.g.service.TrainingService - No training session found for TraineeID=1 and TrainerID=2
 2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Creating training session: Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins, TraineeID=1, TrainerID=2
 2025-11-09 01:41:04 [main] INFO  e.e.r.a.g.service.TrainingService - Training session successfully created: ID=1-2, Name=Strength Training, Type=Strength Training, Date=2025-03-10, Duration=60 mins
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Updating trainee profile: Username=Mark.Brown
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee updated successfully: Username=Mark.Brown, Address=Updated Address, Date of Birth=1998-03-11
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null, Address=123 Main St
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Updating trainee profile: Username=nonexistent.user
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee found: ID=null
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-11-15 20:02:30 [main] WARN  e.e.r.a.g.service.TraineeService - No trainee found with Username=unknown.user
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainee with Username=john.doe
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Trainee found: ID=null
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer profile: Username=unknown.trainer
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer profile: Username=john.doe
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=Strength Training
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@5dd903be
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=Nonexistent Type
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainee with Username=unknown.trainer
+2025-11-15 20:02:30 [main] WARN  e.e.r.a.g.service.TrainerService - No trainee found with Username=unknown.trainer
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Updating trainer profile: Username=john.doe
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer updated successfully: Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@36c2b646
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated and encoded password for new user
+2025-11-15 20:02:30 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H
+2025-11-15 20:03:04 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H
