@@ -1,58 +1,65 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
+import edu.epam.rd.autotasks.gymcrm.dto.CredentialsDto;
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.security.SecureRandom;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class UserService {
+    private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
 
-    private PasswordEncoder passwordEncoder;
-
-    // Class level attributes for generation
-    private final AtomicLong userIdCounter = new AtomicLong(1);
-    private final AtomicLong traineeIdCounter = new AtomicLong(1);
-    private final AtomicLong trainerIdCounter = new AtomicLong(1);
     private final SecureRandom random = new SecureRandom();
 
-    @Autowired
-    public void setPasswordEncoder(PasswordEncoder passwordEncoder) {
-        this.passwordEncoder = passwordEncoder;
+    // Authentication assertion, raises exception if authentication fails
+    public void authenticate(CredentialsDto credentials) {
+        User user = userRepository.findByUsername(credentials.getUsername())
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + credentials.getUsername()));
+
+        if (!passwordEncoder.matches(credentials.getPassword(), user.getPassword()))
+            throw new IllegalArgumentException("Invalid password");
     }
 
-
-    public long generateUserId() {
-        long id = this.userIdCounter.getAndIncrement();
-        log.info("Generated new User ID: {}", id);
-        return id;
+    public void updatePassword(String username, String newPassword) {
+        userRepository.findByUsername(username).ifPresent(user -> {
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userRepository.save(user);
+        });
     }
 
-    // utility methods
-    public long generateTraineeId() {
-        long id = this.traineeIdCounter.getAndIncrement();
-        log.info("Generated new Trainee ID: {}", id);
-        return id;
+    public void updateActiveStatus(String username, boolean active) {
+        userRepository.findByUsername(username).ifPresent(user -> {
+            user.setActive(active);
+            userRepository.save(user);
+        });
     }
 
-    // utility methods
-    public long generateTrainerId() {
-        long id = this.trainerIdCounter.getAndIncrement();
-        log.info("Generated new Trainer ID: {}", id);
-        return id;
+    public String generateUsername(String firstName, String lastName) {
+        String base = firstName + "." + lastName;
+        String username = base;
+        int counter = 1;
+
+        while (userRepository.existsByUsername(username)) {
+            username = base + counter;
+            counter++;
+        }
+
+        log.info("Generated unique username: {}", username);
+        return username;
     }
 
     public String generatePassword() {
-        // characters allowed in password
         String allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+<>?";
 
-        // generate random password of length 10
         String rawPassword = this.random.ints(10, 0, allowedChars.length())
-                .mapToObj(allowedChars::charAt) // Convert indices to characters
+                .mapToObj(allowedChars::charAt)
                 .collect(StringBuilder::new, StringBuilder::append, StringBuilder::append).toString();
 
         String hashedPassword = passwordEncoder.encode(rawPassword);

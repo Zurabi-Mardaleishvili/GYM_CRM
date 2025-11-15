@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Duration;
 import java.time.LocalDate;
 
 @Data
@@ -15,5 +16,5 @@ public class TrainingDto {
     private String trainingName;
     private String trainingTypeName;
     private LocalDate trainingDate;
-    private Long trainingDuration;
+    private Duration trainingDuration;
 }
