@@ -3,8 +3,7 @@ package edu.epam.rd.autotasks.gymcrm.service;
 import edu.epam.rd.autotasks.gymcrm.dto.CredentialsDto;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.UserRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -14,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class UserServiceTest {
 
     @Mock
@@ -25,12 +26,18 @@ class UserServiceTest {
     @InjectMocks
     private UserService userService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
+    @AfterEach
+    void resetMocks() {
+        org.mockito.Mockito.reset(userRepository, passwordEncoder);
+    }
+
     @Test
+    @Order(1)
     void authenticate_ShouldPass_WhenCredentialsAreCorrect() {
         CredentialsDto credentials = new CredentialsDto("john.doe", "password123");
         User user = new User();
@@ -44,6 +51,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(2)
     void authenticate_ShouldThrowException_WhenUserNotFound() {
         CredentialsDto credentials = new CredentialsDto("unknown.user", "password");
 
@@ -54,6 +62,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(3)
     void authenticate_ShouldThrowException_WhenPasswordIsIncorrect() {
         CredentialsDto credentials = new CredentialsDto("john.doe", "wrongpassword");
         User user = new User();
@@ -68,6 +77,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(4)
     void updatePassword_ShouldEncodePasswordAndUpdateUser() {
         User user = new User();
         user.setUsername("john.doe");
@@ -83,6 +93,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(5)
     void updatePassword_ShouldDoNothing_WhenUserNotFound() {
         when(userRepository.findByUsername("john.doe")).thenReturn(Optional.empty());
 
@@ -92,6 +103,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(6)
     void updateActiveStatus_ShouldUpdateUserStatus() {
         User user = new User();
         user.setUsername("john.doe");
@@ -106,6 +118,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(7)
     void updateActiveStatus_ShouldDoNothing_WhenUserNotFound() {
         when(userRepository.findByUsername("john.doe")).thenReturn(Optional.empty());
 
@@ -115,6 +128,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(8)
     void generateUsername_ShouldReturnAvailableUsername() {
         when(userRepository.existsByUsername("John.Doe")).thenReturn(false);
 
@@ -124,6 +138,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(9)
     void generateUsername_ShouldReturnUniqueUsername_WhenNameIsTaken() {
         when(userRepository.existsByUsername("John.Doe")).thenReturn(true);
         when(userRepository.existsByUsername("John.Doe1")).thenReturn(false);
@@ -134,6 +149,7 @@ class UserServiceTest {
     }
 
     @Test
+    @Order(10)
     void generatePassword_ShouldReturnEncodedPassword() {
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
 

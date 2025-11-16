@@ -5,8 +5,7 @@ import edu.epam.rd.autotasks.gymcrm.dto.TraineeUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -17,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TraineeServiceTest {
 
     @Mock
@@ -28,12 +29,18 @@ class TraineeServiceTest {
     @InjectMocks
     private TraineeService traineeService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
+    @AfterEach
+    void resetMocks() {
+        org.mockito.Mockito.reset(userService, traineeRepository);
+    }
+
     @Test
+    @Order(1)
     void testCreateTrainee() {
         TraineeDto traineeDto = new TraineeDto("John", "Doe", LocalDate.parse("2000-01-15"), "123 Main St");
         User user = new User("John", "Doe", "John.Doe", "randomPass123");
@@ -54,6 +61,7 @@ class TraineeServiceTest {
     }
 
     @Test
+    @Order(2)
     void testGetTraineeByUsername() {
         String username = "Alice.Smith";
         User user = new User("Alice", "Smith", username, "securePass");
@@ -72,6 +80,7 @@ class TraineeServiceTest {
     }
 
     @Test
+    @Order(3)
     void testGetTraineeByUsername_NotFound() {
         String username = "unknown.user";
         when(traineeRepository.findByUsername(username)).thenReturn(Optional.empty());
@@ -83,6 +92,7 @@ class TraineeServiceTest {
     }
 
     @Test
+    @Order(4)
     void testUpdateTraineeProfile() {
         String username = "Mark.Brown";
         User user = new User("Mark", "Brown", username, "newPass");
@@ -104,6 +114,7 @@ class TraineeServiceTest {
     }
 
     @Test
+    @Order(5)
     void testUpdateTraineeProfile_NotFound() {
         String username = "nonexistent.user";
         TraineeUpdateDto updateDto = new TraineeUpdateDto(LocalDate.parse("1998-03-11"), "Updated Address");
@@ -116,6 +127,7 @@ class TraineeServiceTest {
     }
 
     @Test
+    @Order(6)
     void testDeleteTrainee() {
         String username = "John.Doe";
 

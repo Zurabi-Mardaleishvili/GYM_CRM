@@ -6,8 +6,7 @@ import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -21,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TrainingServiceTest {
 
     @Mock
@@ -38,12 +39,13 @@ class TrainingServiceTest {
     @InjectMocks
     private TrainingService trainingService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
+    @Order(1)
     void createTraining_ShouldCreateAndReturnTraining() {
         TrainingDto trainingDto = new TrainingDto(
                 1L, 2L, "Strength Training", "Strength", LocalDate.of(2025, 3, 10), Duration.ofMinutes(60)
@@ -73,6 +75,7 @@ class TrainingServiceTest {
     }
 
     @Test
+    @Order(2)
     void createTraining_ShouldThrowException_WhenTraineeNotFound() {
         TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
@@ -83,6 +86,7 @@ class TrainingServiceTest {
     }
 
     @Test
+    @Order(3)
     void createTraining_ShouldThrowException_WhenTrainerNotFound() {
         TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
@@ -94,6 +98,7 @@ class TrainingServiceTest {
     }
 
     @Test
+    @Order(4)
     void createTraining_ShouldThrowException_WhenTrainingTypeNotFound() {
         TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
@@ -106,6 +111,7 @@ class TrainingServiceTest {
     }
 
     @Test
+    @Order(5)
     void getTraineeTrainings_ShouldReturnTrainingList() {
         when(trainingRepository.findTraineeTrainings(anyString(), any(), any(), any(), any())).thenReturn(List.of(new Training()));
 
@@ -116,6 +122,7 @@ class TrainingServiceTest {
     }
 
     @Test
+    @Order(6)
     void getTrainerTrainings_ShouldReturnTrainingList() {
         when(trainingRepository.findTrainerTrainings(anyString(), any(), any(), any())).thenReturn(List.of(new Training()));
 

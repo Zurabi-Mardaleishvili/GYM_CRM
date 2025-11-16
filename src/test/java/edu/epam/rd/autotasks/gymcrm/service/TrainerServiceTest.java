@@ -7,8 +7,7 @@ import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -18,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TrainerServiceTest {
 
     @Mock
@@ -32,12 +33,13 @@ class TrainerServiceTest {
     @InjectMocks
     private TrainerService trainerService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
+    @Order(1)
     void createTrainer_ShouldCreateTrainerSuccessfully() {
         TrainerDto trainerDto = new TrainerDto("John", "Doe", "Strength Training");
 
@@ -60,6 +62,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(2)
     void createTrainer_ShouldThrowException_WhenTrainingTypeNotFound() {
         TrainerDto trainerDto = new TrainerDto("John", "Doe", "Nonexistent Type");
 
@@ -71,6 +74,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(3)
     void getTrainerByUsername_ShouldReturnTrainer() {
         String username = "john.doe";
         Trainer trainer = new Trainer(new User("John", "Doe", "john.doe", "password"), new TrainingType("Strength Training"));
@@ -86,6 +90,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(4)
     void getTrainerByUsername_ShouldReturnEmpty_WhenNotFound() {
         String username = "unknown.trainer";
         when(trainerRepository.findByUsername(username)).thenReturn(Optional.empty());
@@ -98,6 +103,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(5)
     void updateTrainerProfile_ShouldUpdateSpecialization() {
         String username = "john.doe";
         Trainer trainer = new Trainer(new User("John", "Doe", "john.doe", "password"), new TrainingType("Old Specialization"));
@@ -117,6 +123,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(6)
     void updateTrainerProfile_ShouldThrowException_WhenTrainerNotFound() {
         String username = "unknown.trainer";
         TrainerUpdateDto trainerUpdateDto = new TrainerUpdateDto("Strength Training");
@@ -129,6 +136,7 @@ class TrainerServiceTest {
     }
 
     @Test
+    @Order(7)
     void updateTrainerProfile_ShouldThrowException_WhenTrainingTypeNotFound() {
         String username = "john.doe";
         Trainer trainer = new Trainer(new User("John", "Doe", "john.doe", "password"), new TrainingType("Old Specialization"));
