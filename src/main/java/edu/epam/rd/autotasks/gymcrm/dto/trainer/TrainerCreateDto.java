@@ -1,7 +1,6 @@
-package edu.epam.rd.autotasks.gymcrm.dto;
+package edu.epam.rd.autotasks.gymcrm.dto.trainer;
 
 
-import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TrainerDto {
+public class TrainerCreateDto {
 
     @NotBlank(message = "First name is required")
     private String firstName;
@@ -19,5 +18,5 @@ public class TrainerDto {
     private String lastName;
 
     @NotBlank(message = "Specialization is required")
-    private String specialization;
+    private Long specializationId;
 }

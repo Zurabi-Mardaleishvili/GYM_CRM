@@ -1,6 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TrainingDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
@@ -25,24 +25,24 @@ public class TrainingService {
     private final TrainingTypeRepository trainingTypeRepository;
     private final TrainingRepository trainingRepository;
 
-    public Training createTraining(TrainingDto trainingDto) {
+    public Training createTraining(TrainingCreateDto trainingCreateDto) {
 
-        Trainee trainee = traineeRepository.findById(trainingDto.getTraineeId())
-                .orElseThrow(() -> new IllegalArgumentException("Trainee not found: " + trainingDto.getTraineeId()));
+        Trainee trainee = traineeRepository.findById(trainingCreateDto.getTraineeId())
+                .orElseThrow(() -> new IllegalArgumentException("Trainee not found: " + trainingCreateDto.getTraineeId()));
 
-        Trainer trainer = trainerRepository.findById(trainingDto.getTrainerId())
-                .orElseThrow(() -> new IllegalArgumentException("Trainer not found: " + trainingDto.getTrainerId()));
+        Trainer trainer = trainerRepository.findById(trainingCreateDto.getTrainerId())
+                .orElseThrow(() -> new IllegalArgumentException("Trainer not found: " + trainingCreateDto.getTrainerId()));
 
-        TrainingType trainingType = trainingTypeRepository.findByTrainingTypeName(trainingDto.getTrainingTypeName())
-                .orElseThrow(() -> new NoSuchElementException("Training Type not found: " + trainingDto.getTrainingTypeName()));
+        TrainingType trainingType = trainingTypeRepository.findByTrainingTypeName(trainingCreateDto.getTrainingTypeName())
+                .orElseThrow(() -> new NoSuchElementException("Training Type not found: " + trainingCreateDto.getTrainingTypeName()));
 
         Training training = new Training(
                 trainee,
                 trainer,
                 trainingType,
-                trainingDto.getTrainingName(),
-                trainingDto.getTrainingDate(),
-                trainingDto.getTrainingDuration()
+                trainingCreateDto.getTrainingName(),
+                trainingCreateDto.getTrainingDate(),
+                trainingCreateDto.getTrainingDuration()
         );
 
         Training savedTraining = trainingRepository.save(training);

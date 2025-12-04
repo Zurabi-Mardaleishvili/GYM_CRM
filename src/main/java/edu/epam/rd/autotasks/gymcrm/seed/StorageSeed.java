@@ -2,9 +2,9 @@ package edu.epam.rd.autotasks.gymcrm.seed;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import edu.epam.rd.autotasks.gymcrm.dto.TraineeDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TrainerDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TrainingDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
@@ -61,20 +61,20 @@ public class StorageSeed {
 
 
             // Load trainees
-            for (TraineeDto traineeDto : seedData.getTrainees()) {
-                Trainee createdTrainee = traineeService.createTrainee(traineeDto);
+            for (TraineeCreateDto traineeCreateDto : seedData.getTrainees()) {
+                Trainee createdTrainee = traineeService.createTrainee(traineeCreateDto);
                 log.info("Seeded Trainee: Username={}, ID={}", createdTrainee.getUser().getUsername(), createdTrainee.getTraineeId());
             }
 
             // Load trainers
-            for (TrainerDto trainerDto : seedData.getTrainers()) {
-                Trainer createdTrainer = trainerService.createTrainer(trainerDto);
+            for (TrainerCreateDto trainerCreateDto : seedData.getTrainers()) {
+                Trainer createdTrainer = trainerService.createTrainer(trainerCreateDto);
                 log.info("Seeded Trainer: Username={}, ID={}", createdTrainer.getUser().getUsername(), createdTrainer.getTrainerId());
             }
 
             // Load trainings
-            for (TrainingDto trainingDto : seedData.getTrainings()) {
-                Training createdTraining = trainingService.createTraining(trainingDto);
+            for (TrainingCreateDto trainingCreateDto : seedData.getTrainings()) {
+                Training createdTraining = trainingService.createTraining(trainingCreateDto);
                 log.info("Seeded Training: Name={}, Type={}, TraineeID={}, TrainerID={}",
                         createdTraining.getTrainingName(), createdTraining.getTrainingType().getTrainingTypeName(),
                         createdTraining.getTrainee(), createdTraining.getTrainer());
@@ -89,9 +89,9 @@ public class StorageSeed {
     // Internal class for JSON parsing
     @Getter
     private static class SeedData {
-        private List<TraineeDto> trainees;
-        private List<TrainerDto> trainers;
-        private List<TrainingDto> trainings;
+        private List<TraineeCreateDto> trainees;
+        private List<TrainerCreateDto> trainers;
+        private List<TrainingCreateDto> trainings;
         private List<String> trainingTypes;
     }
 }

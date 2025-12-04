@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TrainerDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TrainerUpdateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
@@ -41,7 +40,7 @@ class TrainerServiceTest {
     @Test
     @Order(1)
     void createTrainer_ShouldCreateTrainerSuccessfully() {
-        TrainerDto trainerDto = new TrainerDto("John", "Doe", "Strength Training");
+        TrainerCreateDto trainerCreateDto = new TrainerCreateDto("John", "Doe", "Strength Training");
 
         User mockUser = new User("John", "Doe", "john.doe", "hashedPassword");
         TrainingType trainingType = new TrainingType("Strength Training");
@@ -52,7 +51,7 @@ class TrainerServiceTest {
         when(trainingTypeRepository.findByTrainingTypeName("Strength Training")).thenReturn(Optional.of(trainingType));
         when(trainerRepository.save(any(Trainer.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Trainer createdTrainer = trainerService.createTrainer(trainerDto);
+        Trainer createdTrainer = trainerService.createTrainer(trainerCreateDto);
 
         assertNotNull(createdTrainer);
         assertEquals("john.doe", createdTrainer.getUser().getUsername());
@@ -64,11 +63,11 @@ class TrainerServiceTest {
     @Test
     @Order(2)
     void createTrainer_ShouldThrowException_WhenTrainingTypeNotFound() {
-        TrainerDto trainerDto = new TrainerDto("John", "Doe", "Nonexistent Type");
+        TrainerCreateDto trainerCreateDto = new TrainerCreateDto("John", "Doe", "Nonexistent Type");
 
         when(trainingTypeRepository.findByTrainingTypeName("Nonexistent Type")).thenReturn(Optional.empty());
 
-        Exception exception = assertThrows(NoSuchElementException.class, () -> trainerService.createTrainer(trainerDto));
+        Exception exception = assertThrows(NoSuchElementException.class, () -> trainerService.createTrainer(trainerCreateDto));
 
         assertEquals("Specialization not found: Nonexistent Type", exception.getMessage());
     }

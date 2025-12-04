@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TrainerDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TrainerUpdateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
@@ -22,19 +21,19 @@ public class TrainerService {
     private final TrainerRepository trainerRepository;
     private final TrainingTypeRepository trainingTypeRepository;
 
-    public Trainer createTrainer(TrainerDto trainerDto) {
+    public Trainer createTrainer(TrainerCreateDto trainerCreateDto) {
         log.info("Creating new trainer: {} {}, Specialization={}",
-                trainerDto.getFirstName(), trainerDto.getLastName(), trainerDto.getSpecialization());
+                trainerCreateDto.getFirstName(), trainerCreateDto.getLastName(), trainerCreateDto.getSpecialization());
 
         User newUser = new User(
-                trainerDto.getFirstName(),
-                trainerDto.getLastName(),
-                userService.generateUsername(trainerDto.getFirstName(), trainerDto.getLastName()),
+                trainerCreateDto.getFirstName(),
+                trainerCreateDto.getLastName(),
+                userService.generateUsername(trainerCreateDto.getFirstName(), trainerCreateDto.getLastName()),
                 userService.generatePassword()
         );
 
-        TrainingType specialization = trainingTypeRepository.findByTrainingTypeName(trainerDto.getSpecialization())
-                .orElseThrow(() -> new NoSuchElementException("Specialization not found: " + trainerDto.getSpecialization()));
+        TrainingType specialization = trainingTypeRepository.findByTrainingTypeName(trainerCreateDto.getSpecialization())
+                .orElseThrow(() -> new NoSuchElementException("Specialization not found: " + trainerCreateDto.getSpecialization()));
 
         Trainer trainer = new Trainer(newUser, specialization);
 

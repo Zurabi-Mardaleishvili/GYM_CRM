@@ -1,4 +1,4 @@
-package edu.epam.rd.autotasks.gymcrm.dto;
+package edu.epam.rd.autotasks.gymcrm.dto.trainee;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,12 +8,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TraineeDto {
+public class TraineeCreateDto {
 
     @NotBlank(message = "First name is required")
     private String firstName;
@@ -21,10 +20,10 @@ public class TraineeDto {
     @NotBlank(message = "Last name is required")
     private String lastName;
 
-    @NotNull(message = "Date of birth is required")
+
     @Past(message = "Date of birth must be in the past")
     private LocalDate dateOfBirth;
 
-    @NotBlank(message = "Address is required")
+
     private String address;
 }

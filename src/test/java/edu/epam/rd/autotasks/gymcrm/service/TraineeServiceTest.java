@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TraineeDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TraineeUpdateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
@@ -42,7 +41,7 @@ class TraineeServiceTest {
     @Test
     @Order(1)
     void testCreateTrainee() {
-        TraineeDto traineeDto = new TraineeDto("John", "Doe", LocalDate.parse("2000-01-15"), "123 Main St");
+        TraineeCreateDto traineeCreateDto = new TraineeCreateDto("John", "Doe", LocalDate.parse("2000-01-15"), "123 Main St");
         User user = new User("John", "Doe", "John.Doe", "randomPass123");
         Trainee trainee = new Trainee(user, LocalDate.parse("2000-01-15"), "123 Main St");
 
@@ -50,7 +49,7 @@ class TraineeServiceTest {
         when(userService.generatePassword()).thenReturn("randomPass123");
         when(traineeRepository.save(any(Trainee.class))).thenReturn(trainee);
 
-        Trainee createdTrainee = traineeService.createTrainee(traineeDto);
+        Trainee createdTrainee = traineeService.createTrainee(traineeCreateDto);
 
         assertNotNull(createdTrainee);
         assertEquals("John.Doe", createdTrainee.getUser().getUsername());

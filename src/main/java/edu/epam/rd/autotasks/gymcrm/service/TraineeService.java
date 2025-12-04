@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TraineeDto;
-import edu.epam.rd.autotasks.gymcrm.dto.TraineeUpdateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
@@ -18,21 +17,21 @@ public class TraineeService {
     private final UserService userService;
     private final TraineeRepository traineeRepository;
 
-    public Trainee createTrainee(TraineeDto traineeDto) {
+    public Trainee createTrainee(TraineeCreateDto traineeCreateDto) {
         log.info("Creating new trainee: {} {}, Date of Birth={}, Address={}",
-                traineeDto.getFirstName(), traineeDto.getLastName(), traineeDto.getDateOfBirth(), traineeDto.getAddress());
+                traineeCreateDto.getFirstName(), traineeCreateDto.getLastName(), traineeCreateDto.getDateOfBirth(), traineeCreateDto.getAddress());
 
         User newUser = new User(
-                traineeDto.getFirstName(),
-                traineeDto.getLastName(),
-                userService.generateUsername(traineeDto.getFirstName(), traineeDto.getLastName()),
+                traineeCreateDto.getFirstName(),
+                traineeCreateDto.getLastName(),
+                userService.generateUsername(traineeCreateDto.getFirstName(), traineeCreateDto.getLastName()),
                 userService.generatePassword()
         );
 
         Trainee trainee = new Trainee(
                 newUser,
-                traineeDto.getDateOfBirth(),
-                traineeDto.getAddress()
+                traineeCreateDto.getDateOfBirth(),
+                traineeCreateDto.getAddress()
         );
         Trainee savedTrainee = traineeRepository.save(trainee);
 

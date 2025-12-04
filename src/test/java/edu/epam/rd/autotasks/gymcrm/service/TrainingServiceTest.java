@@ -1,6 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.TrainingDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.*;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
@@ -47,7 +47,7 @@ class TrainingServiceTest {
     @Test
     @Order(1)
     void createTraining_ShouldCreateAndReturnTraining() {
-        TrainingDto trainingDto = new TrainingDto(
+        TrainingCreateDto trainingCreateDto = new TrainingCreateDto(
                 1L, 2L, "Strength Training", "Strength", LocalDate.of(2025, 3, 10), Duration.ofMinutes(60)
         );
 
@@ -63,7 +63,7 @@ class TrainingServiceTest {
         when(trainingTypeRepository.findByTrainingTypeName("Strength")).thenReturn(Optional.of(trainingType));
         when(trainingRepository.save(any(Training.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Training createdTraining = trainingService.createTraining(trainingDto);
+        Training createdTraining = trainingService.createTraining(trainingCreateDto);
 
         assertNotNull(createdTraining);
         assertEquals("Strength Training", createdTraining.getTrainingName());
@@ -77,36 +77,36 @@ class TrainingServiceTest {
     @Test
     @Order(2)
     void createTraining_ShouldThrowException_WhenTraineeNotFound() {
-        TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
+        TrainingCreateDto trainingCreateDto = new TrainingCreateDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
         when(traineeRepository.findById(1L)).thenReturn(Optional.empty());
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> trainingService.createTraining(trainingDto));
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> trainingService.createTraining(trainingCreateDto));
         assertEquals("Trainee not found: 1", exception.getMessage());
     }
 
     @Test
     @Order(3)
     void createTraining_ShouldThrowException_WhenTrainerNotFound() {
-        TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
+        TrainingCreateDto trainingCreateDto = new TrainingCreateDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
         when(traineeRepository.findById(1L)).thenReturn(Optional.of(new Trainee()));
         when(trainerRepository.findById(2L)).thenReturn(Optional.empty());
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> trainingService.createTraining(trainingDto));
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> trainingService.createTraining(trainingCreateDto));
         assertEquals("Trainer not found: 2", exception.getMessage());
     }
 
     @Test
     @Order(4)
     void createTraining_ShouldThrowException_WhenTrainingTypeNotFound() {
-        TrainingDto trainingDto = new TrainingDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
+        TrainingCreateDto trainingCreateDto = new TrainingCreateDto(1L, 2L, "Yoga", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
         when(traineeRepository.findById(1L)).thenReturn(Optional.of(new Trainee()));
         when(trainerRepository.findById(2L)).thenReturn(Optional.of(new Trainer()));
         when(trainingTypeRepository.findByTrainingTypeName("Yoga")).thenReturn(Optional.empty());
 
-        Exception exception = assertThrows(NoSuchElementException.class, () -> trainingService.createTraining(trainingDto));
+        Exception exception = assertThrows(NoSuchElementException.class, () -> trainingService.createTraining(trainingCreateDto));
         assertEquals("Training Type not found: Yoga", exception.getMessage());
     }
 

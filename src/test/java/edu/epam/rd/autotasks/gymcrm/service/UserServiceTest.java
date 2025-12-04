@@ -1,6 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.CredentialsDto;
+import edu.epam.rd.autotasks.gymcrm.dto.auth.CredentialsDto;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.UserRepository;
 import org.junit.jupiter.api.*;
