@@ -9,11 +9,12 @@ public class GymCrmApplication {
 
     public static void main(String[] args) {
 
-        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(
+        try(AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(
                 AppConfig.class, JpaConfig.class, SecurityConfig.class
-        );
+        )) {
+            System.out.println("Spring Core App Started Successfully!");
+        }
 
-        System.out.println("Spring Core App Started Successfully!");
     }
 
 
