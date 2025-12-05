@@ -1,6 +1,9 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeListItemDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerProfileDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
@@ -10,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
@@ -21,64 +25,62 @@ public class TrainerService {
     private final TrainerRepository trainerRepository;
     private final TrainingTypeRepository trainingTypeRepository;
 
-    public Trainer createTrainer(TrainerCreateDto trainerCreateDto) {
+    public Map<String, String> createTrainer(TrainerCreateDto trainerCreateDto) {
         log.info("Creating new trainer: {} {}, Specialization={}",
-                trainerCreateDto.getFirstName(), trainerCreateDto.getLastName(), trainerCreateDto.getSpecialization());
+                trainerCreateDto.getFirstName(), trainerCreateDto.getLastName(), trainerCreateDto.getSpecializationId());
+
+        // preserve raw password to return to user (as requested in requirements)
+        String rawPassword = userService.generateRawPassword();
 
         User newUser = new User(
                 trainerCreateDto.getFirstName(),
                 trainerCreateDto.getLastName(),
                 userService.generateUsername(trainerCreateDto.getFirstName(), trainerCreateDto.getLastName()),
-                userService.generatePassword()
+                userService.hashPassword(rawPassword)
         );
 
-        TrainingType specialization = trainingTypeRepository.findByTrainingTypeName(trainerCreateDto.getSpecialization())
-                .orElseThrow(() -> new NoSuchElementException("Specialization not found: " + trainerCreateDto.getSpecialization()));
+        System.out.println(trainingTypeRepository.findAll());
+        TrainingType trainingType = trainingTypeRepository
+                .findById(trainerCreateDto.getSpecializationId())
+                .orElseThrow(NoSuchElementException::new);
 
-        Trainer trainer = new Trainer(newUser, specialization);
+        Trainer trainer = new Trainer(newUser, trainingType);
 
         Trainer savedTrainer = trainerRepository.save(trainer);
 
         log.info("Trainer successfully created: ID={}, Username={}, Specialization={}",
                 savedTrainer.getUser().getUserId(), savedTrainer.getUser().getUsername(), savedTrainer.getSpecialization());
 
-        return savedTrainer;
+        return Map.of(
+                "username", savedTrainer.getUser().getUsername(),
+                "password", rawPassword
+        );
     }
 
-    public Optional<Trainer> getTrainerByUsername(String username) {
-        log.info("Fetching trainee with Username={}", username);
+    public Optional<TrainerProfileDto> getTrainerProfile(String username) {
+        log.info("Fetching trainer with Username={}", username);
 
-        Optional<Trainer> trainer = trainerRepository.findByUsername(username);
+        // query the trainer itself
+        Trainer trainer = trainerRepository.findByUsername(username).orElse(null);
 
-        if (trainer.isPresent())
-            log.info("Trainee found: ID={}", trainer.get().getTrainerId());
-        else
-            log.warn("No trainee found with Username={}", username);
+        if (trainer == null) return Optional.empty();
 
-        return trainer;
+        // query associated trainees
+        List<TraineeListItemDto> trainees = trainerRepository.findTrainerTrainees(username);
+
+
+        TrainerProfileDto trainerProfileDto = new TrainerProfileDto(
+                trainer.getUser().getFirstName(),
+                trainer.getUser().getLastName(),
+                trainer.getSpecialization().getTrainingTypeId(),
+                trainer.getUser().isActive(),
+                trainees
+        );
+
+        return Optional.of(trainerProfileDto);
     }
 
-    public List<Trainer> getUnassignedTrainers(String username) {
+    public List<TrainerListItemDto> getUnassignedTrainers(String username) {
         return trainerRepository.findTrainersNotAssignedToTrainee(username);
-    }
-
-    public Trainer updateTrainerProfile(TrainerUpdateDto trainerUpdateDto, String username) {
-        log.info("Updating trainer profile: Username={}", username);
-
-        Trainer trainer = trainerRepository.findByUsername(username)
-                .orElseThrow(() -> new NoSuchElementException("Trainer not found with Username: " + username));
-
-        // Update only the profile related fields (we do not touch User entity)
-        if (trainerUpdateDto.getSpecialization() != null) {
-            TrainingType specialization = trainingTypeRepository.findByTrainingTypeName(trainerUpdateDto.getSpecialization())
-                    .orElseThrow(() -> new NoSuchElementException("Specialization not found: " + trainerUpdateDto.getSpecialization()));
-
-            trainer.setSpecialization(specialization);
-        }
-
-        Trainer updatedTrainer = trainerRepository.save(trainer);
-        log.info("Trainer updated successfully: Username={}, Specialization={}", updatedTrainer.getUser().getUsername(), updatedTrainer.getSpecialization());
-
-        return updatedTrainer;
     }
 }

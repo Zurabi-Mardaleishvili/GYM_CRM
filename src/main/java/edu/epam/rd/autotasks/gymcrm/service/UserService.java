@@ -2,6 +2,8 @@ package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.dto.auth.CredentialsDto;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.exception.InvalidCredentialsException;
+import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
 import edu.epam.rd.autotasks.gymcrm.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,13 +20,24 @@ public class UserService {
 
     private final SecureRandom random = new SecureRandom();
 
-    // Authentication assertion, raises exception if authentication fails
-    public void authenticate(CredentialsDto credentials) {
-        User user = userRepository.findByUsername(credentials.getUsername())
-                .orElseThrow(() -> new IllegalArgumentException("User not found: " + credentials.getUsername()));
 
-        if (!passwordEncoder.matches(credentials.getPassword(), user.getPassword()))
-            throw new IllegalArgumentException("Invalid password");
+    // Authentication assertion, raises exception if authentication fails
+    public void authenticate(String username, String password) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(UserNotFoundException::new);
+        if (!passwordEncoder.matches(password, user.getPassword()))
+            throw new InvalidCredentialsException();
+    }
+
+    // DTO overloaded, for convenience
+    public void authenticate(CredentialsDto credentials) {
+        this.authenticate(credentials.getUsername(), credentials.getPassword());
+    }
+
+    public void assertIdentity(String clientUsername, String targetUsername) {
+        if (!clientUsername.equals(targetUsername)) {
+            throw new InvalidCredentialsException();
+        }
     }
 
     public void updatePassword(String username, String newPassword) {
@@ -55,16 +68,14 @@ public class UserService {
         return username;
     }
 
-    public String generatePassword() {
+    public String generateRawPassword() {
         String allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+<>?";
-
-        String rawPassword = this.random.ints(10, 0, allowedChars.length())
+        return this.random.ints(10, 0, allowedChars.length())
                 .mapToObj(allowedChars::charAt)
                 .collect(StringBuilder::new, StringBuilder::append, StringBuilder::append).toString();
+    }
 
-        String hashedPassword = passwordEncoder.encode(rawPassword);
-        log.info("Generated and encoded password for new user");
-
-        return hashedPassword;
+    public String hashPassword(String rawPassword) {
+        return passwordEncoder.encode(rawPassword);
     }
 }

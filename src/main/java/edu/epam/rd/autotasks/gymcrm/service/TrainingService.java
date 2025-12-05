@@ -1,10 +1,13 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
+import edu.epam.rd.autotasks.gymcrm.dto.training.TraineeTrainingListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainerTrainingListItemDto;
 import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
+import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
@@ -22,24 +25,20 @@ import java.util.NoSuchElementException;
 public class TrainingService {
     private final TrainerRepository trainerRepository;
     private final TraineeRepository traineeRepository;
-    private final TrainingTypeRepository trainingTypeRepository;
     private final TrainingRepository trainingRepository;
 
     public Training createTraining(TrainingCreateDto trainingCreateDto) {
 
-        Trainee trainee = traineeRepository.findById(trainingCreateDto.getTraineeId())
-                .orElseThrow(() -> new IllegalArgumentException("Trainee not found: " + trainingCreateDto.getTraineeId()));
+        Trainee trainee = traineeRepository.findByUsername(trainingCreateDto.getTraineeUsername())
+                .orElseThrow(UserNotFoundException::new);
 
-        Trainer trainer = trainerRepository.findById(trainingCreateDto.getTrainerId())
-                .orElseThrow(() -> new IllegalArgumentException("Trainer not found: " + trainingCreateDto.getTrainerId()));
-
-        TrainingType trainingType = trainingTypeRepository.findByTrainingTypeName(trainingCreateDto.getTrainingTypeName())
-                .orElseThrow(() -> new NoSuchElementException("Training Type not found: " + trainingCreateDto.getTrainingTypeName()));
+        Trainer trainer = trainerRepository.findByUsername(trainingCreateDto.getTrainerUsername())
+                .orElseThrow(UserNotFoundException::new);
 
         Training training = new Training(
                 trainee,
                 trainer,
-                trainingType,
+                trainer.getSpecialization(), // Infer training type from trainer specialization
                 trainingCreateDto.getTrainingName(),
                 trainingCreateDto.getTrainingDate(),
                 trainingCreateDto.getTrainingDuration()
@@ -60,11 +59,11 @@ public class TrainingService {
         return savedTraining;
     }
 
-    public List<Training> getTraineeTrainings(String traineeUsername, LocalDate fromDate, LocalDate toDate, String trainerName, String trainingType) {
-        return trainingRepository.findTraineeTrainings(traineeUsername, fromDate, toDate, trainerName, trainingType);
+    public List<TraineeTrainingListItemDto> getTraineeTrainings(String traineeUsername, LocalDate fromDate, LocalDate toDate, String trainerName, Long trainingTypeId) {
+        return trainingRepository.findTraineeTrainings(traineeUsername, fromDate, toDate, trainerName, trainingTypeId);
     }
 
-    public List<Training> getTrainerTrainings(String trainerUsername, LocalDate fromDate, LocalDate toDate, String traineeName) {
+    public List<TrainerTrainingListItemDto> getTrainerTrainings(String trainerUsername, LocalDate fromDate, LocalDate toDate, String traineeName) {
         return trainingRepository.findTrainerTrainings(trainerUsername, fromDate, toDate, traineeName);
     }
 }
