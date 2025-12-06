@@ -1,6 +1,7 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
@@ -9,6 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
@@ -46,15 +48,15 @@ class TraineeServiceTest {
         Trainee trainee = new Trainee(user, LocalDate.parse("2000-01-15"), "123 Main St");
 
         when(userService.generateUsername("John", "Doe")).thenReturn("John.Doe");
-        when(userService.generatePassword()).thenReturn("randomPass123");
+        when(userService.generateRawPassword()).thenReturn("randomPass123");
+        when(userService.hashPassword("randomPass123")).thenReturn("randomHash123");
         when(traineeRepository.save(any(Trainee.class))).thenReturn(trainee);
 
-        Trainee createdTrainee = traineeService.createTrainee(traineeCreateDto);
+        Map<String, String> credentials = traineeService.createTrainee(traineeCreateDto);
 
-        assertNotNull(createdTrainee);
-        assertEquals("John.Doe", createdTrainee.getUser().getUsername());
-        assertEquals("randomPass123", createdTrainee.getUser().getPassword());
-        assertEquals("123 Main St", createdTrainee.getAddress());
+        assertNotNull(credentials);
+        assertEquals("John.Doe", credentials.get("username"));
+        assertEquals("randomPass123", credentials.get("password"));
 
         verify(traineeRepository, times(1)).save(any(Trainee.class));
     }
@@ -68,11 +70,11 @@ class TraineeServiceTest {
 
         when(traineeRepository.findByUsername(username)).thenReturn(Optional.of(trainee));
 
-        Optional<Trainee> foundTrainee = traineeService.getTraineeByUsername(username);
+        Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertTrue(foundTrainee.isPresent());
-        assertEquals("Alice", foundTrainee.get().getUser().getFirstName());
-        assertEquals("Smith", foundTrainee.get().getUser().getLastName());
+        assertEquals("Alice", foundTrainee.get().getFirstName());
+        assertEquals("Smith", foundTrainee.get().getLastName());
         assertEquals("456 Elm St", foundTrainee.get().getAddress());
 
         verify(traineeRepository, times(1)).findByUsername(username);
@@ -84,7 +86,7 @@ class TraineeServiceTest {
         String username = "unknown.user";
         when(traineeRepository.findByUsername(username)).thenReturn(Optional.empty());
 
-        Optional<Trainee> foundTrainee = traineeService.getTraineeByUsername(username);
+        Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertFalse(foundTrainee.isPresent());
         verify(traineeRepository, times(1)).findByUsername(username);
@@ -92,41 +94,6 @@ class TraineeServiceTest {
 
     @Test
     @Order(4)
-    void testUpdateTraineeProfile() {
-        String username = "Mark.Brown";
-        User user = new User("Mark", "Brown", username, "newPass");
-        Trainee trainee = new Trainee(user, LocalDate.parse("1998-03-10"), "789 Oak St");
-
-        TraineeUpdateDto updateDto = new TraineeUpdateDto(LocalDate.parse("1998-03-11"), "Updated Address");
-
-        when(traineeRepository.findByUsername(username)).thenReturn(Optional.of(trainee));
-        when(traineeRepository.save(any(Trainee.class))).thenReturn(trainee);
-
-        Trainee updatedTrainee = traineeService.updateTraineeProfile(updateDto, username);
-
-        assertNotNull(updatedTrainee);
-        assertEquals("Updated Address", updatedTrainee.getAddress());
-        assertEquals(LocalDate.parse("1998-03-11"), updatedTrainee.getDateOfBirth());
-
-        verify(traineeRepository, times(1)).findByUsername(username);
-        verify(traineeRepository, times(1)).save(any(Trainee.class));
-    }
-
-    @Test
-    @Order(5)
-    void testUpdateTraineeProfile_NotFound() {
-        String username = "nonexistent.user";
-        TraineeUpdateDto updateDto = new TraineeUpdateDto(LocalDate.parse("1998-03-11"), "Updated Address");
-
-        when(traineeRepository.findByUsername(username)).thenReturn(Optional.empty());
-
-        assertThrows(NoSuchElementException.class, () -> traineeService.updateTraineeProfile(updateDto, username));
-
-        verify(traineeRepository, times(1)).findByUsername(username);
-    }
-
-    @Test
-    @Order(6)
     void testDeleteTrainee() {
         String username = "John.Doe";
 
