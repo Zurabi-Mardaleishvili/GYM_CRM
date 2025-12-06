@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "trainers")
-public class Trainer extends User{
+public class Trainer{
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
