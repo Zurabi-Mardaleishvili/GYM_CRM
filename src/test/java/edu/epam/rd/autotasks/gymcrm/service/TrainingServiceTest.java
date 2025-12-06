@@ -52,7 +52,7 @@ class TrainingServiceTest {
     void createTraining_ShouldCreateAndReturnTraining() {
         TrainingCreateDto dto = new TrainingCreateDto(
                 "john.doe", "trainer.doe", "Strength Training",
-                LocalDate.of(2025, 3, 10), 60L
+                LocalDate.of(2025, 3, 10), Duration.ofMinutes(60)
         );
 
         User traineeUser = new User("John", "Doe", "john.doe", "password123");
@@ -80,7 +80,7 @@ class TrainingServiceTest {
     @Test
     @Order(2)
     void createTraining_ShouldThrowException_WhenTraineeNotFound() {
-        TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), 45L);
+        TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
         when(traineeRepository.findByUsername("john.doe")).thenReturn(Optional.empty());
 
@@ -90,7 +90,7 @@ class TrainingServiceTest {
     @Test
     @Order(3)
     void createTraining_ShouldThrowException_WhenTrainerNotFound() {
-        TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), 45L);
+        TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
         when(traineeRepository.findByUsername("john.doe")).thenReturn(Optional.of(new Trainee()));
         when(trainerRepository.findByUsername("trainer.doe")).thenReturn(Optional.empty());

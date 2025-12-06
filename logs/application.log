@@ -463,3 +463,93 @@ Caused by: java.sql.SQLException: No suitable driver found for ${spring.datasour
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
 2025-11-25 02:41:34 [main] WARN  o.s.c.a.AnnotationConfigApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in edu.epam.rd.autotasks.gymcrm.config.JpaConfig: class org.hibernate.mapping.JoinedSubclass cannot be cast to class org.hibernate.mapping.RootClass (org.hibernate.mapping.JoinedSubclass and org.hibernate.mapping.RootClass are in unnamed module of loader 'app')
+2025-12-07 01:00:49 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-07 01:00:49 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-07 01:00:50 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-07 01:00:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 12852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-07 01:00:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 01:00:53 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 5b83482e-822b-4298-bbb9-5ee114290854
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 01:00:53 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-07 01:00:54 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-07 01:00:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-07 01:00:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 4.651 seconds (process running for 6.916)
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null, Address=123 Main St
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-07 01:00:54 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@603b9d4b
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-07 01:00:55 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-07 01:00:55 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 12852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 01:00:55 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: e429f5c5-f6d9-4ff2-a749-2f9f36e2831d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 01:00:55 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-07 01:00:55 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-07 01:00:55 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-07 01:00:55 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-07 01:00:55 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 0.642 seconds (process running for 8.486)
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-07 01:00:56 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest]: TrainingTypeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-07 01:00:56 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Starting TrainingTypeControllerTest using Java 20.0.2 with PID 12852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 01:00:56 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: bb69a3e5-bff4-48c5-bee7-47f491e7717f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 01:00:56 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-07 01:00:56 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-07 01:00:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-07 01:00:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Started TrainingTypeControllerTest in 0.459 seconds (process running for 9.313)
+2025-12-07 01:00:56 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-07 01:00:56 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 12852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-07 01:00:56 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 01:00:57 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 47f225a8-e9fe-404e-b3f7-cd86a6bc972d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 01:00:57 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-07 01:00:57 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-07 01:00:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-07 01:00:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-07 01:00:57 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 0.411 seconds (process running for 9.774)
+2025-12-07 01:00:57 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-07 01:00:57 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-07 01:00:57 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 12852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-07 01:00:57 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 01:00:57 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: fd1d6f11-200f-4b7a-95fb-fe17e0213ebf
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 01:00:57 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-07 01:00:57 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-07 01:00:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-07 01:00:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-07 01:00:57 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 0.295 seconds (process running for 10.156)
+2025-12-07 01:00:57 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H

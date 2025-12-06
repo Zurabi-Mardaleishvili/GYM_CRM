@@ -16,10 +16,10 @@ import java.time.LocalDate;
 public class TrainingCreateDto {
 
     @NotNull(message = "Trainee username is required")
-    private Long traineeUsername;
+    private String traineeUsername;
 
     @NotNull(message = "Trainer username is required")
-    private Long trainerUsername;
+    private String trainerUsername;
 
     @NotBlank(message = "Training name is required")
     private String trainingName;
