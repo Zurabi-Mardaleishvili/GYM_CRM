@@ -72,7 +72,7 @@ class TrainingServiceTest {
         assertEquals("Strength Training", createdTraining.getTrainingName());
         assertEquals(specialization, createdTraining.getTrainingType());
         assertEquals(LocalDate.of(2025, 3, 10), createdTraining.getTrainingDate());
-        assertEquals(60L, createdTraining.getTrainingDuration());
+        assertEquals(Duration.ofMinutes(60), createdTraining.getTrainingDuration());
 
         verify(trainingRepository, times(1)).save(any(Training.class));
     }
