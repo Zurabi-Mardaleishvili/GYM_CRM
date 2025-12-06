@@ -2,6 +2,7 @@ package edu.epam.rd.autotasks.gymcrm.controller;
 
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.training.TrainerTrainingListItemDto;
 import edu.epam.rd.autotasks.gymcrm.service.TrainerService;
 import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
@@ -45,6 +46,24 @@ public class TrainerController {
 
         Optional<TrainerProfileDto> trainer = trainerService.getTrainerProfile(username);
         return trainer.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{username}")
+    @Operation(summary = "Update trainer profile")
+    public ResponseEntity<TrainerProfileDto> updateTrainerProfile(
+            @RequestHeader("X-Username") String authUsername,
+            @RequestHeader("X-Password") String authPassword,
+            @PathVariable String username,
+            @RequestBody TrainerUpdateDto trainerUpdateDto) {
+
+        userService.authenticate(authUsername, authPassword);
+        userService.assertIdentity(authUsername, username);
+
+        Optional<TrainerProfileDto> updatedTrainer = trainerService.updateTrainerProfile(trainerUpdateDto);
+
+        return updatedTrainer.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+
     }
 
     @PatchMapping("/{username}")

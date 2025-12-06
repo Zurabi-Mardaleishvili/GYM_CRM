@@ -4,6 +4,7 @@ import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeListItemDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
@@ -78,6 +79,32 @@ public class TrainerService {
         );
 
         return Optional.of(trainerProfileDto);
+    }
+
+    public Optional<TrainerProfileDto> updateTrainerProfile(TrainerUpdateDto trainerUpdateDto) {
+        log.info("Updating trainer with Username={}", trainerUpdateDto.getUsername());
+
+        // query the trainer itself
+        Trainer trainer = trainerRepository.findByUsername(trainerUpdateDto.getUsername()).orElse(null);
+
+        if (trainer == null) return Optional.empty();
+
+        trainer.getUser().setUsername(trainerUpdateDto.getUsername());
+        trainer.getUser().setFirstName(trainerUpdateDto.getFirstName());
+        trainer.getUser().setLastName(trainerUpdateDto.getLastName());
+
+        Trainer updatedTrainer = trainerRepository.save(trainer);
+
+        log.info("Trainer successfully updated: ID={}, Username={}",
+                updatedTrainer.getUser().getUserId(), updatedTrainer.getUser().getUsername());
+
+        return Optional.of(new TrainerProfileDto(
+                updatedTrainer.getUser().getFirstName(),
+                updatedTrainer.getUser().getLastName(),
+                updatedTrainer.getSpecialization().getTrainingTypeId(),
+                updatedTrainer.getUser().isActive(),
+                trainerRepository.findTrainerTrainees(trainerUpdateDto.getUsername())
+        ));
     }
 
     public List<TrainerListItemDto> getUnassignedTrainers(String username) {

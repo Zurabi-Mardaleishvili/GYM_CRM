@@ -2,6 +2,7 @@ package edu.epam.rd.autotasks.gymcrm.controller;
 
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
 import edu.epam.rd.autotasks.gymcrm.dto.training.TraineeTrainingListItemDto;
 import edu.epam.rd.autotasks.gymcrm.service.TraineeService;
@@ -48,6 +49,22 @@ public class TraineeController {
 
         Optional<TraineeProfileDto> trainee = traineeService.getTraineeProfile(username);
         return trainee.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PutMapping(("/{username}"))
+    @Operation(summary = "Update trainee profile")
+    public ResponseEntity<TraineeProfileDto> updateTraineeProfile(
+            @RequestHeader("X-Username") String authUsername,
+            @RequestHeader("X-Password") String authPassword,
+            @PathVariable String username,
+            @RequestBody TraineeUpdateDto traineeUpdateDto) {
+
+        userService.authenticate(authUsername, authPassword);
+        userService.assertIdentity(authUsername, username);
+
+        Optional<TraineeProfileDto> updatedTrainee = traineeService.updateTraineeProfile(traineeUpdateDto);
+
+        return updatedTrainee.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PatchMapping("/{username}")

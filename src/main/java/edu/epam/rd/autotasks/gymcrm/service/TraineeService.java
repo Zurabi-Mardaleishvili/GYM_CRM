@@ -2,6 +2,7 @@ package edu.epam.rd.autotasks.gymcrm.service;
 
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
@@ -76,6 +77,39 @@ public class TraineeService {
 
         return Optional.of(traineeProfileDto);
     }
+
+    public Optional<TraineeProfileDto> updateTraineeProfile(TraineeUpdateDto traineeUpdateDto) {
+        log.info("Updating trainee with Username={}", traineeUpdateDto.getUsername());
+
+        // query the trainee itself
+        Trainee trainee = traineeRepository.findByUsername(traineeUpdateDto.getUsername()).orElse(null);
+
+        if (trainee == null) return Optional.empty();
+
+        trainee.getUser().setUsername(traineeUpdateDto.getUsername());
+        trainee.getUser().setFirstName(traineeUpdateDto.getFirstName());
+        trainee.getUser().setLastName(traineeUpdateDto.getLastName());
+
+        if (traineeUpdateDto.getDateOfBirth() != null)
+            trainee.setDateOfBirth(traineeUpdateDto.getDateOfBirth());
+        if (traineeUpdateDto.getAddress() != null)
+            trainee.setAddress(traineeUpdateDto.getAddress());
+
+        Trainee updatedTrainee = traineeRepository.save(trainee);
+
+        log.info("Trainee with Username={} successfully updated", traineeUpdateDto.getUsername());
+
+        return Optional.of(new TraineeProfileDto(
+                updatedTrainee.getUser().getFirstName(),
+                updatedTrainee.getUser().getLastName(),
+                updatedTrainee.getDateOfBirth(),
+                updatedTrainee.getAddress(),
+                updatedTrainee.getUser().isActive(),
+                traineeRepository.findTraineeTrainers(traineeUpdateDto.getUsername())
+        ));
+    }
+
+
 
     public void deleteTrainee(String username) {
         log.info("Attempting to delete trainee with Username={}", username);
