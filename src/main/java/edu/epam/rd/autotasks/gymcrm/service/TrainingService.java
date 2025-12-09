@@ -6,18 +6,15 @@ import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
-import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
-import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @Slf4j
 @Service

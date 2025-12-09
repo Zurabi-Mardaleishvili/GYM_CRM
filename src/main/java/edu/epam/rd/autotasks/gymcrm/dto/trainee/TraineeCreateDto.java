@@ -1,7 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.dto.trainee;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import lombok.AllArgsConstructor;
 import lombok.Data;

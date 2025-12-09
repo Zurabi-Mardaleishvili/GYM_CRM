@@ -5,8 +5,6 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
-import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
-import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
