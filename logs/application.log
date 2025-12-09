@@ -2461,3 +2461,346 @@ This generated password is for development use only. Your security configuration
 2025-12-07 02:46:18 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
 2025-12-07 02:46:18 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
 2025-12-07 02:46:18 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-10 01:58:01 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-10 01:58:01 [main] INFO  e.e.r.a.gymcrm.GymCrmApplication - Starting GymCrmApplication using Java 20.0.2 with PID 4744 (C:\autocode-demo\gym-crm\target\classes started by User in C:\autocode-demo\gym-crm)
+2025-12-10 01:58:01 [main] INFO  e.e.r.a.gymcrm.GymCrmApplication - The following 1 profile is active: "dev"
+2025-12-10 01:58:02 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-10 01:58:02 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 49 ms. Found 5 JPA repository interfaces.
+2025-12-10 01:58:03 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9000 (http)
+2025-12-10 01:58:03 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9000"]
+2025-12-10 01:58:03 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-10 01:58:03 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-10 01:58:03 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-10 01:58:03 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1525 ms
+2025-12-10 01:58:03 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-10 01:58:03 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.33.Final
+2025-12-10 01:58:03 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-12-10 01:58:03 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-10 01:58:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-10 01:58:03 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@647af13d
+2025-12-10 01:58:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-10 01:58:03 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.6
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-12-10 01:58:04 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-12-10 01:58:04 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Warning Code: 0, SQLState: 00000
+2025-12-10 01:58:04 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - constraint "uk8oq1i4b9q9bxv4p6tw05na3lq" of relation "training_types" does not exist, skipping
+2025-12-10 01:58:05 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-10 01:58:05 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-12-10 01:58:06 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeding database from file: src/main/resources/seed.json
+2025-12-10 01:58:06 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 23502
+2025-12-10 01:58:06 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - ERROR: null value in column "trainingtypeid" of relation "training_types" violates not-null constraint
+  Detail: Failing row contains (null, null, 1, Strength Training).
+2025-12-10 01:58:06 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'storageSeed': Invocation of init method failed
+2025-12-10 01:58:06 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-10 01:58:06 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-12-10 01:58:06 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-12-10 01:58:06 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-12-10 01:58:06 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-12-10 01:58:06 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'storageSeed': Invocation of init method failed
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:222)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at edu.epam.rd.autotasks.gymcrm.GymCrmApplication.main(GymCrmApplication.java:10)
+Caused by: org.springframework.dao.DataIntegrityViolationException: could not execute statement [ERROR: null value in column "trainingtypeid" of relation "training_types" violates not-null constraint
+  Detail: Failing row contains (null, null, 1, Strength Training).] [insert into training_types (training_type_name,training_type_id) values (?,?)]; SQL [insert into training_types (training_type_name,training_type_id) values (?,?)]; constraint [trainingtypeid" of relation "training_types]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:294)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:256)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:241)
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:567)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:795)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:758)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.commitTransactionAfterReturning(TransactionAspectSupport.java:698)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:416)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:165)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy2/jdk.proxy2.$Proxy171.save(Unknown Source)
+	at edu.epam.rd.autotasks.gymcrm.seed.StorageSeed.seedDatabase(StorageSeed.java:56)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	... 20 common frames omitted
+Caused by: org.hibernate.exception.ConstraintViolationException: could not execute statement [ERROR: null value in column "trainingtypeid" of relation "training_types" violates not-null constraint
+  Detail: Failing row contains (null, null, 1, Strength Training).] [insert into training_types (training_type_name,training_type_id) values (?,?)]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:97)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
+	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:197)
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.performNonBatchedMutation(AbstractMutationExecutor.java:134)
+	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:55)
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:55)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.doStaticInserts(InsertCoordinatorStandard.java:194)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.coordinateInsert(InsertCoordinatorStandard.java:132)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.insert(InsertCoordinatorStandard.java:104)
+	at org.hibernate.action.internal.EntityInsertAction.execute(EntityInsertAction.java:110)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:644)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:511)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:414)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:41)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127)
+	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1429)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:491)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2354)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:1978)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:439)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl.beforeCompletionCallback(JdbcResourceLocalTransactionCoordinatorImpl.java:169)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl$TransactionDriverControlImpl.commit(JdbcResourceLocalTransactionCoordinatorImpl.java:267)
+	at org.hibernate.engine.transaction.internal.TransactionImpl.commit(TransactionImpl.java:101)
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:563)
+	... 38 common frames omitted
+Caused by: org.postgresql.util.PSQLException: ERROR: null value in column "trainingtypeid" of relation "training_types" violates not-null constraint
+  Detail: Failing row contains (null, null, 1, Strength Training).
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:194)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:155)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:194)
+	... 59 common frames omitted
+2025-12-10 02:08:33 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-10 02:08:33 [main] INFO  e.e.r.a.gymcrm.GymCrmApplication - Starting GymCrmApplication using Java 20.0.2 with PID 4504 (C:\autocode-demo\gym-crm\target\classes started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:08:33 [main] INFO  e.e.r.a.gymcrm.GymCrmApplication - The following 1 profile is active: "dev"
+2025-12-10 02:08:34 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-10 02:08:34 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 91 ms. Found 5 JPA repository interfaces.
+2025-12-10 02:08:35 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9000 (http)
+2025-12-10 02:08:35 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9000"]
+2025-12-10 02:08:35 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-10 02:08:35 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-10 02:08:35 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-10 02:08:35 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2336 ms
+2025-12-10 02:08:36 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-10 02:08:36 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.33.Final
+2025-12-10 02:08:36 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-12-10 02:08:36 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-10 02:08:36 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-10 02:08:36 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2314cd97
+2025-12-10 02:08:36 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-10 02:08:37 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.6
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-12-10 02:08:38 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-12-10 02:08:38 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-10 02:08:38 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeding database from file: src/main/resources/seed.json
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Training Type: Name=Strength Training, ID=1
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Training Type: Name=Cardio Fitness, ID=2
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Training Type: Name=Yoga, ID=3
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: Jack Johnson, Date of Birth=1995-04-20, Address=123 Main St
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Jack.Johnson
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=Jack.Johnson, ID=1, Address=123 Main St
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Trainee: Username=Jack.Johnson
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: Will Smith, Date of Birth=1997-12-11, Address=456 Park Ave
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Will.Smith
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=Will.Smith, ID=2, Address=456 Park Ave
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Trainee: Username=Will.Smith
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: Nick Brown, Specialization=1
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Nick.Brown
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=3, Username=Nick.Brown, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@64f514d2
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Trainer: Username=Nick.Brown
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: Emma Clark, Specialization=2
+2025-12-10 02:08:40 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: Emma.Clark
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=4, Username=Emma.Clark, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@21fba6fd
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Trainer: Username=Emma.Clark
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=1, Trainee=Jack.Johnson, Trainer=Nick.Brown, Training Type=Strength Training, Training Name=Strength Basics, Training Date=2025-03-10, Training Duration=PT1M
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Training: Name=Strength Basics, Type=Strength Training, TraineeID=edu.epam.rd.autotasks.gymcrm.entity.Trainee@12bc9450, TrainerID=edu.epam.rd.autotasks.gymcrm.entity.Trainer@18c9291e
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=2, Trainee=Will.Smith, Trainer=Emma.Clark, Training Type=Cardio Fitness, Training Name=Advanced Cardio, Training Date=2025-03-15, Training Duration=PT45S
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeded Training: Name=Advanced Cardio, Type=Cardio Fitness, TraineeID=edu.epam.rd.autotasks.gymcrm.entity.Trainee@493d8aa7, TrainerID=edu.epam.rd.autotasks.gymcrm.entity.Trainer@c0c9d4a
+2025-12-10 02:08:41 [main] INFO  e.e.r.a.gymcrm.seed.StorageSeed - Seeding completed successfully!
+2025-12-10 02:08:41 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-12-10 02:08:42 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c5093ecb-e15b-4d61-a631-80ba4f88da27
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:08:42 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:08:42 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoints beneath base path '/actuator'
+2025-12-10 02:08:42 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9000"]
+2025-12-10 02:08:42 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 9000 (http) with context path '/'
+2025-12-10 02:08:42 [main] INFO  e.e.r.a.gymcrm.GymCrmApplication - Started GymCrmApplication in 9.628 seconds (process running for 10.633)
+2025-12-10 02:08:42 [RMI TCP Connection(1)-192.168.100.78] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-10 02:08:42 [RMI TCP Connection(1)-192.168.100.78] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-10 02:08:42 [RMI TCP Connection(1)-192.168.100.78] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2025-12-10 02:12:26 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-10 02:12:26 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-12-10 02:12:26 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-10 02:12:26 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-12-10 02:12:26 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-12-10 02:12:42 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-10 02:12:43 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-10 02:12:43 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-10 02:12:43 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 24000 (started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:12:43 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-10 02:12:47 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c16060ef-7ad5-4024-9f51-7a13520200ba
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:12:47 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:12:47 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-10 02:12:47 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-10 02:12:47 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 4.772 seconds (process running for 7.016)
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-10 02:12:48 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-10 02:12:48 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe, Date of Birth=2000-01-15, Address=123 Main St
+2025-12-10 02:12:48 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null, Address=123 Main St
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@767cc126
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-10 02:12:49 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-10 02:12:49 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 24000 (started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - The following 1 profile is active: "dev"
+2025-12-10 02:12:49 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c2ccc199-2eeb-4b7e-a477-6b93f38ab9db
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:12:49 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:12:49 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-10 02:12:49 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-10 02:12:49 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 0.629 seconds (process running for 8.888)
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [DELETE] /trainees/trainee1
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [DELETE] /trainees/trainee1 -> status: 200
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainees/trainee1
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainees/trainee1 -> status: 200
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainees/trainee1?isActive=true
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainees/trainee1 -> status: 200
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1
+2025-12-10 02:12:49 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1 -> status: 200
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainees
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainees -> status: 201
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/unassigned-trainers
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/unassigned-trainers -> status: 200
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/trainings
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/trainings -> status: 200
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-10 02:12:50 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest]: TrainingTypeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-10 02:12:50 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Starting TrainingTypeControllerTest using Java 20.0.2 with PID 24000 (started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - The following 1 profile is active: "dev"
+2025-12-10 02:12:50 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: b33635e7-58e1-4a15-93de-ecd5bcf235e8
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:12:50 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:12:50 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-10 02:12:50 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-10 02:12:50 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Started TrainingTypeControllerTest in 0.435 seconds (process running for 9.843)
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /training-types
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /training-types -> status: 200
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /training-types
+2025-12-10 02:12:50 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /training-types -> status: 401
+2025-12-10 02:12:50 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-10 02:12:50 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 24000 (started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:12:50 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - The following 1 profile is active: "dev"
+2025-12-10 02:12:51 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 8da06618-045e-46e5-a3b4-588be6e4eb90
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:12:51 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:12:51 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-10 02:12:51 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-10 02:12:51 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 0.397 seconds (process running for 10.306)
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1 -> status: 200
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1/trainings
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1/trainings -> status: 200
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainers/trainer1?isActive=true
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainers/trainer1 -> status: 200
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainers/trainer1
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainers/trainer1 -> status: 200
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainers
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainers -> status: 201
+2025-12-10 02:12:51 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-10 02:12:51 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 24000 (started by User in C:\autocode-demo\gym-crm)
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - The following 1 profile is active: "dev"
+2025-12-10 02:12:51 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c098cae9-a170-4e33-a9cd-97c4ae593dce
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-10 02:12:51 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-10 02:12:51 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-10 02:12:51 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-10 02:12:51 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 0.346 seconds (process running for 10.765)
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-10 02:12:51 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 401
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-10 02:12:51 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 401
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-10 02:12:51 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H
