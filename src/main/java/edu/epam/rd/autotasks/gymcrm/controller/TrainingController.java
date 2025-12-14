@@ -2,7 +2,6 @@ package edu.epam.rd.autotasks.gymcrm.controller;
 
 import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
-import edu.epam.rd.autotasks.gymcrm.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
