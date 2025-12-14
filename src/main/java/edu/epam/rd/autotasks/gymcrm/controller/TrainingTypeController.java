@@ -21,16 +21,10 @@ import java.util.List;
 public class TrainingTypeController {
 
     private final TrainingTypeService trainingTypeService;
-    private final UserService userService;
 
     @GetMapping
     @Operation(summary = "Get all training types")
-    public ResponseEntity<List<TrainingType>> getAllTrainingTypes(
-            @RequestHeader("X-Username") String authUsername,
-            @RequestHeader("X-Password") String authPassword) {
-
-        userService.authenticate(authUsername, authPassword);
-
+    public ResponseEntity<List<TrainingType>> getAllTrainingTypes() {
         return ResponseEntity.ok(trainingTypeService.getAllTrainingTypes());
     }
 }
