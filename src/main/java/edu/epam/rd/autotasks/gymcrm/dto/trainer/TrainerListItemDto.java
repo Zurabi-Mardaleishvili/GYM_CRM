@@ -1,18 +1,9 @@
 package edu.epam.rd.autotasks.gymcrm.dto.trainer;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class TrainerListItemDto {
-    private String username;
-
-    private String firstName;
-
-    private String lastName;
-
-    private Long specializationId;
-}
+public record TrainerListItemDto(
+        String username,
+        String firstName,
+        String lastName,
+        Long specializationId
+) {}

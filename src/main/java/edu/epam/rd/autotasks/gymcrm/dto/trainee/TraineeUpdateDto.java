@@ -7,20 +7,10 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class TraineeUpdateDto {
-    @NotBlank
-    private String username;
-
-    @NotBlank
-    private String firstName;
-
-    @NotBlank
-    private String lastName;
-
-    private LocalDate dateOfBirth;
-
-    private String address;
-}
+public record TraineeUpdateDto(
+        @NotBlank String username,
+        @NotBlank String firstName,
+        @NotBlank String lastName,
+        LocalDate dateOfBirth,
+        String address
+) {}

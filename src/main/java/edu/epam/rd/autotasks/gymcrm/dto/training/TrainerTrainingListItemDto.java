@@ -1,23 +1,13 @@
 package edu.epam.rd.autotasks.gymcrm.dto.training;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.time.Duration;
 import java.time.LocalDate;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class TrainerTrainingListItemDto {
-    private String trainingName;
-
-    private LocalDate trainingDate;
-
-    private Long trainingTypeId;
-
-    private Duration trainingDuration;
-
-    private String traineeUsername;
-}
+public record TrainerTrainingListItemDto(
+        String trainingName,
+        LocalDate trainingDate,
+        Long trainingTypeId,
+        Duration trainingDuration,
+        String traineeUsername
+) {}
