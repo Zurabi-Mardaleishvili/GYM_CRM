@@ -13,11 +13,11 @@ import java.util.Optional;
 
 @Repository
 public interface TrainerRepository extends JpaRepository<Trainer, Long> {
-    @Query("SELECT t FROM Trainer t WHERE t.user.username = :username")
-    Optional<Trainer> findByUsername(@Param("username") String username);
+
+    Optional<Trainer> findByUserUsername(String username);
 
     @Query("""
-        SELECT new edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeListItemDto(
+        SELECT DISTINCT new edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeListItemDto(
             tre.user.username,
             tre.user.firstName,
             tre.user.lastName
@@ -31,7 +31,7 @@ public interface TrainerRepository extends JpaRepository<Trainer, Long> {
 
     // Select all trainers that are not in trainings assigned to the given trainee
     @Query("""
-        SELECT new edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto(
+        SELECT DISTINCT new edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto(
             tr.user.username,
             tr.user.firstName,
             tr.user.lastName,

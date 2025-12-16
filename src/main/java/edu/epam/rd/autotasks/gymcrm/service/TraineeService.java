@@ -57,7 +57,7 @@ public class TraineeService {
         log.info("Fetching trainee with Username={}", username);
 
         // query the trainer itself
-        Trainee trainee = traineeRepository.findByUsername(username).orElse(null);
+        Trainee trainee = traineeRepository.findByUserUsername(username).orElse(null);
 
         if (trainee == null) return Optional.empty();
 
@@ -81,7 +81,7 @@ public class TraineeService {
         log.info("Updating trainee with Username={}", traineeUpdateDto.getUsername());
 
         // query the trainee itself
-        Trainee trainee = traineeRepository.findByUsername(traineeUpdateDto.getUsername()).orElse(null);
+        Trainee trainee = traineeRepository.findByUserUsername(traineeUpdateDto.getUsername()).orElse(null);
 
         if (trainee == null) return Optional.empty();
 
@@ -113,7 +113,7 @@ public class TraineeService {
     public void deleteTrainee(String username) {
         log.info("Attempting to delete trainee with Username={}", username);
 
-        traineeRepository.deleteByUsername(username);
+        traineeRepository.deleteByUserUsername(username);
 
         log.info("Trainee with Username={} successfully deleted", username);
     }

@@ -26,10 +26,10 @@ public class TrainingService {
 
     public Training createTraining(TrainingCreateDto trainingCreateDto) {
 
-        Trainee trainee = traineeRepository.findByUsername(trainingCreateDto.getTraineeUsername())
+        Trainee trainee = traineeRepository.findByUserUsername(trainingCreateDto.getTraineeUsername())
                 .orElseThrow(UserNotFoundException::new);
 
-        Trainer trainer = trainerRepository.findByUsername(trainingCreateDto.getTrainerUsername())
+        Trainer trainer = trainerRepository.findByUserUsername(trainingCreateDto.getTrainerUsername())
                 .orElseThrow(UserNotFoundException::new);
 
         Training training = new Training(

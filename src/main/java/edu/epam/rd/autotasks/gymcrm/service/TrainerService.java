@@ -62,7 +62,7 @@ public class TrainerService {
         log.info("Fetching trainer with Username={}", username);
 
         // query the trainer itself
-        Trainer trainer = trainerRepository.findByUsername(username).orElse(null);
+        Trainer trainer = trainerRepository.findByUserUsername(username).orElse(null);
 
         if (trainer == null) return Optional.empty();
 
@@ -85,7 +85,7 @@ public class TrainerService {
         log.info("Updating trainer with Username={}", trainerUpdateDto.getUsername());
 
         // query the trainer itself
-        Trainer trainer = trainerRepository.findByUsername(trainerUpdateDto.getUsername()).orElse(null);
+        Trainer trainer = trainerRepository.findByUserUsername(trainerUpdateDto.getUsername()).orElse(null);
 
         if (trainer == null) return Optional.empty();
 
