@@ -9,15 +9,16 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "trainers")
+@Table(name = "trainer")
 public class Trainer{
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
     private Long trainerId; // primary key for Trainer
 
     @ManyToOne
-    @JoinColumn(name = "training_type_id", nullable = false)
+    @JoinColumn(name = "specialization_id", nullable = false)
     private TrainingType specialization;
 
     @OneToOne(cascade = CascadeType.ALL)

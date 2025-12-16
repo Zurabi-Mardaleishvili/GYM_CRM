@@ -16,13 +16,14 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED) // Ensures separate tables
-@Table(name = "users")
+@Table(name = "user")
 public class User implements UserDetails {
 
     private enum Role {USER, ADMIN}
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
     private Long userId;
 
     @Column(nullable = false)
