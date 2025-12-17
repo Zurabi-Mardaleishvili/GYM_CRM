@@ -21,7 +21,6 @@ import org.springframework.stereotype.Component;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Component
@@ -61,14 +60,14 @@ public class StorageSeed {
 
             // Load trainees
             for (TraineeCreateDto traineeCreateDto : seedData.getTrainees()) {
-                Map<String, String> createdTrainee = traineeService.createTrainee(traineeCreateDto);
-                log.info("Seeded Trainee: Username={}", createdTrainee.get("username"));
+                TraineeService.TraineeCreateResponse createdTrainee = traineeService.createTrainee(traineeCreateDto);
+                log.info("Seeded Trainee: Username={}", createdTrainee.username());
             }
 
             // Load trainers
             for (TrainerCreateDto trainerCreateDto : seedData.getTrainers()) {
-                Map<String, String> createdTrainer = trainerService.createTrainer(trainerCreateDto);
-                log.info("Seeded Trainer: Username={}", createdTrainer.get("username"));
+                TrainerService.TrainerCreateResponse createdTrainer = trainerService.createTrainer(trainerCreateDto);
+                log.info("Seeded Trainer: Username={}", createdTrainer.username());
             }
 
             // Load trainings

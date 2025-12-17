@@ -39,25 +39,25 @@ public class AuthController {
             description = "Authenticates the user and returns a JWT token."
     )
     public ResponseEntity<JwtDto> login(@RequestBody @Valid CredentialsDto request) {
-        if (loginAttemptService.isBlocked(request.getUsername()))
+        if (loginAttemptService.isBlocked(request.username()))
             // Throw ApiException with 403
             throw new ApiException(
                     "ATTEMPT_LIMIT_REACHED", "User is temporarily blocked due to multiple failed login attempts", HttpStatus.FORBIDDEN
             );
 
         try {
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.username(), request.password()));
         } catch (Exception e) {
             // record authentication failure
-            loginAttemptService.loginFailed(request.getUsername());
+            loginAttemptService.loginFailed(request.username());
             throw new InvalidCredentialsException();
         }
 
         // record success
-        loginAttemptService.loginSucceeded(request.getUsername());
+        loginAttemptService.loginSucceeded(request.username());
 
         // Authenticate and return token
-        UserDetails user = userDetailsService.loadUserByUsername(request.getUsername());
+        UserDetails user = userDetailsService.loadUserByUsername(request.username());
 
         return ResponseEntity.ok(new JwtDto(jwtService.generateToken(user)));
     }
@@ -68,7 +68,7 @@ public class AuthController {
             description = "Allows the user to change their password after authentication."
     )
     public ResponseEntity<Void> changePassword(@RequestBody @Valid ChangePasswordRequestDto request) {
-        userService.updatePassword(request.getUsername(), request.getNewPassword());
+        userService.updatePassword(request.username(), request.newPassword());
         return ResponseEntity.ok().build();
     }
 }

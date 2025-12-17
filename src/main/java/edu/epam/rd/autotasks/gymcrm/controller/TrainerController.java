@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -30,7 +29,7 @@ public class TrainerController {
 
     @PostMapping
     @Operation(summary = "Create a new trainer")
-    public ResponseEntity<Map<String, String>> createTrainer(@RequestBody TrainerCreateDto trainerCreateDto) {
+    public ResponseEntity<TrainerService.TrainerCreateResponse> createTrainer(@RequestBody TrainerCreateDto trainerCreateDto) {
         return ResponseEntity.status(201).body(trainerService.createTrainer(trainerCreateDto));
     }
 

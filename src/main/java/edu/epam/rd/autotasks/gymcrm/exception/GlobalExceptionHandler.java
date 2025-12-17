@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleApiException(ApiException ex, WebRequest request) {
         logger.warn("API Exception: {} - {}", ex.getError(), ex.getMessage());
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 ex.getError(),
                 ex.getMessage()
         );
@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
 
         logger.warn("Validation failed: {}", errors);
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "VALIDATION_ERROR",
                 "Validation Error",
                 errors
@@ -58,7 +58,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleInvalidJson(HttpMessageNotReadableException ex, WebRequest request) {
         logger.error("Invalid JSON request: {}", ex.getMessage());
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "BAD_REQUEST",
                 "Malformed JSON request"
         );
@@ -71,7 +71,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleNotFound(NoResourceFoundException ex, WebRequest request) {
         logger.error("No handler found for request: {}", ex.getResourcePath());
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "NOT_FOUND",
                 "Endpoint not found"
         );
@@ -84,7 +84,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleMethodNotAllowed(HttpRequestMethodNotSupportedException ex) {
         logger.error("Method Not Allowed: {}", ex.getMessage());
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "METHOD_NOT_ALLOWED",
                 "Invalid request method"
         );
@@ -97,7 +97,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleMissingParams(MissingServletRequestParameterException ex) {
         logger.error("Missing request parameter: {}", ex.getParameterName());
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "BAD_REQUEST",
                 "Missing required parameter: " + ex.getParameterName()
         );
@@ -110,7 +110,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleGenericException(Exception ex, WebRequest request) {
         logger.error("Unexpected error occurred: ", ex);
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = ErrorResponse.of(
                 "INTERNAL_SERVER_ERROR",
                 "An unexpected error occurred"
         );
