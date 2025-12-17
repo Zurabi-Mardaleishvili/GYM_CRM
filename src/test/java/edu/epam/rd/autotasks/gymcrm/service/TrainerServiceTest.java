@@ -12,9 +12,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -54,11 +54,11 @@ class TrainerServiceTest {
         when(trainingTypeRepository.findById(1L)).thenReturn(Optional.of(trainingType));
         when(trainerRepository.save(any(Trainer.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Map<String, String> credentials = trainerService.createTrainer(trainerCreateDto);
+        TrainerService.TrainerCreateResponse credentials = trainerService.createTrainer(trainerCreateDto);
 
         assertNotNull(credentials);
-        assertEquals("john.doe", credentials.get("username"));
-        assertEquals("rawPassword", credentials.get("password"));
+        assertEquals("john.doe", credentials.username());
+        assertEquals("rawPassword", credentials.password());
 
         verify(trainerRepository, times(1)).save(any(Trainer.class));
     }
@@ -68,7 +68,7 @@ class TrainerServiceTest {
     void createTrainer_ShouldThrowException_WhenTrainingTypeNotFound() {
         TrainerCreateDto trainerCreateDto = new TrainerCreateDto("John", "Doe", -1L);
 
-        when(trainingTypeRepository.findByTrainingTypeName("Nonexistent Type")).thenReturn(Optional.empty());
+        when(trainingTypeRepository.findById(-1L)).thenReturn(Optional.empty());
 
         assertThrows(NoSuchElementException.class, () -> trainerService.createTrainer(trainerCreateDto));
     }
@@ -79,27 +79,28 @@ class TrainerServiceTest {
         String username = "john.doe";
         Trainer trainer = new Trainer(new User("John", "Doe", "john.doe", "password"), new TrainingType("Strength Training"));
 
-        when(trainerRepository.findByUsername(username)).thenReturn(Optional.of(trainer));
+        when(trainerRepository.findByUserUsername(username)).thenReturn(Optional.of(trainer));
+        when(trainerRepository.findTrainerTrainees(username)).thenReturn(List.of());
 
         Optional<TrainerProfileDto> foundTrainer = trainerService.getTrainerProfile(username);
 
         assertTrue(foundTrainer.isPresent());
-        assertEquals("John", foundTrainer.get().getFirstName());
-        assertEquals("Doe", foundTrainer.get().getLastName());
+        assertEquals("John", foundTrainer.get().firstName());
+        assertEquals("Doe", foundTrainer.get().lastName());
 
-        verify(trainerRepository, times(1)).findByUsername(username);
+        verify(trainerRepository, times(1)).findByUserUsername(username);
     }
 
     @Test
     @Order(4)
     void getTrainerByUsername_ShouldReturnEmpty_WhenNotFound() {
         String username = "unknown.trainer";
-        when(trainerRepository.findByUsername(username)).thenReturn(Optional.empty());
+        when(trainerRepository.findByUserUsername(username)).thenReturn(Optional.empty());
 
         Optional<TrainerProfileDto> foundTrainer = trainerService.getTrainerProfile(username);
 
         assertFalse(foundTrainer.isPresent());
 
-        verify(trainerRepository, times(1)).findByUsername(username);
+        verify(trainerRepository, times(1)).findByUserUsername(username);
     }
 }

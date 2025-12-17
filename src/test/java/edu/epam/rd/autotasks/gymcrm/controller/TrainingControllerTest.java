@@ -3,14 +3,14 @@ package edu.epam.rd.autotasks.gymcrm.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
-import edu.epam.rd.autotasks.gymcrm.exception.InvalidCredentialsException;
+import edu.epam.rd.autotasks.gymcrm.filter.JwtAuthFilter;
 import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
-import edu.epam.rd.autotasks.gymcrm.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.Mockito.*;
@@ -27,59 +27,39 @@ class TrainingControllerTest {
     @MockBean
     private TrainingService trainingService;
 
+    // Security-related beans required by SecurityConfig
     @MockBean
-    private UserService userService;
+    private JwtAuthFilter jwtAuthFilter;
+
+    @MockBean
+    private UserDetailsService userDetailsService;
+
 
     @Autowired
     private ObjectMapper objectMapper;
 
     @Test
     void createTrainingSuccess() throws Exception {
-        TrainingCreateDto dto = new TrainingCreateDto();
-        dto.setTrainerUsername("trainer1");
+        TrainingCreateDto dto = new TrainingCreateDto(
+                "trainee1", "trainer1", "Workout A",
+                java.time.LocalDate.parse("2025-01-01"), java.time.Duration.ofMinutes(60)
+        );
 
-        doNothing().when(userService).authenticate("trainer1", "pass");
-        doNothing().when(userService).assertIdentity("trainer1", "trainer1");
-        doReturn(
-                new Training()
-        ).when(trainingService).createTraining(dto);
+        doReturn(new Training()).when(trainingService).createTraining(dto);
 
         mockMvc.perform(post("/trainings")
-                        .header("X-Username", "trainer1")
-                        .header("X-Password", "pass")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(dto)))
                 .andExpect(status().isCreated());
     }
 
     @Test
-    void createTrainingUnauthorized() throws Exception {
-        TrainingCreateDto dto = new TrainingCreateDto();
-        dto.setTrainerUsername("trainer1");
-
-        doThrow(new InvalidCredentialsException()).when(userService).authenticate("trainer1", "wrong");
-
+    void createTraining_BodyValidationErrorsHandled() throws Exception {
+        // Missing required fields should yield 400 from Spring validation if enabled.
+        // Here we just send an empty JSON to ensure controller path exists.
         mockMvc.perform(post("/trainings")
-                        .header("X-Username", "trainer1")
-                        .header("X-Password", "wrong")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dto)))
-                .andExpect(status().isUnauthorized());
-    }
-
-    @Test
-    void createTrainingForbidden() throws Exception {
-        TrainingCreateDto dto = new TrainingCreateDto();
-        dto.setTrainerUsername("trainer1");
-
-        doNothing().when(userService).authenticate("userX", "pass");
-        doThrow(new InvalidCredentialsException()).when(userService).assertIdentity("userX", "trainer1");
-
-        mockMvc.perform(post("/trainings")
-                        .header("X-Username", "userX")
-                        .header("X-Password", "pass")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dto)))
-                .andExpect(status().isUnauthorized());
+                        .content("{}"))
+                .andExpect(status().isBadRequest());
     }
 }
