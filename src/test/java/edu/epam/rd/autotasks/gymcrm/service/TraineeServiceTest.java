@@ -1,109 +1,105 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
-import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TraineeServiceTest {
 
     @Mock
     private UserService userService;
 
     @Mock
-    private TraineeDao traineeDao;
+    private TraineeRepository traineeRepository;
 
     @InjectMocks
     private TraineeService traineeService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
-    @Test
-    void testCreateTrainee() {
-        when(userService.generateTraineeId()).thenReturn(1L);
-        // Username uniqueness checks
-        when(traineeDao.existsByUsername("John.Doe")).thenReturn(false);
-        when(userService.generatePassword()).thenReturn("randomPass123");
-
-        Trainee trainee = new Trainee(1L, "John", "Doe", "John.Doe", "randomPass123", LocalDate.of(2000, 1,15), "123 Main St");
-        when(traineeDao.saveTrainee(any(Trainee.class))).thenReturn(trainee);
-
-        Trainee createdTrainee = traineeService.createTrainee("John", "Doe", LocalDate.of(2000, 1,15), "123 Main St");
-
-        assertNotNull(createdTrainee);
-        assertEquals("John.Doe", createdTrainee.getUsername());
-        assertEquals("randomPass123", createdTrainee.getPassword());
-        assertEquals("123 Main St", createdTrainee.getAddress());
-
-        verify(traineeDao, times(1)).saveTrainee(any(Trainee.class));
+    @AfterEach
+    void resetMocks() {
+        org.mockito.Mockito.reset(userService, traineeRepository);
     }
 
     @Test
-    void testGetTrainee() {
-        Long traineeId = 1L;
-        Trainee trainee = new Trainee(traineeId, "Alice", "Smith", "Alice.Smith", "securePass", LocalDate.of(1995, 5,20), "456 Elm St");
-        when(traineeDao.getTrainee(traineeId)).thenReturn(Optional.of(trainee));
+    @Order(1)
+    void testCreateTrainee() {
+        TraineeCreateDto traineeCreateDto = new TraineeCreateDto("John", "Doe", LocalDate.parse("2000-01-15"), "123 Main St");
+        User user = new User("John", "Doe", "John.Doe", "randomPass123");
+        Trainee trainee = new Trainee(user, LocalDate.parse("2000-01-15"), "123 Main St");
 
-        Optional<Trainee> foundTrainee = traineeService.getTrainee(traineeId);
+        when(userService.generateUsername("John", "Doe")).thenReturn("John.Doe");
+        when(userService.generateRawPassword()).thenReturn("randomPass123");
+        when(userService.hashPassword("randomPass123")).thenReturn("randomHash123");
+        when(traineeRepository.save(any(Trainee.class))).thenReturn(trainee);
+
+        Map<String, String> credentials = traineeService.createTrainee(traineeCreateDto);
+
+        assertNotNull(credentials);
+        assertEquals("John.Doe", credentials.get("username"));
+        assertEquals("randomPass123", credentials.get("password"));
+
+        verify(traineeRepository, times(1)).save(any(Trainee.class));
+    }
+
+    @Test
+    @Order(2)
+    void testGetTraineeByUsername() {
+        String username = "Alice.Smith";
+        User user = new User("Alice", "Smith", username, "securePass");
+        Trainee trainee = new Trainee(user, LocalDate.parse("1995-05-20"), "456 Elm St");
+
+        when(traineeRepository.findByUsername(username)).thenReturn(Optional.of(trainee));
+
+        Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertTrue(foundTrainee.isPresent());
         assertEquals("Alice", foundTrainee.get().getFirstName());
         assertEquals("Smith", foundTrainee.get().getLastName());
         assertEquals("456 Elm St", foundTrainee.get().getAddress());
 
-        verify(traineeDao, times(1)).getTrainee(traineeId);
+        verify(traineeRepository, times(1)).findByUsername(username);
     }
 
     @Test
-    void testGetTrainee_NotFound() {
-        Long traineeId = 99L;
-        when(traineeDao.getTrainee(traineeId)).thenReturn(Optional.empty());
+    @Order(3)
+    void testGetTraineeByUsername_NotFound() {
+        String username = "unknown.user";
+        when(traineeRepository.findByUsername(username)).thenReturn(Optional.empty());
 
-        Optional<Trainee> foundTrainee = traineeService.getTrainee(traineeId);
+        Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertFalse(foundTrainee.isPresent());
-
-        verify(traineeDao, times(1)).getTrainee(traineeId);
+        verify(traineeRepository, times(1)).findByUsername(username);
     }
 
     @Test
+    @Order(4)
     void testDeleteTrainee() {
-        Long traineeId = 1L;
-        when(traineeDao.deleteTrainee(traineeId)).thenReturn(true);
+        String username = "John.Doe";
 
-        boolean result = traineeService.deleteTrainee(traineeId);
+        doNothing().when(traineeRepository).deleteByUsername(username);
 
-        assertTrue(result);
+        traineeService.deleteTrainee(username);
 
-        verify(traineeDao, times(1)).deleteTrainee(traineeId);
-    }
-
-    @Test
-    void testUpdateTrainee() {
-        Trainee trainee = new Trainee(1L, "Mark", "Brown", "Mark.Brown", "newPass", LocalDate.of(1998, 3,10), "789 Oak St");
-        when(traineeDao.updateTrainee(trainee)).thenReturn(trainee);
-
-        Trainee updatedTrainee = traineeService.updateTrainee(trainee);
-
-        assertNotNull(updatedTrainee);
-        assertEquals("Mark.Brown", updatedTrainee.getUsername());
-        assertEquals("newPass", updatedTrainee.getPassword());
-        assertEquals("789 Oak St", updatedTrainee.getAddress());
-
-        verify(traineeDao, times(1)).updateTrainee(trainee);
+        verify(traineeRepository, times(1)).deleteByUsername(username);
     }
 }

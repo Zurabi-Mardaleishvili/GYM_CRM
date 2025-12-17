@@ -1,4 +1,9 @@
 {
+  "trainingTypes": [
+    "Strength Training",
+    "Cardio Fitness",
+    "Yoga"
+  ],
   "trainees": [
     {
       "firstName": "Jack",
@@ -17,30 +22,28 @@
     {
       "firstName": "Nick",
       "lastName": "Brown",
-      "specialization": "Strength Training"
+      "specializationId": 1
     },
     {
       "firstName": "Emma",
       "lastName": "Clark",
-      "specialization": "Cardio Fitness"
+      "specializationId": 2
     }
   ],
   "trainings": [
     {
-      "traineeId": 2,
-      "trainerId": 4,
+      "traineeUsername": "Jack.Johnson",
+      "trainerUsername": "Nick.Brown",
       "trainingName": "Strength Basics",
-      "trainingType": "Strength Training",
       "trainingDate": "2025-03-10",
-      "trainingDurationMinutes": 60
+      "trainingDuration": 60
     },
     {
-      "traineeId": 1,
-      "trainerId": 3,
+      "traineeUsername": "Will.Smith",
+      "trainerUsername": "Emma.Clark",
       "trainingName": "Advanced Cardio",
-      "trainingType": "Cardio Training",
       "trainingDate": "2025-03-15",
-      "trainingDurationMinutes": 45
+      "trainingDuration": 45
     }
   ]
 }

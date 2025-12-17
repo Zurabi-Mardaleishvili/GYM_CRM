@@ -1,5 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,16 +10,26 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Trainee extends User{
+@Entity
+@Table(name = "trainees")
+public class Trainee{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long traineeId; // primary key for Trainee
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
+
+    @Column(nullable = false)
     private LocalDate dateOfBirth;
+
+    @Column(nullable = false)
     private String address;
 
-    public Trainee(Long userId, String firstName, String lastName, String username, String password, LocalDate dateOfBirth, String address) {
-        // User base fields (userId acts as a foreign key reference)
-        super(userId, firstName, lastName, username, password, true);
-
-        // Trainee fields
+    public Trainee(User user, LocalDate dateOfBirth, String address) {
+        this.user=user;
         this.dateOfBirth = dateOfBirth;
         this.address = address;
     }

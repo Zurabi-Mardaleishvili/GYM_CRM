@@ -1,50 +1,66 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dao.TrainingDao;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TraineeTrainingListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainerTrainingListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
+import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
+import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
-import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
+import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
+import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.time.Duration;
 import java.time.LocalDate;
-import java.util.Optional;
+import java.util.List;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class TrainingService {
-    @Autowired
-    private TrainingDao trainingDao;
+    private final TrainerRepository trainerRepository;
+    private final TraineeRepository traineeRepository;
+    private final TrainingRepository trainingRepository;
 
-    public Training createTraining(Long traineeId, Long trainerId, String trainingName, TrainingType trainingTypeName, LocalDate trainingDate, Duration trainingDuration) {
-        log.info("Creating training session: Name={}, Type={}, Date={}, Duration={} mins, TraineeID={}, TrainerID={}",
-                trainingName, trainingTypeName.getTrainingTypeName(), trainingDate, trainingDuration.toMinutes(), traineeId, trainerId);
+    public Training createTraining(TrainingCreateDto trainingCreateDto) {
 
-        Training training = new Training(traineeId, trainerId, trainingName, trainingTypeName, trainingDate, trainingDuration);
-        Training savedTraining = trainingDao.saveTraining(training);
+        Trainee trainee = traineeRepository.findByUsername(trainingCreateDto.getTraineeUsername())
+                .orElseThrow(UserNotFoundException::new);
 
-        log.info("Training session successfully created: ID={}, Name={}, Type={}, Date={}, Duration={} mins",
-                savedTraining.getTraineeId() + "-" + savedTraining.getTrainerId(), savedTraining.getTrainingName(),
-                savedTraining.getTrainingTypeName().getTrainingTypeName(), savedTraining.getTrainingDate(),
-                savedTraining.getTrainingDuration().toMinutes());
+        Trainer trainer = trainerRepository.findByUsername(trainingCreateDto.getTrainerUsername())
+                .orElseThrow(UserNotFoundException::new);
+
+        Training training = new Training(
+                trainee,
+                trainer,
+                trainer.getSpecialization(), // Infer training type from trainer specialization
+                trainingCreateDto.getTrainingName(),
+                trainingCreateDto.getTrainingDate(),
+                trainingCreateDto.getTrainingDuration()
+        );
+
+        Training savedTraining = trainingRepository.save(training);
+
+        // Log Success
+        log.info("Training successfully created: ID={}, Trainee={}, Trainer={}, Training Type={}, Training Name={}, Training Date={}, Training Duration={}",
+                savedTraining.getId(),
+                savedTraining.getTrainee().getUser().getUsername(),
+                savedTraining.getTrainer().getUser().getUsername(),
+                savedTraining.getTrainingType().getTrainingTypeName(),
+                savedTraining.getTrainingName(),
+                savedTraining.getTrainingDate(),
+                savedTraining.getTrainingDuration());
+
         return savedTraining;
     }
 
-    public Optional<Training> getTraining(Long traineeId, Long trainerId) {
-        log.info("Fetching training session: TraineeID={}, TrainerID={}", traineeId, trainerId);
+    public List<TraineeTrainingListItemDto> getTraineeTrainings(String traineeUsername, LocalDate fromDate, LocalDate toDate, String trainerName, Long trainingTypeId) {
+        return trainingRepository.findTraineeTrainings(traineeUsername, fromDate, toDate, trainerName, trainingTypeId);
+    }
 
-        Optional<Training> training = trainingDao.getTraining(traineeId, trainerId);
-
-        if (training.isPresent()) {
-            log.info("Training session found: ID={}, Name={}, Type={}, Date={}, Duration={} mins",
-                    traineeId + "-" + trainerId, training.get().getTrainingName(),
-                    training.get().getTrainingTypeName().getTrainingTypeName(), training.get().getTrainingDate(),
-                    training.get().getTrainingDuration().toMinutes());
-        } else {
-            log.warn("No training session found for TraineeID={} and TrainerID={}", traineeId, trainerId);
-        }
-
-        return training;
+    public List<TrainerTrainingListItemDto> getTrainerTrainings(String trainerUsername, LocalDate fromDate, LocalDate toDate, String traineeName) {
+        return trainingRepository.findTrainerTrainings(trainerUsername, fromDate, toDate, traineeName);
     }
 }

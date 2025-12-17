@@ -1,93 +1,113 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
-import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
+import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class TrainerService {
-    private UserService userService;
-    @Autowired
-    private TrainerDao trainerDao;
+    private final UserService userService;
+    private final TrainerRepository trainerRepository;
+    private final TrainingTypeRepository trainingTypeRepository;
 
-    //setter injections
-    @Autowired
-    public void setUserService(UserService userService) {
-        this.userService = userService;
-    }
+    public Map<String, String> createTrainer(TrainerCreateDto trainerCreateDto) {
+        log.info("Creating new trainer: {} {}, Specialization={}",
+                trainerCreateDto.getFirstName(), trainerCreateDto.getLastName(), trainerCreateDto.getSpecializationId());
 
-    public Trainer createTrainer(String firstName, String lastName, String specialization) {
-        log.info("Creating new trainer: {} {}, Specialization={}", firstName, lastName, specialization);
-        String username = generateUsername(firstName, lastName);
-        String password = userService.generatePassword();
-        long userId = userService.generateUserId();
-        long trainerId = userService.generateTrainerId();
-        Trainer trainer = new Trainer(
-                userId,
-                firstName,
-                lastName,
-                username,
-                password,
-                specialization
+        // preserve raw password to return to user (as requested in requirements)
+        String rawPassword = userService.generateRawPassword();
+
+        User newUser = new User(
+                trainerCreateDto.getFirstName(),
+                trainerCreateDto.getLastName(),
+                userService.generateUsername(trainerCreateDto.getFirstName(), trainerCreateDto.getLastName()),
+                userService.hashPassword(rawPassword)
         );
-        // Assign distinct primary trainerId separate from userId (userId acts as FK)
-        trainer.setTrainerId(trainerId);
 
-        Trainer savedTrainer = trainerDao.saveTrainer(trainer);
+        System.out.println(trainingTypeRepository.findAll());
+        TrainingType trainingType = trainingTypeRepository
+                .findById(trainerCreateDto.getSpecializationId())
+                .orElseThrow(NoSuchElementException::new);
+
+        Trainer trainer = new Trainer(newUser, trainingType);
+
+        Trainer savedTrainer = trainerRepository.save(trainer);
 
         log.info("Trainer successfully created: ID={}, Username={}, Specialization={}",
-                savedTrainer.getUserId(), savedTrainer.getUsername(), savedTrainer.getSpecialization());
+                savedTrainer.getUser().getUserId(), savedTrainer.getUser().getUsername(), savedTrainer.getSpecialization());
 
-        return savedTrainer;
+        return Map.of(
+                "username", savedTrainer.getUser().getUsername(),
+                "password", rawPassword
+        );
     }
 
-    public Optional<Trainer> getTrainer(Long userId) {
-        log.info("Fetching trainer with ID={}", userId);
+    public Optional<TrainerProfileDto> getTrainerProfile(String username) {
+        log.info("Fetching trainer with Username={}", username);
 
-        Optional<Trainer> trainer = trainerDao.getTrainer(userId);
+        // query the trainer itself
+        Trainer trainer = trainerRepository.findByUsername(username).orElse(null);
 
-        if (trainer.isPresent()) {
-            log.info("Trainer found: ID={}, Username={}, Specialization={}",
-                    trainer.get().getUserId(), trainer.get().getUsername(), trainer.get().getSpecialization());
-        } else {
-            log.warn("No trainer found with ID={}", userId);
-        }
+        if (trainer == null) return Optional.empty();
 
-        return trainer;
+        // query associated trainees
+        List<TraineeListItemDto> trainees = trainerRepository.findTrainerTrainees(username);
+
+
+        TrainerProfileDto trainerProfileDto = new TrainerProfileDto(
+                trainer.getUser().getFirstName(),
+                trainer.getUser().getLastName(),
+                trainer.getSpecialization().getTrainingTypeId(),
+                trainer.getUser().isActive(),
+                trainees
+        );
+
+        return Optional.of(trainerProfileDto);
     }
 
-    public Trainer updateTrainer(Trainer trainer) {
-        log.info("Updating trainer: ID={}, Username={}, Specialization={}",
-                trainer.getUserId(), trainer.getUsername(), trainer.getSpecialization());
+    public Optional<TrainerProfileDto> updateTrainerProfile(TrainerUpdateDto trainerUpdateDto) {
+        log.info("Updating trainer with Username={}", trainerUpdateDto.getUsername());
 
-        Trainer updatedTrainer = trainerDao.updateTrainer(trainer);
+        // query the trainer itself
+        Trainer trainer = trainerRepository.findByUsername(trainerUpdateDto.getUsername()).orElse(null);
 
-        log.info("Trainer successfully updated: ID={}, New Specialization={}",
-                updatedTrainer.getUserId(), updatedTrainer.getSpecialization());
+        if (trainer == null) return Optional.empty();
 
-        return updatedTrainer;
+        trainer.getUser().setUsername(trainerUpdateDto.getUsername());
+        trainer.getUser().setFirstName(trainerUpdateDto.getFirstName());
+        trainer.getUser().setLastName(trainerUpdateDto.getLastName());
+
+        Trainer updatedTrainer = trainerRepository.save(trainer);
+
+        log.info("Trainer successfully updated: ID={}, Username={}",
+                updatedTrainer.getUser().getUserId(), updatedTrainer.getUser().getUsername());
+
+        return Optional.of(new TrainerProfileDto(
+                updatedTrainer.getUser().getFirstName(),
+                updatedTrainer.getUser().getLastName(),
+                updatedTrainer.getSpecialization().getTrainingTypeId(),
+                updatedTrainer.getUser().isActive(),
+                trainerRepository.findTrainerTrainees(trainerUpdateDto.getUsername())
+        ));
     }
 
-    // Move username uniqueness logic into service level using DAOs
-    private boolean isUsernameTaken(String username) {
-        return trainerDao.existsByUsername(username);
-    }
-
-    private String generateUsername(String firstName, String lastName) {
-        String base = firstName + "." + lastName;
-        String username = base;
-        int counter = 1;
-        while (isUsernameTaken(username)) {
-            username = base + counter;
-            counter++;
-        }
-        log.info("Generated unique username for trainer: {}", username);
-        return username;
+    public List<TrainerListItemDto> getUnassignedTrainers(String username) {
+        return trainerRepository.findTrainersNotAssignedToTrainee(username);
     }
 }

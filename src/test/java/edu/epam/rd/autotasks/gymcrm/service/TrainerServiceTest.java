@@ -1,93 +1,105 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
-import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerProfileDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
+import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TrainerServiceTest {
 
     @Mock
     private UserService userService;
 
     @Mock
-    private TrainerDao trainerDao;
+    private TrainerRepository trainerRepository;
+
+    @Mock
+    private TrainingTypeRepository trainingTypeRepository;
 
     @InjectMocks
     private TrainerService trainerService;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    void testCreateTrainer() {
-        when(userService.generateTrainerId()).thenReturn(1L);
-        // Username uniqueness checks
-        when(trainerDao.existsByUsername("John.Doe")).thenReturn(false);
-        when(userService.generatePassword()).thenReturn("securePass123");
+    @Order(1)
+    void createTrainer_ShouldCreateTrainerSuccessfully() {
 
-        Trainer trainer = new Trainer(1L, "John", "Doe", "John.Doe", "securePass123", "Fitness");
-        when(trainerDao.saveTrainer(any(Trainer.class))).thenReturn(trainer);
+        TrainerCreateDto trainerCreateDto = new TrainerCreateDto("John", "Doe", 1L);
 
-        Trainer createdTrainer = trainerService.createTrainer("John", "Doe", "Fitness");
+        TrainingType trainingType = new TrainingType("Strength Training");
 
-        assertNotNull(createdTrainer);
-        assertEquals("John.Doe", createdTrainer.getUsername());
-        assertEquals("Fitness", createdTrainer.getSpecialization());
+        when(userService.generateUsername("John", "Doe")).thenReturn("john.doe");
+        when(userService.generateRawPassword()).thenReturn("rawPassword");
+        when(userService.hashPassword("rawPassword")).thenReturn("hashedPassword");
+        when(trainingTypeRepository.findById(1L)).thenReturn(Optional.of(trainingType));
+        when(trainerRepository.save(any(Trainer.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        verify(trainerDao, times(1)).saveTrainer(any(Trainer.class));
+        Map<String, String> credentials = trainerService.createTrainer(trainerCreateDto);
+
+        assertNotNull(credentials);
+        assertEquals("john.doe", credentials.get("username"));
+        assertEquals("rawPassword", credentials.get("password"));
+
+        verify(trainerRepository, times(1)).save(any(Trainer.class));
     }
 
     @Test
-    void testGetTrainer() {
-        Long trainerId = 1L;
-        Trainer trainer = new Trainer(trainerId, "Alice", "Smith", "Alice.Smith", "randomPass", "Yoga");
-        when(trainerDao.getTrainer(trainerId)).thenReturn(Optional.of(trainer));
+    @Order(2)
+    void createTrainer_ShouldThrowException_WhenTrainingTypeNotFound() {
+        TrainerCreateDto trainerCreateDto = new TrainerCreateDto("John", "Doe", -1L);
 
-        Optional<Trainer> foundTrainer = trainerService.getTrainer(trainerId);
+        when(trainingTypeRepository.findByTrainingTypeName("Nonexistent Type")).thenReturn(Optional.empty());
+
+        assertThrows(NoSuchElementException.class, () -> trainerService.createTrainer(trainerCreateDto));
+    }
+
+    @Test
+    @Order(3)
+    void getTrainerByUsername_ShouldReturnTrainer() {
+        String username = "john.doe";
+        Trainer trainer = new Trainer(new User("John", "Doe", "john.doe", "password"), new TrainingType("Strength Training"));
+
+        when(trainerRepository.findByUsername(username)).thenReturn(Optional.of(trainer));
+
+        Optional<TrainerProfileDto> foundTrainer = trainerService.getTrainerProfile(username);
 
         assertTrue(foundTrainer.isPresent());
-        assertEquals("Alice", foundTrainer.get().getFirstName());
-        assertEquals("Yoga", foundTrainer.get().getSpecialization());
+        assertEquals("John", foundTrainer.get().getFirstName());
+        assertEquals("Doe", foundTrainer.get().getLastName());
 
-        verify(trainerDao, times(1)).getTrainer(trainerId);
+        verify(trainerRepository, times(1)).findByUsername(username);
     }
 
     @Test
-    void testGetTrainer_NotFound() {
-        Long trainerId = 99L;
-        when(trainerDao.getTrainer(trainerId)).thenReturn(Optional.empty());
+    @Order(4)
+    void getTrainerByUsername_ShouldReturnEmpty_WhenNotFound() {
+        String username = "unknown.trainer";
+        when(trainerRepository.findByUsername(username)).thenReturn(Optional.empty());
 
-        Optional<Trainer> foundTrainer = trainerService.getTrainer(trainerId);
+        Optional<TrainerProfileDto> foundTrainer = trainerService.getTrainerProfile(username);
 
         assertFalse(foundTrainer.isPresent());
 
-        verify(trainerDao, times(1)).getTrainer(trainerId);
-    }
-
-    @Test
-    void testUpdateTrainer() {
-        Trainer trainer = new Trainer(1L, "Mark", "Brown", "Mark.Brown", "newPass123", "CrossFit");
-        when(trainerDao.updateTrainer(trainer)).thenReturn(trainer);
-
-        Trainer updatedTrainer = trainerService.updateTrainer(trainer);
-
-        assertNotNull(updatedTrainer);
-        assertEquals("Mark.Brown", updatedTrainer.getUsername());
-        assertEquals("CrossFit", updatedTrainer.getSpecialization());
-
-        verify(trainerDao, times(1)).updateTrainer(trainer);
+        verify(trainerRepository, times(1)).findByUsername(username);
     }
 }

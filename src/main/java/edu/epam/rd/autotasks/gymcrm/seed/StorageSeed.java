@@ -1,88 +1,83 @@
 package edu.epam.rd.autotasks.gymcrm.seed;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
-import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
 import edu.epam.rd.autotasks.gymcrm.service.TraineeService;
 import edu.epam.rd.autotasks.gymcrm.service.TrainerService;
 import edu.epam.rd.autotasks.gymcrm.service.TrainingService;
 import jakarta.annotation.PostConstruct;
-
-import java.time.Duration;
-import java.time.LocalDate;
-import java.util.logging.Logger;
-
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class StorageSeed {
 
     private final TraineeService traineeService;
     private final TrainerService trainerService;
     private final TrainingService trainingService;
+    private final TrainingTypeRepository trainingTypeRepository;
 
-    @Value("${seed.file.path}")
+    @Value("${app.seed.file.path}")
     private String seedFilePath;
 
-    @Autowired
-    public StorageSeed(TraineeService traineeService, TrainerService trainerService, TrainingService trainingService) {
-        this.traineeService = traineeService;
-        this.trainerService = trainerService;
-        this.trainingService = trainingService;
-    }
-
     @PostConstruct
-    public void seedDatabase() {
+    public void seedDatabase() throws IOException {
         log.info("Seeding database from file: {}", seedFilePath);
+
+        // If rows already exist, skip seeding
+        if (trainingTypeRepository.count() > 0) {
+            log.info("Database already seeded, skipping...");
+            return;
+        }
 
         try {
             ObjectMapper objectMapper = new ObjectMapper();
+            objectMapper.registerModule(new JavaTimeModule());
             SeedData seedData = objectMapper.readValue(new File(seedFilePath), SeedData.class);
 
+            for (String trainingType : seedData.getTrainingTypes()) {
+                TrainingType newTrainingType = new TrainingType(trainingType);
+                trainingTypeRepository.save(newTrainingType);
+
+                log.info("Seeded Training Type: Name={}, ID={}", newTrainingType.getTrainingTypeName(), newTrainingType.getTrainingTypeId());
+            }
+
+
             // Load trainees
-            for (Trainee trainee : seedData.getTrainees()) {
-                Trainee createdTrainee = traineeService.createTrainee(
-                        trainee.getFirstName(),
-                        trainee.getLastName(),
-                        trainee.getDateOfBirth(),
-                        trainee.getAddress()
-                );
-                log.info("Seeded Trainee: Username={}, ID={}", createdTrainee.getUsername(), createdTrainee.getUserId());            }
+            for (TraineeCreateDto traineeCreateDto : seedData.getTrainees()) {
+                Map<String, String> createdTrainee = traineeService.createTrainee(traineeCreateDto);
+                log.info("Seeded Trainee: Username={}", createdTrainee.get("username"));
+            }
 
             // Load trainers
-            for (Trainer trainer : seedData.getTrainers()) {
-                Trainer createdTrainer = trainerService.createTrainer(
-                        trainer.getFirstName(),
-                        trainer.getLastName(),
-                        trainer.getSpecialization()
-                );
-                log.info("Seeded Trainer: Username={}, ID={}", createdTrainer.getUsername(), createdTrainer.getUserId());            }
+            for (TrainerCreateDto trainerCreateDto : seedData.getTrainers()) {
+                Map<String, String> createdTrainer = trainerService.createTrainer(trainerCreateDto);
+                log.info("Seeded Trainer: Username={}", createdTrainer.get("username"));
+            }
 
             // Load trainings
-            for (TrainingData training : seedData.getTrainings()) {
-                TrainingType trainingType = new TrainingType(training.getTrainingType());
-                Training createdTraining = trainingService.createTraining(
-                        training.getTraineeId(),
-                        training.getTrainerId(),
-                        training.getTrainingName(),
-                        trainingType,
-                        training.getTrainingDate(),
-                        Duration.ofMinutes(training.getTrainingDurationMinutes())
-                );
+            for (TrainingCreateDto trainingCreateDto : seedData.getTrainings()) {
+                Training createdTraining = trainingService.createTraining(trainingCreateDto);
                 log.info("Seeded Training: Name={}, Type={}, TraineeID={}, TrainerID={}",
-                        createdTraining.getTrainingName(), createdTraining.getTrainingTypeName().getTrainingTypeName(),
-                        createdTraining.getTraineeId(), createdTraining.getTrainerId());            }
+                        createdTraining.getTrainingName(), createdTraining.getTrainingType().getTrainingTypeName(),
+                        createdTraining.getTrainee(), createdTraining.getTrainer());
+            }
 
             log.info("Seeding completed successfully!");
         } catch (IOException e) {
@@ -93,19 +88,9 @@ public class StorageSeed {
     // Internal class for JSON parsing
     @Getter
     private static class SeedData {
-        private List<Trainee> trainees;
-        private List<Trainer> trainers;
-        private List<TrainingData> trainings;
-    }
-
-
-    @Getter
-    private static class TrainingData {
-        private Long traineeId;
-        private Long trainerId;
-        private String trainingName;
-        private String trainingType;
-        private LocalDate trainingDate;
-        private int trainingDurationMinutes;
+        private List<TraineeCreateDto> trainees;
+        private List<TrainerCreateDto> trainers;
+        private List<TrainingCreateDto> trainings;
+        private List<String> trainingTypes;
     }
 }

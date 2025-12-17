@@ -1,5 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.entity;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -7,15 +8,24 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Trainer extends User{
+@Entity
+@Table(name = "trainers")
+public class Trainer{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long trainerId; // primary key for Trainer
-    private String specialization;
 
-    public Trainer(Long userId, String firstName, String lastName, String username, String password, String specialization) {
-        // User base fields (userId acts as a foreign key reference)
-        super(userId, firstName, lastName, username, password, true);
+    @ManyToOne
+    @JoinColumn(name = "training_type_id", nullable = false)
+    private TrainingType specialization;
 
-        // Trainer fields
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
+
+    public Trainer(User user, TrainingType specialization) {
+        this.user=user;
         this.specialization = specialization;
     }
 }

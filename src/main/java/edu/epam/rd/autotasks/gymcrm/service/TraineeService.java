@@ -1,110 +1,120 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dao.TraineeDao;
-import edu.epam.rd.autotasks.gymcrm.dao.TrainerDao;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeCreateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeUpdateDto;
+import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
+import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class TraineeService {
-    private UserService userService;
-    @Autowired
-    private TraineeDao traineeDao;
+    private final UserService userService;
+    private final TraineeRepository traineeRepository;
 
-    // Setter injections (according to task requirements)
-    @Autowired
-    public void setUserService(UserService userService) {
-            this.userService = userService;
-    }
+    public Map<String, String> createTrainee(TraineeCreateDto traineeCreateDto) {
+        log.info("Creating new trainee: {} {}, Date of Birth={}, Address={}",
+                traineeCreateDto.getFirstName(), traineeCreateDto.getLastName(), traineeCreateDto.getDateOfBirth(), traineeCreateDto.getAddress());
 
+        // preserve raw password to return to user (as requested in requirements)
+        String rawPassword = userService.generateRawPassword();
 
-    public Trainee createTrainee(String firstName, String lastName, LocalDate dateOfBirth, String address) {
-        log.info("Creating new trainee: {} {}, Date of Birth={}, Address={}", firstName, lastName, dateOfBirth, address);
-        String username = generateUsername(firstName, lastName);
-        String password = userService.generatePassword();
-        long userId = userService.generateUserId();
-        long traineeId = userService.generateTraineeId();
-        Trainee trainee = new Trainee(
-                userId,
-                firstName,
-                lastName,
-                username,
-                password,
-                dateOfBirth,
-                address
+        User newUser = new User(
+                traineeCreateDto.getFirstName(),
+                traineeCreateDto.getLastName(),
+                userService.generateUsername(traineeCreateDto.getFirstName(), traineeCreateDto.getLastName()),
+                userService.hashPassword(rawPassword)
         );
-        // Assign distinct primary traineeId separate from userId (userId acts as FK)
-        trainee.setTraineeId(traineeId);
 
-        Trainee savedTrainee = traineeDao.saveTrainee(trainee);
+        Trainee trainee = new Trainee(
+                newUser,
+                traineeCreateDto.getDateOfBirth(),
+                traineeCreateDto.getAddress()
+        );
 
-        log.info("Trainee successfully created: ID={}, Username={}, Address={}",
-                savedTrainee.getUserId(), savedTrainee.getUsername(), savedTrainee.getAddress());
+        Trainee savedTrainee = traineeRepository.save(trainee);
 
-        return savedTrainee;
+        log.info("Trainee successfully created: Username={}, ID={}, Address={}",
+                savedTrainee.getUser().getUsername(), savedTrainee.getUser().getUserId(), savedTrainee.getAddress());
+
+        return Map.of(
+                "username", savedTrainee.getUser().getUsername(),
+                "password", rawPassword
+        );
     }
 
-    public Optional<Trainee> getTrainee(Long userId) {
-        log.info("Fetching trainee with ID={}", userId);
+    public Optional<TraineeProfileDto> getTraineeProfile(String username) {
+        log.info("Fetching trainee with Username={}", username);
 
-        Optional<Trainee> trainee = traineeDao.getTrainee(userId);
+        // query the trainer itself
+        Trainee trainee = traineeRepository.findByUsername(username).orElse(null);
 
-        if (trainee.isPresent()) {
-            log.info("Trainee found: ID={}, Username={}, Address={}",
-                    trainee.get().getUserId(), trainee.get().getUsername(), trainee.get().getAddress());
-        } else {
-            log.warn("No trainee found with ID={}", userId);
-        }
+        if (trainee == null) return Optional.empty();
 
-        return trainee;
+        // query associated trainees
+        List<TrainerListItemDto> trainers = traineeRepository.findTraineeTrainers(username);
+
+
+        TraineeProfileDto traineeProfileDto = new TraineeProfileDto(
+                trainee.getUser().getFirstName(),
+                trainee.getUser().getLastName(),
+                trainee.getDateOfBirth(),
+                trainee.getAddress(),
+                trainee.getUser().isActive(),
+                trainers
+        );
+
+        return Optional.of(traineeProfileDto);
     }
 
-    public boolean deleteTrainee(Long userId) {
-        log.info("Deleting trainee with ID={}", userId);
+    public Optional<TraineeProfileDto> updateTraineeProfile(TraineeUpdateDto traineeUpdateDto) {
+        log.info("Updating trainee with Username={}", traineeUpdateDto.getUsername());
 
-        boolean deleted = traineeDao.deleteTrainee(userId);
+        // query the trainee itself
+        Trainee trainee = traineeRepository.findByUsername(traineeUpdateDto.getUsername()).orElse(null);
 
-        if (deleted) {
-            log.info("Trainee successfully deleted: ID={}", userId);
-        } else {
-            log.warn("Failed to delete trainee: ID {} does not exist", userId);
-        }
-        
-        return deleted;
+        if (trainee == null) return Optional.empty();
+
+        trainee.getUser().setUsername(traineeUpdateDto.getUsername());
+        trainee.getUser().setFirstName(traineeUpdateDto.getFirstName());
+        trainee.getUser().setLastName(traineeUpdateDto.getLastName());
+
+        if (traineeUpdateDto.getDateOfBirth() != null)
+            trainee.setDateOfBirth(traineeUpdateDto.getDateOfBirth());
+        if (traineeUpdateDto.getAddress() != null)
+            trainee.setAddress(traineeUpdateDto.getAddress());
+
+        Trainee updatedTrainee = traineeRepository.save(trainee);
+
+        log.info("Trainee with Username={} successfully updated", traineeUpdateDto.getUsername());
+
+        return Optional.of(new TraineeProfileDto(
+                updatedTrainee.getUser().getFirstName(),
+                updatedTrainee.getUser().getLastName(),
+                updatedTrainee.getDateOfBirth(),
+                updatedTrainee.getAddress(),
+                updatedTrainee.getUser().isActive(),
+                traineeRepository.findTraineeTrainers(traineeUpdateDto.getUsername())
+        ));
     }
 
-    public Trainee updateTrainee(Trainee trainee) {
-        log.info("Updating trainee: ID={}, Username={}, New Address={}",
-                trainee.getUserId(), trainee.getUsername(), trainee.getAddress());
 
-        Trainee updatedTrainee = traineeDao.updateTrainee(trainee);
 
-        log.info("Trainee successfully updated: ID={}, New Address={}",
-                updatedTrainee.getUserId(), updatedTrainee.getAddress());
+    public void deleteTrainee(String username) {
+        log.info("Attempting to delete trainee with Username={}", username);
 
-        return updatedTrainee;
-    }
+        traineeRepository.deleteByUsername(username);
 
-    // Move username uniqueness logic into service level using DAOs
-    private boolean isUsernameTaken(String username) {
-        return traineeDao.existsByUsername(username);
-    }
-
-    private String generateUsername(String firstName, String lastName) {
-        String base = firstName + "." + lastName;
-        String username = base;
-        int counter = 1;
-        while (isUsernameTaken(username)) {
-            username = base + counter;
-            counter++;
-        }
-        log.info("Generated unique username for trainee: {}", username);
-        return username;
+        log.info("Trainee with Username={} successfully deleted", username);
     }
 }

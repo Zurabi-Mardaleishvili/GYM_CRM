@@ -1,13 +1,10 @@
 package edu.epam.rd.autotasks.gymcrm;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-//@SpringBootTest
-//class GymCrmApplicationTests {
-//
-//    @Test
-//    void contextLoads() {
-//    }
-//
-//}
+import org.junit.jupiter.api.*;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class GymCrmApplicationTests {
+
+}
