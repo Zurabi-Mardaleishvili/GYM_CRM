@@ -5824,3 +5824,627 @@ java.lang.IllegalStateException: ApplicationContext failure threshold (1) exceed
 2025-12-17 05:43:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 400
 2025-12-17 05:43:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
 2025-12-17 05:43:51 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-18 12:26:32 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 12:26:32 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 12:26:33 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 12:26:33 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 14092 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 12:26:33 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 12:26:38 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 12:26:38 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 12:26:38 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 12:26:38 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-18 12:26:38 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.754 seconds (process running for 8.014)
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 12:26:39 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 12:26:39 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 12:26:52 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 12:26:53 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-18 12:26:53 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 12:26:53 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 17012 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 12:26:53 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - The following 1 profile is active: "dev"
+2025-12-18 12:26:58 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 12:26:58 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 12:26:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 12:26:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-18 12:26:58 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 5.531 seconds (process running for 7.612)
+2025-12-18 12:26:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [DELETE] /trainees/trainee1
+2025-12-18 12:26:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [DELETE] /trainees/trainee1 -> status: 200
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainees/trainee1
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainees/trainee1 -> status: 200
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainees/trainee1?isActive=true
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainees/trainee1 -> status: 200
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1 -> status: 200
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainees
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainees -> status: 201
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/unassigned-trainers
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/unassigned-trainers -> status: 200
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/trainings
+2025-12-18 12:26:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/trainings -> status: 200
+2025-12-18 12:27:42 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 12:27:42 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-18 12:27:43 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 12:27:43 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 19096 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 12:27:43 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - The following 1 profile is active: "dev"
+2025-12-18 12:27:47 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 12:27:47 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 12:27:47 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 12:27:47 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 4 ms
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 5.429 seconds (process running for 7.547)
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1 -> status: 200
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1/trainings
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1/trainings -> status: 200
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainers/trainer1?isActive=true
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainers/trainer1 -> status: 200
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainers/trainer1
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainers/trainer1 -> status: 200
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainers
+2025-12-18 12:27:48 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainers -> status: 201
+2025-12-18 12:29:39 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 12:29:39 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-18 12:29:40 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 12:29:40 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 16552 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 12:29:40 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - The following 1 profile is active: "dev"
+2025-12-18 12:29:44 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 12:29:44 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 12:29:44 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 12:29:45 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2025-12-18 12:29:45 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 5.387 seconds (process running for 7.403)
+2025-12-18 12:29:45 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-18 12:29:45 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - Validation failed: {trainingDuration=must not be null, trainingDate=must not be null, trainerUsername=must not be null, trainingName=must not be blank, traineeUsername=must not be null}
+2025-12-18 12:29:45 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 400
+2025-12-18 12:29:45 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-18 12:29:45 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-18 12:29:53 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-18 12:29:53 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-18 12:30:07 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-18 12:30:07 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@6daf7d37
+2025-12-18 12:30:07 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-18 12:30:07 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-18 12:30:07 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-18 12:30:29 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-18 14:15:04 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:04 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:15:04 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:15:05 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 10356 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:05 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:07 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:07 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:07 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:07 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-18 14:15:07 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 3.022 seconds (process running for 4.454)
+2025-12-18 14:15:07 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:07 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:07 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:15:07 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:15:07 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:07 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@472dbaf5
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-18 14:15:08 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:08 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 10356 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:08 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:08 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:08 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:08 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 0.499 seconds (process running for 5.593)
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [DELETE] /trainees/trainee1
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [DELETE] /trainees/trainee1 -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainees/trainee1
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainees/trainee1 -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainees/trainee1?isActive=true
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainees/trainee1 -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1 -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainees
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainees -> status: 201
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/unassigned-trainers
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/unassigned-trainers -> status: 200
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/trainings
+2025-12-18 14:15:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/trainings -> status: 200
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-18 14:15:09 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest]: TrainingTypeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:09 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Starting TrainingTypeControllerTest using Java 20.0.2 with PID 10356 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:09 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:09 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:09 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:09 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Started TrainingTypeControllerTest in 0.294 seconds (process running for 6.192)
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /training-types
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /training-types -> status: 200
+2025-12-18 14:15:09 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:09 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 10356 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:09 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:09 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:09 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:09 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 0.308 seconds (process running for 6.538)
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1 -> status: 200
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1/trainings
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1/trainings -> status: 200
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainers/trainer1?isActive=true
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainers/trainer1 -> status: 200
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainers/trainer1
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainers/trainer1 -> status: 200
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainers
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainers -> status: 201
+2025-12-18 14:15:09 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:09 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 10356 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:09 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:10 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:10 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:10 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:10 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 0.302 seconds (process running for 6.927)
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-18 14:15:10 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - Validation failed: {trainingDuration=must not be null, trainingDate=must not be null, trainerUsername=must not be null, trainingName=must not be blank, traineeUsername=must not be null}
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 400
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-18 14:15:10 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H
+2025-12-18 14:15:24 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:24 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:15:25 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:15:25 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 23396 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:25 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:27 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:27 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:15:27 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.882 seconds (process running for 4.152)
+2025-12-18 14:15:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:27 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:15:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:15:28 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:15:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:15:32 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:15:32 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:15:32 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:15:32 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 9636 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:15:33 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:15:35 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:15:35 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:15:35 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:15:35 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.846 seconds (process running for 4.047)
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:35 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:15:35 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:15:35 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:17:16 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:17:17 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:17:17 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:17:17 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 7504 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:17:17 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:17:19 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:17:19 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:17:19 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:17:19 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.852 seconds (process running for 4.078)
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:17:20 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:17:20 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:17:20 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:24:55 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:24:55 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:24:56 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:24:56 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 17468 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:24:56 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:24:58 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:24:58 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:24:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:24:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:24:58 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.845 seconds (process running for 4.077)
+2025-12-18 14:24:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:24:58 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:24:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:24:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:24:59 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:24:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:24:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:24:59 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:27:54 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:27:55 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:27:55 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:27:55 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 22852 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:27:55 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:27:57 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:27:58 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:27:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:27:58 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.902 seconds (process running for 4.074)
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:27:58 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:27:58 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-18 14:27:58 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-18 14:29:49 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-18 14:29:49 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-18 14:29:50 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-18 14:29:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 12524 (started by User in C:\autocode-demo\gym-crm)
+2025-12-18 14:29:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-18 14:29:52 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-18 14:29:52 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-18 14:29:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-18 14:29:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-18 14:29:52 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 2.812 seconds (process running for 4.039)
+2025-12-18 14:29:52 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-18 14:29:52 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-18 14:29:52 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 01:49:36 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:49:36 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 01:49:37 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 01:49:37 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 21920 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:49:37 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:49:42 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:49:42 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:49:42 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:49:42 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2025-12-19 01:49:42 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.488 seconds (process running for 7.761)
+2025-12-19 01:49:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:49:42 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:49:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 01:49:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 01:49:43 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:49:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 01:49:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:49:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 01:51:34 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:51:34 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 01:51:35 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 01:51:35 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 23316 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:51:35 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:51:39 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:51:39 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:51:39 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:51:39 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 01:51:39 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.016 seconds (process running for 7.144)
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:51:40 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 01:51:40 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-19 01:51:40 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@3095d06b
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-19 01:51:41 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:51:41 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 23316 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:51:41 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:51:41 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:51:41 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:51:41 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 0.829 seconds (process running for 9.121)
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [DELETE] /trainees/trainee1
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [DELETE] /trainees/trainee1 -> status: 200
+2025-12-19 01:51:41 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainees/trainee1
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainees/trainee1 -> status: 200
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainees/trainee1?isActive=true
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainees/trainee1 -> status: 200
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1 -> status: 200
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainees
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainees -> status: 201
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/unassigned-trainers
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/unassigned-trainers -> status: 200
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/trainings
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/trainings -> status: 200
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-19 01:51:42 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest]: TrainingTypeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:51:42 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Starting TrainingTypeControllerTest using Java 20.0.2 with PID 23316 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:51:42 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:51:42 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:51:42 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:51:42 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Started TrainingTypeControllerTest in 0.505 seconds (process running for 10.156)
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /training-types
+2025-12-19 01:51:42 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /training-types -> status: 200
+2025-12-19 01:51:43 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:51:43 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 23316 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:51:43 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:51:43 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:51:43 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:51:43 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 0.416 seconds (process running for 10.631)
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1 -> status: 200
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1/trainings
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1/trainings -> status: 200
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainers/trainer1?isActive=true
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainers/trainer1 -> status: 200
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainers/trainer1
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainers/trainer1 -> status: 200
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainers
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainers -> status: 201
+2025-12-19 01:51:43 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:51:43 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 23316 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:51:43 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:51:43 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:51:43 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:51:43 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:51:43 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 0.441 seconds (process running for 11.192)
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-19 01:51:44 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - Validation failed: {trainingDuration=must not be null, trainingDate=must not be null, trainingName=must not be blank, trainerUsername=must not be null, traineeUsername=must not be null}
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 400
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-19 01:51:44 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H
+2025-12-19 01:54:40 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:54:41 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 01:54:41 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 01:54:41 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 5044 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:54:41 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:54:46 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:54:46 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:54:46 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:54:46 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 01:54:46 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.447 seconds (process running for 7.495)
+2025-12-19 01:54:46 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:54:47 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:54:47 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 01:54:47 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 01:54:47 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-19 01:54:47 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:54:47 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 01:58:49 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 01:58:49 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 01:58:50 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 01:58:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 17396 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 01:58:50 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 01:58:54 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 01:58:55 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 01:58:55 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 01:58:55 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.033 seconds (process running for 6.905)
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:58:55 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 01:58:55 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 01:58:55 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:00:26 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:00:26 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:00:27 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:00:27 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 20632 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:00:27 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:00:31 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:00:31 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:00:31 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:00:31 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 02:00:31 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 4.954 seconds (process running for 6.826)
+2025-12-19 02:00:31 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:00:31 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:00:31 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 02:00:32 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:00:32 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:00:32 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 02:00:32 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:00:32 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:04:02 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:04:02 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:04:03 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:04:03 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 15244 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:04:03 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:04:07 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:04:07 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:04:07 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:04:07 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.356 seconds (process running for 7.435)
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:04:08 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:04:08 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:04:08 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:05:50 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:05:50 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:05:51 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:05:51 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 2112 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:05:51 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:05:55 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:05:56 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:05:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:05:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.67 seconds (process running for 7.82)
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:05:56 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:05:56 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 401
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:05:56 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:13:46 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:13:46 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:13:47 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:13:47 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 2140 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:13:47 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:13:51 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:13:52 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:13:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:13:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2025-12-19 02:13:52 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.434 seconds (process running for 7.549)
+2025-12-19 02:13:52 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:13:52 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-19 02:14:02 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:14:03 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:14:04 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:14:04 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 3648 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:14:04 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:14:08 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:14:08 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:14:08 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:14:08 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 02:14:08 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.482 seconds (process running for 7.649)
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:14:09 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:14:09 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:20:19 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:20:20 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.AuthControllerTest
+2025-12-19 02:20:20 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-12-19 02:20:20 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Starting AuthControllerTest using Java 20.0.2 with PID 22380 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:20:20 [main] INFO  e.e.r.a.g.c.AuthControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:20:24 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:20:25 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:20:25 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:20:25 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.c.AuthControllerTest - Started AuthControllerTest in 5.115 seconds (process running for 7.184)
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:20:25 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - API Exception: INVALID_CREDENTIALS - Invalid credentials
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 401
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /auth/change-password
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /auth/change-password -> status: 200
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /auth/login
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /auth/login -> status: 200
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Creating new trainee: John Doe
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee successfully created: Username=John.Doe, ID=null
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=Alice.Smith
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Fetching trainee with Username=unknown.user
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Attempting to delete trainee with Username=John.Doe
+2025-12-19 02:20:25 [main] INFO  e.e.r.a.g.service.TraineeService - Trainee with Username=John.Doe successfully deleted
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=1
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.service.TrainerService - Trainer successfully created: ID=null, Username=john.doe, Specialization=edu.epam.rd.autotasks.gymcrm.entity.TrainingType@4407fea2
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.service.TrainerService - Creating new trainer: John Doe, Specialization=-1
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=john.doe
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.service.TrainerService - Fetching trainer with Username=unknown.trainer
+2025-12-19 02:20:26 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest]: TraineeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:20:26 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TraineeControllerTest
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Starting TraineeControllerTest using Java 20.0.2 with PID 22380 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:20:26 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:20:26 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:20:27 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:20:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:20:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.c.TraineeControllerTest - Started TraineeControllerTest in 0.808 seconds (process running for 8.922)
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [DELETE] /trainees/trainee1
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [DELETE] /trainees/trainee1 -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainees/trainee1
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainees/trainee1 -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainees/trainee1?isActive=true
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainees/trainee1 -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1 -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainees
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainees -> status: 201
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/unassigned-trainers
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/unassigned-trainers -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainees/trainee1/trainings
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainees/trainee1/trainings -> status: 200
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.gymcrm.service.UserService - Generated unique username: John.Doe1
+2025-12-19 02:20:27 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest]: TrainingTypeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:20:27 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingTypeControllerTest
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Starting TrainingTypeControllerTest using Java 20.0.2 with PID 22380 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:20:27 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:20:27 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:20:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:20:27 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.c.TrainingTypeControllerTest - Started TrainingTypeControllerTest in 0.463 seconds (process running for 9.835)
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /training-types
+2025-12-19 02:20:27 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /training-types -> status: 200
+2025-12-19 02:20:27 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest]: TrainerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:20:27 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainerControllerTest
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Starting TrainerControllerTest using Java 20.0.2 with PID 22380 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:20:28 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:20:28 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:20:28 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:20:28 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainerControllerTest - Started TrainerControllerTest in 0.454 seconds (process running for 10.353)
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1 -> status: 200
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [GET] /trainers/trainer1/trainings
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [GET] /trainers/trainer1/trainings -> status: 200
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PATCH] /trainers/trainer1?isActive=true
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PATCH] /trainers/trainer1 -> status: 200
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [PUT] /trainers/trainer1
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [PUT] /trainers/trainer1 -> status: 200
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainers
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainers -> status: 201
+2025-12-19 02:20:28 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest]: TrainingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-12-19 02:20:28 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.epam.rd.autotasks.gymcrm.GymCrmApplication for test class edu.epam.rd.autotasks.gymcrm.controller.TrainingControllerTest
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Starting TrainingControllerTest using Java 20.0.2 with PID 22380 (started by User in C:\autocode-demo\gym-crm)
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - The following 1 profile is active: "dev"
+2025-12-19 02:20:28 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-12-19 02:20:28 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-12-19 02:20:28 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-12-19 02:20:28 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.c.TrainingControllerTest - Started TrainingControllerTest in 0.391 seconds (process running for 10.854)
+2025-12-19 02:20:28 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-19 02:20:29 [main] WARN  e.e.r.a.g.e.GlobalExceptionHandler - Validation failed: {trainingDuration=must not be null, trainingDate=must not be null, trainerUsername=must not be null, trainingName=must not be blank, traineeUsername=must not be null}
+2025-12-19 02:20:29 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 400
+2025-12-19 02:20:29 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Incoming request: [POST] /trainings
+2025-12-19 02:20:29 [main] INFO  e.e.r.a.g.i.RequestLoggingInterceptor - Completed request: [POST] /trainings -> status: 201
+2025-12-19 02:20:29 [main] INFO  e.e.r.a.g.service.TrainingService - Training successfully created: ID=null, Trainee=john.doe, Trainer=trainer.doe, Training Type=Strength, Training Name=Strength Training, Training Date=2025-03-10, Training Duration=PT1H

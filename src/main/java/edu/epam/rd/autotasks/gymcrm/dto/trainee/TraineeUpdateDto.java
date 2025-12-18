@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 
 public record TraineeUpdateDto(
-        @NotBlank String username,
         @NotBlank String firstName,
         @NotBlank String lastName,
         LocalDate dateOfBirth,

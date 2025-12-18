@@ -86,15 +86,14 @@ public class TrainerService {
     }
 
     @Transactional
-    public Optional<TrainerProfileDto> updateTrainerProfile(TrainerUpdateDto trainerUpdateDto) {
-        log.info("Updating trainer with Username={}", trainerUpdateDto.username());
+    public Optional<TrainerProfileDto> updateTrainerProfile(String username, TrainerUpdateDto trainerUpdateDto) {
+        log.info("Updating trainer with Username={}", username);
 
         // query the trainer itself
-        Trainer trainer = trainerRepository.findByUserUsername(trainerUpdateDto.username()).orElse(null);
+        Trainer trainer = trainerRepository.findByUserUsername(username).orElse(null);
 
         if (trainer == null) return Optional.empty();
 
-        trainer.getUser().setUsername(trainerUpdateDto.username());
         trainer.getUser().setFirstName(trainerUpdateDto.firstName());
         trainer.getUser().setLastName(trainerUpdateDto.lastName());
 
@@ -108,7 +107,7 @@ public class TrainerService {
                 updatedTrainer.getUser().getLastName(),
                 updatedTrainer.getSpecialization().getTrainingTypeId(),
                 updatedTrainer.getUser().isActive(),
-                trainerRepository.findTrainerTrainees(trainerUpdateDto.username())
+                trainerRepository.findTrainerTrainees(username)
         ));
     }
 

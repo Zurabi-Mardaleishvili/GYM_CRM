@@ -48,7 +48,7 @@ public class TrainerController {
             @PathVariable String username,
             @RequestBody TrainerUpdateDto trainerUpdateDto) {
 
-        Optional<TrainerProfileDto> updatedTrainer = trainerService.updateTrainerProfile(trainerUpdateDto);
+        Optional<TrainerProfileDto> updatedTrainer = trainerService.updateTrainerProfile(username, trainerUpdateDto);
 
         return updatedTrainer.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());

@@ -51,7 +51,7 @@ public class TraineeController {
             @PathVariable String username,
             @RequestBody TraineeUpdateDto traineeUpdateDto) {
 
-        Optional<TraineeProfileDto> updatedTrainee = traineeService.updateTraineeProfile(traineeUpdateDto);
+        Optional<TraineeProfileDto> updatedTrainee = traineeService.updateTraineeProfile(username, traineeUpdateDto);
 
         return updatedTrainee.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }

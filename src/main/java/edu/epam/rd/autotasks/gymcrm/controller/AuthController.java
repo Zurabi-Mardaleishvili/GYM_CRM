@@ -16,6 +16,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
@@ -67,8 +70,23 @@ public class AuthController {
             summary = "Change Password",
             description = "Allows the user to change their password after authentication."
     )
-    public ResponseEntity<Void> changePassword(@RequestBody @Valid ChangePasswordRequestDto request) {
-        userService.updatePassword(request.username(), request.newPassword());
+    public ResponseEntity<Void> changePassword(@RequestBody @Valid ChangePasswordRequestDto request, Authentication authentication) {
+
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new InvalidCredentialsException();
+        }
+
+        String username = authentication.getName();
+
+        try {
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(username, request.password())
+            );
+        } catch (AuthenticationException ex) {
+            throw new InvalidCredentialsException();
+        }
+
+        userService.updatePassword(username, request.newPassword());
         return ResponseEntity.ok().build();
     }
 }

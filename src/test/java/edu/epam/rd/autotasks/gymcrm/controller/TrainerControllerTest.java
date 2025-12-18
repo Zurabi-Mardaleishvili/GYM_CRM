@@ -82,10 +82,10 @@ class TrainerControllerTest {
 
     @Test
     void updateTrainerProfile() throws Exception {
-        TrainerUpdateDto updateDto = new TrainerUpdateDto(username, "John", "Doe");
+        TrainerUpdateDto updateDto = new TrainerUpdateDto("John", "Doe");
         TrainerProfileDto updated = new TrainerProfileDto("John", "Doe", 1L, true, List.of());
 
-        when(trainerService.updateTrainerProfile(updateDto)).thenReturn(Optional.of(updated));
+        when(trainerService.updateTrainerProfile(username, updateDto)).thenReturn(Optional.of(updated));
 
         mockMvc.perform(put("/trainers/{username}", username)
                         .contentType(MediaType.APPLICATION_JSON)

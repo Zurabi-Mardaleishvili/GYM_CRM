@@ -87,10 +87,10 @@ class TraineeControllerTest {
 
     @Test
     void updateTraineeProfile() throws Exception {
-        TraineeUpdateDto updateDto = new TraineeUpdateDto(username, "John", "Doe", null, null);
+        TraineeUpdateDto updateDto = new TraineeUpdateDto("John", "Doe", null, null);
         TraineeProfileDto updated = new TraineeProfileDto("John", "Doe", LocalDate.parse("2000-01-15"), "123 Main St", true, List.of());
 
-        when(traineeService.updateTraineeProfile(updateDto)).thenReturn(Optional.of(updated));
+        when(traineeService.updateTraineeProfile(username, updateDto)).thenReturn(Optional.of(updated));
 
         mockMvc.perform(put("/trainees/{username}", username)
                         .contentType(MediaType.APPLICATION_JSON)

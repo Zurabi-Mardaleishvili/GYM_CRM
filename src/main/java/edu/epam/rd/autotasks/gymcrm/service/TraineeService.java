@@ -82,15 +82,14 @@ public class TraineeService {
     }
 
     @Transactional
-    public Optional<TraineeProfileDto> updateTraineeProfile(TraineeUpdateDto traineeUpdateDto) {
-        log.info("Updating trainee with Username={}", traineeUpdateDto.username());
+    public Optional<TraineeProfileDto> updateTraineeProfile(String username, TraineeUpdateDto traineeUpdateDto) {
+        log.info("Updating trainee with Username={}", username);
 
         // query the trainee itself
-        Trainee trainee = traineeRepository.findByUserUsername(traineeUpdateDto.username()).orElse(null);
+        Trainee trainee = traineeRepository.findByUserUsername(username).orElse(null);
 
         if (trainee == null) return Optional.empty();
 
-        trainee.getUser().setUsername(traineeUpdateDto.username());
         trainee.getUser().setFirstName(traineeUpdateDto.firstName());
         trainee.getUser().setLastName(traineeUpdateDto.lastName());
 
@@ -101,7 +100,7 @@ public class TraineeService {
 
         Trainee updatedTrainee = traineeRepository.save(trainee);
 
-        log.info("Trainee with Username={} successfully updated", traineeUpdateDto.username());
+        log.info("Trainee with Username={} successfully updated", username);
 
         return Optional.of(new TraineeProfileDto(
                 updatedTrainee.getUser().getFirstName(),
@@ -109,7 +108,7 @@ public class TraineeService {
                 updatedTrainee.getDateOfBirth(),
                 updatedTrainee.getAddress(),
                 updatedTrainee.getUser().isActive(),
-                traineeRepository.findTraineeTrainers(traineeUpdateDto.username())
+                traineeRepository.findTraineeTrainers(username)
         ));
     }
 

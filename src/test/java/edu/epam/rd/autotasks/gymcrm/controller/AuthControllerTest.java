@@ -12,8 +12,15 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -79,16 +86,37 @@ class AuthControllerTest {
                         .content(objectMapper.writeValueAsString(credentials)))
                 .andExpect(status().isUnauthorized());
     }
+    
+    @Test void changePasswordSuccess() throws Exception {
+        UsernamePasswordAuthenticationToken principal = new UsernamePasswordAuthenticationToken(
+                "user1",
+                "oldpass",
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+        );
 
-    @Test
-    void changePasswordSuccess() throws Exception {
-        ChangePasswordRequestDto changeRequest = new ChangePasswordRequestDto("user1", "oldpass", "newpass");
+        ChangePasswordRequestDto changeRequest = new ChangePasswordRequestDto("oldpass", "newpass");
+
+        // authentication of current password succeeds for the current user and password
+        when(authenticationManager.authenticate(argThat(auth -> {
+            if (!(auth instanceof UsernamePasswordAuthenticationToken token)) return false;
+            Object creds = token.getCredentials();
+            String name = token.getName();
+            return "user1".equals(name) && "oldpass".equals(creds);
+        }))).thenReturn(
+                new UsernamePasswordAuthenticationToken(
+                        "user1",
+                        "oldpass",
+                        List.of(new SimpleGrantedAuthority("ROLE_USER"))
+                )
+        );
 
         doNothing().when(userService).updatePassword("user1", "newpass");
 
         mockMvc.perform(put("/auth/change-password")
+                        .principal(principal)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(changeRequest)))
                 .andExpect(status().isOk());
     }
+
 }
