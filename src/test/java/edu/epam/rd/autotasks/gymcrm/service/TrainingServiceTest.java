@@ -61,8 +61,8 @@ class TrainingServiceTest {
         Trainee trainee = new Trainee(traineeUser, LocalDate.of(2000, 1, 15), "123 Main St");
         Trainer trainer = new Trainer(trainerUser, specialization);
 
-        when(traineeRepository.findByUsername("john.doe")).thenReturn(Optional.of(trainee));
-        when(trainerRepository.findByUsername("trainer.doe")).thenReturn(Optional.of(trainer));
+        when(traineeRepository.findByUserUsername("john.doe")).thenReturn(Optional.of(trainee));
+        when(trainerRepository.findByUserUsername("trainer.doe")).thenReturn(Optional.of(trainer));
         when(trainingRepository.save(any(Training.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Training createdTraining = trainingService.createTraining(dto);
@@ -81,7 +81,7 @@ class TrainingServiceTest {
     void createTraining_ShouldThrowException_WhenTraineeNotFound() {
         TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
-        when(traineeRepository.findByUsername("john.doe")).thenReturn(Optional.empty());
+        when(traineeRepository.findByUserUsername("john.doe")).thenReturn(Optional.empty());
 
         assertThrows(UserNotFoundException.class, () -> trainingService.createTraining(dto));
     }
@@ -91,8 +91,8 @@ class TrainingServiceTest {
     void createTraining_ShouldThrowException_WhenTrainerNotFound() {
         TrainingCreateDto dto = new TrainingCreateDto("john.doe", "trainer.doe", "Yoga", LocalDate.now(), Duration.ofMinutes(45));
 
-        when(traineeRepository.findByUsername("john.doe")).thenReturn(Optional.of(new Trainee()));
-        when(trainerRepository.findByUsername("trainer.doe")).thenReturn(Optional.empty());
+        when(traineeRepository.findByUserUsername("john.doe")).thenReturn(Optional.of(new Trainee()));
+        when(trainerRepository.findByUserUsername("trainer.doe")).thenReturn(Optional.empty());
 
         assertThrows(UserNotFoundException.class, () -> trainingService.createTraining(dto));
     }
@@ -101,7 +101,9 @@ class TrainingServiceTest {
     @Order(4)
     void getTraineeTrainings_ShouldReturnDtoList() {
         when(trainingRepository.findTraineeTrainings(anyString(), any(), any(), any(), any()))
-                .thenReturn(List.of(new TraineeTrainingListItemDto()));
+                .thenReturn(List.of(new TraineeTrainingListItemDto(
+                        "Workout A", LocalDate.now(), 1L, Duration.ofMinutes(30), "trainer1"
+                )));
 
         List<TraineeTrainingListItemDto> trainings = trainingService.getTraineeTrainings(
                 "john.doe", LocalDate.now(), LocalDate.now(), "trainer.doe", 1L);
@@ -114,7 +116,9 @@ class TrainingServiceTest {
     @Order(5)
     void getTrainerTrainings_ShouldReturnDtoList() {
         when(trainingRepository.findTrainerTrainings(anyString(), any(), any(), any()))
-                .thenReturn(List.of(new TrainerTrainingListItemDto()));
+                .thenReturn(List.of(new TrainerTrainingListItemDto(
+                        "Workout B", LocalDate.now(), 1L, Duration.ofMinutes(45), "trainee1"
+                )));
 
         List<TrainerTrainingListItemDto> trainings = trainingService.getTrainerTrainings(
                 "trainer.doe", LocalDate.now(), LocalDate.now(), "john.doe");

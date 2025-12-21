@@ -8,20 +8,11 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.util.List;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class TraineeProfileDto {
-
-    private String firstName;
-
-    private String lastName;
-
-    private LocalDate dateOfBirth;
-
-    private String address;
-
-    private boolean isActive;
-
-    private List<TrainerListItemDto> trainers;
-}
+public record TraineeProfileDto(
+        String firstName,
+        String lastName,
+        LocalDate dateOfBirth,
+        String address,
+        boolean isActive,
+        List<TrainerListItemDto> trainers
+) {}

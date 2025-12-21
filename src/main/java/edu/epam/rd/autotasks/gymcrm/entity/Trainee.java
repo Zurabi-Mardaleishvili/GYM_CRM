@@ -11,11 +11,12 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "trainees")
+@Table(name = "trainee")
 public class Trainee{
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
     private Long traineeId; // primary key for Trainee
 
     @OneToOne(cascade = CascadeType.ALL)

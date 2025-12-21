@@ -10,7 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import java.time.LocalDate;
-import java.util.Map;
+import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -51,11 +51,11 @@ class TraineeServiceTest {
         when(userService.hashPassword("randomPass123")).thenReturn("randomHash123");
         when(traineeRepository.save(any(Trainee.class))).thenReturn(trainee);
 
-        Map<String, String> credentials = traineeService.createTrainee(traineeCreateDto);
+        TraineeService.TraineeCreateResponse credentials = traineeService.createTrainee(traineeCreateDto);
 
         assertNotNull(credentials);
-        assertEquals("John.Doe", credentials.get("username"));
-        assertEquals("randomPass123", credentials.get("password"));
+        assertEquals("John.Doe", credentials.username());
+        assertEquals("randomPass123", credentials.password());
 
         verify(traineeRepository, times(1)).save(any(Trainee.class));
     }
@@ -67,28 +67,29 @@ class TraineeServiceTest {
         User user = new User("Alice", "Smith", username, "securePass");
         Trainee trainee = new Trainee(user, LocalDate.parse("1995-05-20"), "456 Elm St");
 
-        when(traineeRepository.findByUsername(username)).thenReturn(Optional.of(trainee));
+        when(traineeRepository.findByUserUsername(username)).thenReturn(Optional.of(trainee));
+        when(traineeRepository.findTraineeTrainers(username)).thenReturn(List.of());
 
         Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertTrue(foundTrainee.isPresent());
-        assertEquals("Alice", foundTrainee.get().getFirstName());
-        assertEquals("Smith", foundTrainee.get().getLastName());
-        assertEquals("456 Elm St", foundTrainee.get().getAddress());
+        assertEquals("Alice", foundTrainee.get().firstName());
+        assertEquals("Smith", foundTrainee.get().lastName());
+        assertEquals("456 Elm St", foundTrainee.get().address());
 
-        verify(traineeRepository, times(1)).findByUsername(username);
+        verify(traineeRepository, times(1)).findByUserUsername(username);
     }
 
     @Test
     @Order(3)
     void testGetTraineeByUsername_NotFound() {
         String username = "unknown.user";
-        when(traineeRepository.findByUsername(username)).thenReturn(Optional.empty());
+        when(traineeRepository.findByUserUsername(username)).thenReturn(Optional.empty());
 
         Optional<TraineeProfileDto> foundTrainee = traineeService.getTraineeProfile(username);
 
         assertFalse(foundTrainee.isPresent());
-        verify(traineeRepository, times(1)).findByUsername(username);
+        verify(traineeRepository, times(1)).findByUserUsername(username);
     }
 
     @Test
@@ -96,10 +97,10 @@ class TraineeServiceTest {
     void testDeleteTrainee() {
         String username = "John.Doe";
 
-        doNothing().when(traineeRepository).deleteByUsername(username);
+        doNothing().when(traineeRepository).deleteByUserUsername(username);
 
         traineeService.deleteTrainee(username);
 
-        verify(traineeRepository, times(1)).deleteByUsername(username);
+        verify(traineeRepository, times(1)).deleteByUserUsername(username);
     }
 }

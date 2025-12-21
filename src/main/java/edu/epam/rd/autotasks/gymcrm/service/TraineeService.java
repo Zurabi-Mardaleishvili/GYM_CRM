@@ -10,9 +10,9 @@ import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Slf4j
@@ -22,42 +22,46 @@ public class TraineeService {
     private final UserService userService;
     private final TraineeRepository traineeRepository;
 
-    public Map<String, String> createTrainee(TraineeCreateDto traineeCreateDto) {
-        log.info("Creating new trainee: {} {}, Date of Birth={}, Address={}",
-                traineeCreateDto.getFirstName(), traineeCreateDto.getLastName(), traineeCreateDto.getDateOfBirth(), traineeCreateDto.getAddress());
+    public record TraineeCreateResponse(String username, String password) {}
+
+    @Transactional
+    public TraineeCreateResponse createTrainee(TraineeCreateDto traineeCreateDto) {
+        log.info("Creating new trainee: {} {}",
+                traineeCreateDto.firstName(), traineeCreateDto.lastName());
 
         // preserve raw password to return to user (as requested in requirements)
         String rawPassword = userService.generateRawPassword();
 
         User newUser = new User(
-                traineeCreateDto.getFirstName(),
-                traineeCreateDto.getLastName(),
-                userService.generateUsername(traineeCreateDto.getFirstName(), traineeCreateDto.getLastName()),
+                traineeCreateDto.firstName(),
+                traineeCreateDto.lastName(),
+                userService.generateUsername(traineeCreateDto.firstName(), traineeCreateDto.lastName()),
                 userService.hashPassword(rawPassword)
         );
 
         Trainee trainee = new Trainee(
                 newUser,
-                traineeCreateDto.getDateOfBirth(),
-                traineeCreateDto.getAddress()
+                traineeCreateDto.dateOfBirth(),
+                traineeCreateDto.address()
         );
 
         Trainee savedTrainee = traineeRepository.save(trainee);
 
-        log.info("Trainee successfully created: Username={}, ID={}, Address={}",
-                savedTrainee.getUser().getUsername(), savedTrainee.getUser().getUserId(), savedTrainee.getAddress());
+        log.info("Trainee successfully created: Username={}, ID={}",
+                savedTrainee.getUser().getUsername(), savedTrainee.getUser().getUserId());
 
-        return Map.of(
-                "username", savedTrainee.getUser().getUsername(),
-                "password", rawPassword
+        return new TraineeCreateResponse(
+                savedTrainee.getUser().getUsername(),
+                rawPassword
         );
     }
 
+    @Transactional(readOnly = true)
     public Optional<TraineeProfileDto> getTraineeProfile(String username) {
         log.info("Fetching trainee with Username={}", username);
 
         // query the trainer itself
-        Trainee trainee = traineeRepository.findByUsername(username).orElse(null);
+        Trainee trainee = traineeRepository.findByUserUsername(username).orElse(null);
 
         if (trainee == null) return Optional.empty();
 
@@ -77,26 +81,26 @@ public class TraineeService {
         return Optional.of(traineeProfileDto);
     }
 
-    public Optional<TraineeProfileDto> updateTraineeProfile(TraineeUpdateDto traineeUpdateDto) {
-        log.info("Updating trainee with Username={}", traineeUpdateDto.getUsername());
+    @Transactional
+    public Optional<TraineeProfileDto> updateTraineeProfile(String username, TraineeUpdateDto traineeUpdateDto) {
+        log.info("Updating trainee with Username={}", username);
 
         // query the trainee itself
-        Trainee trainee = traineeRepository.findByUsername(traineeUpdateDto.getUsername()).orElse(null);
+        Trainee trainee = traineeRepository.findByUserUsername(username).orElse(null);
 
         if (trainee == null) return Optional.empty();
 
-        trainee.getUser().setUsername(traineeUpdateDto.getUsername());
-        trainee.getUser().setFirstName(traineeUpdateDto.getFirstName());
-        trainee.getUser().setLastName(traineeUpdateDto.getLastName());
+        trainee.getUser().setFirstName(traineeUpdateDto.firstName());
+        trainee.getUser().setLastName(traineeUpdateDto.lastName());
 
-        if (traineeUpdateDto.getDateOfBirth() != null)
-            trainee.setDateOfBirth(traineeUpdateDto.getDateOfBirth());
-        if (traineeUpdateDto.getAddress() != null)
-            trainee.setAddress(traineeUpdateDto.getAddress());
+        if (traineeUpdateDto.dateOfBirth() != null)
+            trainee.setDateOfBirth(traineeUpdateDto.dateOfBirth());
+        if (traineeUpdateDto.address() != null)
+            trainee.setAddress(traineeUpdateDto.address());
 
         Trainee updatedTrainee = traineeRepository.save(trainee);
 
-        log.info("Trainee with Username={} successfully updated", traineeUpdateDto.getUsername());
+        log.info("Trainee with Username={} successfully updated", username);
 
         return Optional.of(new TraineeProfileDto(
                 updatedTrainee.getUser().getFirstName(),
@@ -104,16 +108,17 @@ public class TraineeService {
                 updatedTrainee.getDateOfBirth(),
                 updatedTrainee.getAddress(),
                 updatedTrainee.getUser().isActive(),
-                traineeRepository.findTraineeTrainers(traineeUpdateDto.getUsername())
+                traineeRepository.findTraineeTrainers(username)
         ));
     }
 
 
 
+    @Transactional
     public void deleteTrainee(String username) {
         log.info("Attempting to delete trainee with Username={}", username);
 
-        traineeRepository.deleteByUsername(username);
+        traineeRepository.deleteByUserUsername(username);
 
         log.info("Trainee with Username={} successfully deleted", username);
     }

@@ -9,10 +9,11 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "training_types")
+@Table(name = "training_type")
 public class TrainingType {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
     private Long trainingTypeId;
 
     @Column(nullable = false, unique = true)

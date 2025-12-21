@@ -13,8 +13,8 @@ import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
-import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
@@ -26,23 +26,26 @@ public class TrainerService {
     private final TrainerRepository trainerRepository;
     private final TrainingTypeRepository trainingTypeRepository;
 
-    public Map<String, String> createTrainer(TrainerCreateDto trainerCreateDto) {
+    public record TrainerCreateResponse(String username, String password) {}
+
+    @Transactional
+    public TrainerCreateResponse createTrainer(TrainerCreateDto trainerCreateDto) {
         log.info("Creating new trainer: {} {}, Specialization={}",
-                trainerCreateDto.getFirstName(), trainerCreateDto.getLastName(), trainerCreateDto.getSpecializationId());
+                trainerCreateDto.firstName(), trainerCreateDto.lastName(), trainerCreateDto.specializationId());
 
         // preserve raw password to return to user (as requested in requirements)
         String rawPassword = userService.generateRawPassword();
 
         User newUser = new User(
-                trainerCreateDto.getFirstName(),
-                trainerCreateDto.getLastName(),
-                userService.generateUsername(trainerCreateDto.getFirstName(), trainerCreateDto.getLastName()),
+                trainerCreateDto.firstName(),
+                trainerCreateDto.lastName(),
+                userService.generateUsername(trainerCreateDto.firstName(), trainerCreateDto.lastName()),
                 userService.hashPassword(rawPassword)
         );
 
         System.out.println(trainingTypeRepository.findAll());
         TrainingType trainingType = trainingTypeRepository
-                .findById(trainerCreateDto.getSpecializationId())
+                .findById(trainerCreateDto.specializationId())
                 .orElseThrow(NoSuchElementException::new);
 
         Trainer trainer = new Trainer(newUser, trainingType);
@@ -52,17 +55,18 @@ public class TrainerService {
         log.info("Trainer successfully created: ID={}, Username={}, Specialization={}",
                 savedTrainer.getUser().getUserId(), savedTrainer.getUser().getUsername(), savedTrainer.getSpecialization());
 
-        return Map.of(
-                "username", savedTrainer.getUser().getUsername(),
-                "password", rawPassword
+        return new TrainerCreateResponse(
+                savedTrainer.getUser().getUsername(),
+                rawPassword
         );
     }
 
+    @Transactional(readOnly = true)
     public Optional<TrainerProfileDto> getTrainerProfile(String username) {
         log.info("Fetching trainer with Username={}", username);
 
         // query the trainer itself
-        Trainer trainer = trainerRepository.findByUsername(username).orElse(null);
+        Trainer trainer = trainerRepository.findByUserUsername(username).orElse(null);
 
         if (trainer == null) return Optional.empty();
 
@@ -81,17 +85,17 @@ public class TrainerService {
         return Optional.of(trainerProfileDto);
     }
 
-    public Optional<TrainerProfileDto> updateTrainerProfile(TrainerUpdateDto trainerUpdateDto) {
-        log.info("Updating trainer with Username={}", trainerUpdateDto.getUsername());
+    @Transactional
+    public Optional<TrainerProfileDto> updateTrainerProfile(String username, TrainerUpdateDto trainerUpdateDto) {
+        log.info("Updating trainer with Username={}", username);
 
         // query the trainer itself
-        Trainer trainer = trainerRepository.findByUsername(trainerUpdateDto.getUsername()).orElse(null);
+        Trainer trainer = trainerRepository.findByUserUsername(username).orElse(null);
 
         if (trainer == null) return Optional.empty();
 
-        trainer.getUser().setUsername(trainerUpdateDto.getUsername());
-        trainer.getUser().setFirstName(trainerUpdateDto.getFirstName());
-        trainer.getUser().setLastName(trainerUpdateDto.getLastName());
+        trainer.getUser().setFirstName(trainerUpdateDto.firstName());
+        trainer.getUser().setLastName(trainerUpdateDto.lastName());
 
         Trainer updatedTrainer = trainerRepository.save(trainer);
 
@@ -103,10 +107,11 @@ public class TrainerService {
                 updatedTrainer.getUser().getLastName(),
                 updatedTrainer.getSpecialization().getTrainingTypeId(),
                 updatedTrainer.getUser().isActive(),
-                trainerRepository.findTrainerTrainees(trainerUpdateDto.getUsername())
+                trainerRepository.findTrainerTrainees(username)
         ));
     }
 
+    @Transactional(readOnly = true)
     public List<TrainerListItemDto> getUnassignedTrainers(String username) {
         return trainerRepository.findTrainersNotAssignedToTrainee(username);
     }

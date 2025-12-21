@@ -1,14 +1,12 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.dto.auth.CredentialsDto;
-import edu.epam.rd.autotasks.gymcrm.entity.User;
-import edu.epam.rd.autotasks.gymcrm.exception.InvalidCredentialsException;
-import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
+
 import edu.epam.rd.autotasks.gymcrm.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.security.SecureRandom;
 
 @Slf4j
@@ -20,26 +18,7 @@ public class UserService {
 
     private final SecureRandom random = new SecureRandom();
 
-
-    // Authentication assertion, raises exception if authentication fails
-    public void authenticate(String username, String password) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(UserNotFoundException::new);
-        if (!passwordEncoder.matches(password, user.getPassword()))
-            throw new InvalidCredentialsException();
-    }
-
-    // DTO overloaded, for convenience
-    public void authenticate(CredentialsDto credentials) {
-        this.authenticate(credentials.getUsername(), credentials.getPassword());
-    }
-
-    public void assertIdentity(String clientUsername, String targetUsername) {
-        if (!clientUsername.equals(targetUsername)) {
-            throw new InvalidCredentialsException();
-        }
-    }
-
+    @Transactional
     public void updatePassword(String username, String newPassword) {
         userRepository.findByUsername(username).ifPresent(user -> {
             user.setPassword(passwordEncoder.encode(newPassword));
@@ -47,6 +26,7 @@ public class UserService {
         });
     }
 
+    @Transactional
     public void updateActiveStatus(String username, boolean active) {
         userRepository.findByUsername(username).ifPresent(user -> {
             user.setActive(active);

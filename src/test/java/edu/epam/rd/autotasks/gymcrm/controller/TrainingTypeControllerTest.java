@@ -1,14 +1,14 @@
 package edu.epam.rd.autotasks.gymcrm.controller;
 
 import edu.epam.rd.autotasks.gymcrm.entity.TrainingType;
-import edu.epam.rd.autotasks.gymcrm.exception.InvalidCredentialsException;
+import edu.epam.rd.autotasks.gymcrm.filter.JwtAuthFilter;
 import edu.epam.rd.autotasks.gymcrm.service.TrainingTypeService;
-import edu.epam.rd.autotasks.gymcrm.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -28,8 +28,13 @@ class TrainingTypeControllerTest {
     @MockBean
     private TrainingTypeService trainingTypeService;
 
+    // Security-related beans required by SecurityConfig
     @MockBean
-    private UserService userService;
+    private JwtAuthFilter jwtAuthFilter;
+
+    @MockBean
+    private UserDetailsService userDetailsService;
+
 
     @Test
     void getAllTrainingTypesSuccess() throws Exception {
@@ -38,26 +43,10 @@ class TrainingTypeControllerTest {
 
         when(trainingTypeService.getAllTrainingTypes()).thenReturn(List.of(t1, t2));
 
-        doNothing().when(userService).authenticate("user1", "pass");
-
         mockMvc.perform(get("/training-types")
-                        .header("X-Username", "user1")
-                        .header("X-Password", "pass")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].trainingTypeName").value("Strength"))
                 .andExpect(jsonPath("$[1].trainingTypeName").value("Cardio"));
-    }
-
-    @Test
-    void getAllTrainingTypesUnauthorized() throws Exception {
-        doThrow(new InvalidCredentialsException())
-                .when(userService).authenticate("user1", "wrong");
-
-        mockMvc.perform(get("/training-types")
-                        .header("X-Username", "user1")
-                        .header("X-Password", "wrong")
-                        .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isUnauthorized());
     }
 }

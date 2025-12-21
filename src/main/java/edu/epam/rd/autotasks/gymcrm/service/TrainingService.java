@@ -13,6 +13,7 @@ import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -24,21 +25,22 @@ public class TrainingService {
     private final TraineeRepository traineeRepository;
     private final TrainingRepository trainingRepository;
 
+    @Transactional
     public Training createTraining(TrainingCreateDto trainingCreateDto) {
 
-        Trainee trainee = traineeRepository.findByUsername(trainingCreateDto.getTraineeUsername())
+        Trainee trainee = traineeRepository.findByUserUsername(trainingCreateDto.traineeUsername())
                 .orElseThrow(UserNotFoundException::new);
 
-        Trainer trainer = trainerRepository.findByUsername(trainingCreateDto.getTrainerUsername())
+        Trainer trainer = trainerRepository.findByUserUsername(trainingCreateDto.trainerUsername())
                 .orElseThrow(UserNotFoundException::new);
 
         Training training = new Training(
                 trainee,
                 trainer,
                 trainer.getSpecialization(), // Infer training type from trainer specialization
-                trainingCreateDto.getTrainingName(),
-                trainingCreateDto.getTrainingDate(),
-                trainingCreateDto.getTrainingDuration()
+                trainingCreateDto.trainingName(),
+                trainingCreateDto.trainingDate(),
+                trainingCreateDto.trainingDuration()
         );
 
         Training savedTraining = trainingRepository.save(training);
@@ -56,10 +58,12 @@ public class TrainingService {
         return savedTraining;
     }
 
+    @Transactional(readOnly = true)
     public List<TraineeTrainingListItemDto> getTraineeTrainings(String traineeUsername, LocalDate fromDate, LocalDate toDate, String trainerName, Long trainingTypeId) {
         return trainingRepository.findTraineeTrainings(traineeUsername, fromDate, toDate, trainerName, trainingTypeId);
     }
 
+    @Transactional(readOnly = true)
     public List<TrainerTrainingListItemDto> getTrainerTrainings(String trainerUsername, LocalDate fromDate, LocalDate toDate, String traineeName) {
         return trainingRepository.findTrainerTrainings(trainerUsername, fromDate, toDate, traineeName);
     }
