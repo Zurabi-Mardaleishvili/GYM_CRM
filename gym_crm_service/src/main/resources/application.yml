@@ -1,4 +1,11 @@
+server:
+  port: 8081
+
 spring:
+  application:
+    name: main-service
+
+
   profiles:
     active: dev
 
@@ -41,5 +48,24 @@ app:
     jwt-expiration: 36000000 # 10 hours
     jwt-secret: SECURE_RANDOM_SUPER_DUPER_STRONG_SECRET_KEY
 
-server:
-  port: 9000
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI}
+    fetch-registry: true
+    register-with-eureka: true
+
+
+resilience4j:
+  circuit breaker:
+    instances:
+      workloadService:
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+  retry:
+    instances:
+      workloadService:
+        maxAttempts: 3
+        waitDuration: 1s
