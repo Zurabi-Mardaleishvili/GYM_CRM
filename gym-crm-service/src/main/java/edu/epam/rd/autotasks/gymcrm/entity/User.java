@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED) // Ensures separate tables
-@Table(name = "user")
+@Table(name = "users")
 public class User implements UserDetails {
 
     private enum Role {USER, ADMIN}
