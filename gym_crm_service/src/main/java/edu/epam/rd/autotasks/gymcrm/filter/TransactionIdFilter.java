@@ -1,4 +1,4 @@
-package edu.epam.rd.autotasks.gymcrm.interceptor;
+package edu.epam.rd.autotasks.gymcrm.filter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -14,24 +14,24 @@ import java.util.UUID;
 @Component
 public class TransactionIdFilter extends OncePerRequestFilter {
 
-    public static final String TRANSACTION_ID_HEADER = "X-Transaction-Id";
+    private static final String TRANSACTION_ID_HEADER = "X-Transaction-Id";
+    private static final String MDC_TRANSACTION_ID = "transactionId";
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
         String transactionId = request.getHeader(TRANSACTION_ID_HEADER);
-        if (transactionId == null || transactionId.isEmpty())
+        if (transactionId == null || transactionId.isEmpty()) {
             transactionId = UUID.randomUUID().toString();
+        }
 
-        MDC.put("transactionId", transactionId);
+        MDC.put(MDC_TRANSACTION_ID, transactionId);
         response.setHeader(TRANSACTION_ID_HEADER, transactionId);
 
         try {
             filterChain.doFilter(request, response);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         } finally {
-            MDC.remove("transactionId");
+            MDC.remove(MDC_TRANSACTION_ID);
         }
     }
 }

@@ -6,6 +6,7 @@ import edu.epam.rd.autotasks.gymcrm.dto.training.TrainingCreateDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainer;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
+import edu.epam.rd.autotasks.gymcrm.enums.WorkloadUpdateType;
 import edu.epam.rd.autotasks.gymcrm.exception.UserNotFoundException;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
@@ -24,6 +25,7 @@ public class TrainingService {
     private final TrainerRepository trainerRepository;
     private final TraineeRepository traineeRepository;
     private final TrainingRepository trainingRepository;
+    private final WorkloadService workloadService;
 
     @Transactional
     public Training createTraining(TrainingCreateDto trainingCreateDto) {
@@ -44,6 +46,9 @@ public class TrainingService {
         );
 
         Training savedTraining = trainingRepository.save(training);
+
+        // Notify Workload Service
+        workloadService.notifyWorkloadService(savedTraining, WorkloadUpdateType.ADD);
 
         // Log Success
         log.info("Training successfully created: ID={}, Trainee={}, Trainer={}, Training Type={}, Training Name={}, Training Date={}, Training Duration={}",

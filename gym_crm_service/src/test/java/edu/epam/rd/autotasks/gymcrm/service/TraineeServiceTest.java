@@ -5,6 +5,8 @@ import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
+import edu.epam.rd.autotasks.gymcrm.service.WorkloadService;
 import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -26,6 +28,12 @@ class TraineeServiceTest {
     @Mock
     private TraineeRepository traineeRepository;
 
+    @Mock
+    private TrainingRepository trainingRepository;
+
+    @Mock
+    private WorkloadService workloadService;
+
     @InjectMocks
     private TraineeService traineeService;
 
@@ -36,7 +44,7 @@ class TraineeServiceTest {
 
     @AfterEach
     void resetMocks() {
-        org.mockito.Mockito.reset(userService, traineeRepository);
+        org.mockito.Mockito.reset(userService, traineeRepository, trainingRepository, workloadService);
     }
 
     @Test
@@ -97,10 +105,12 @@ class TraineeServiceTest {
     void testDeleteTrainee() {
         String username = "John.Doe";
 
+        when(trainingRepository.findAllByTraineeUserUsername(username)).thenReturn(List.of());
         doNothing().when(traineeRepository).deleteByUserUsername(username);
 
         traineeService.deleteTrainee(username);
 
+        verify(trainingRepository, times(1)).findAllByTraineeUserUsername(username);
         verify(traineeRepository, times(1)).deleteByUserUsername(username);
     }
 }

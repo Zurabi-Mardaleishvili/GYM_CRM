@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 @Slf4j
@@ -32,12 +33,11 @@ public class StorageSeed {
     private final TrainingService trainingService;
     private final TrainingTypeRepository trainingTypeRepository;
 
-    @Value("${app.seed.file.path}")
-    private String seedFilePath;
+
 
     @PostConstruct
     public void seedDatabase() throws IOException {
-        log.info("Seeding database from file: {}", seedFilePath);
+        log.info("Seeding database from file...");
 
         // If rows already exist, skip seeding
         if (trainingTypeRepository.count() > 0) {
@@ -48,7 +48,8 @@ public class StorageSeed {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
-            SeedData seedData = objectMapper.readValue(new File(seedFilePath), SeedData.class);
+            InputStream is = getClass().getClassLoader().getResourceAsStream("seed.json");
+            SeedData seedData = objectMapper.readValue(is, SeedData.class);
 
             for (String trainingType : seedData.getTrainingTypes()) {
                 TrainingType newTrainingType = new TrainingType(trainingType);

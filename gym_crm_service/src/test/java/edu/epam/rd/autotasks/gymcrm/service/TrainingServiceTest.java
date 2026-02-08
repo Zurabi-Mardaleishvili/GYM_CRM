@@ -9,6 +9,7 @@ import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainerRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
 import edu.epam.rd.autotasks.gymcrm.repository.TrainingTypeRepository;
+import edu.epam.rd.autotasks.gymcrm.service.WorkloadService;
 import org.junit.jupiter.api.*;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -37,6 +38,9 @@ class TrainingServiceTest {
 
     @Mock
     private TrainingTypeRepository trainingTypeRepository;
+
+    @Mock
+    private WorkloadService workloadService;
 
     @InjectMocks
     private TrainingService trainingService;

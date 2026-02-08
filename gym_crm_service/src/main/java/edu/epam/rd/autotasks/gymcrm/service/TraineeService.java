@@ -5,8 +5,11 @@ import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeProfileDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainee.TraineeUpdateDto;
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerListItemDto;
 import edu.epam.rd.autotasks.gymcrm.entity.Trainee;
+import edu.epam.rd.autotasks.gymcrm.entity.Training;
 import edu.epam.rd.autotasks.gymcrm.entity.User;
+import edu.epam.rd.autotasks.gymcrm.enums.WorkloadUpdateType;
 import edu.epam.rd.autotasks.gymcrm.repository.TraineeRepository;
+import edu.epam.rd.autotasks.gymcrm.repository.TrainingRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -21,6 +24,8 @@ import java.util.Optional;
 public class TraineeService {
     private final UserService userService;
     private final TraineeRepository traineeRepository;
+    private final TrainingRepository trainingRepository;
+    private final WorkloadService workloadService;
 
     public record TraineeCreateResponse(String username, String password) {}
 
@@ -117,6 +122,9 @@ public class TraineeService {
     @Transactional
     public void deleteTrainee(String username) {
         log.info("Attempting to delete trainee with Username={}", username);
+
+        List<Training> trainings = trainingRepository.findAllByTraineeUserUsername(username);
+        trainings.forEach(training -> workloadService.notifyWorkloadService(training, WorkloadUpdateType.DELETE));
 
         traineeRepository.deleteByUserUsername(username);
 

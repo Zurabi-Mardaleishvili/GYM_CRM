@@ -8,7 +8,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <!-- ✅ Add this -->
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -22,12 +22,12 @@
     </properties>
 
     <modules>
-        <module>gym-crm-service</module>
+        <module>gym_crm_service</module>
         <module>workload_service</module>
         <module>discovery_service</module>
     </modules>
 
-    <!-- ✅ Manage Spring Cloud for all modules -->
+
     <dependencyManagement>
         <dependencies>
             <dependency>

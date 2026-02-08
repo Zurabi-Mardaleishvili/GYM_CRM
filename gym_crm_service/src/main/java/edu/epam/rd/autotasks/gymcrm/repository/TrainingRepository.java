@@ -58,4 +58,6 @@ public interface TrainingRepository extends JpaRepository<Training, Long> {
             @Param("fromDate") LocalDate fromDate,
             @Param("toDate") LocalDate toDate,
             @Param("traineeName") String traineeName);
+
+    List<Training> findAllByTraineeUserUsername(String username);
 }
