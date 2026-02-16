@@ -1,6 +1,6 @@
 package edu.epam.rd.autotasks.gymcrm.service;
 
-import edu.epam.rd.autotasks.gymcrm.client.WorkloadClient;
+
 import edu.epam.rd.autotasks.gymcrm.dto.trainer.TrainerWorkloadRequest;
 import edu.epam.rd.autotasks.gymcrm.entity.Training;
 import edu.epam.rd.autotasks.gymcrm.enums.WorkloadUpdateType;
@@ -8,6 +8,7 @@ import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.jms.core.JmsTemplate;
 import org.springframework.stereotype.Service;
 
 
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WorkloadService {
 
-    private final WorkloadClient workloadClient;
+    private final JmsTemplate jmsTemplate;
 
     @CircuitBreaker(name = "workloadService", fallbackMethod = "fallbackNotifyWorkload")
     @Retry(name = "workloadService")
@@ -31,7 +32,10 @@ public class WorkloadService {
                 updateType
         );
 
-        workloadClient.sendWorkload(request);
+
+        // Send the request to the workload queue
+        jmsTemplate.convertAndSend("trainer.workload.queue", request);
+        log.info("Message sent to queue: {}", request);
     }
 
     public void fallbackNotifyWorkload(Training training, WorkloadUpdateType updateType, Throwable t) {

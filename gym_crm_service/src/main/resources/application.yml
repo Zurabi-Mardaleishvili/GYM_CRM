@@ -18,6 +18,11 @@ spring:
         format_sql: true
         highlight_sql: true
 
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+
   mvc:
     servlet:
       path: /api/v1
