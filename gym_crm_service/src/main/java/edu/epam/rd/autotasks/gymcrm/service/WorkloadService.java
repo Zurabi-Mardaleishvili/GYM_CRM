@@ -22,16 +22,19 @@ public class WorkloadService {
     @CircuitBreaker(name = "workloadService", fallbackMethod = "fallbackNotifyWorkload")
     @Retry(name = "workloadService")
     public void notifyWorkloadService(Training training, WorkloadUpdateType updateType) {
+        var trainerUser = training.getTrainer().getUser();
+        var trainingDate = training.getTrainingDate();
+        var trainingDurationMinutes = training.getTrainingDuration().toMinutes();
+
         var request = new TrainerWorkloadRequest(
-                training.getTrainer().getUser().getUsername(),
-                training.getTrainer().getUser().getFirstName(),
-                training.getTrainer().getUser().getLastName(),
-                training.getTrainer().getUser().isActive(),
-                training.getTrainingDate(),
-                training.getTrainingDuration().toMinutes(),
+                trainerUser.getUsername(),
+                trainerUser.getFirstName(),
+                trainerUser.getLastName(),
+                trainerUser.isActive(),
+                trainingDate,
+                trainingDurationMinutes,
                 updateType
         );
-
 
         // Send the request to the workload queue
         jmsTemplate.convertAndSend("trainer.workload.queue", request);

@@ -7,10 +7,12 @@ import edu.epam.rd.autotasks.workload_service.enums.WorkloadUpdateType;
 import edu.epam.rd.autotasks.workload_service.repository.TrainerWorkloadRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -23,38 +25,53 @@ public class TrainerWorkloadService {
 
     @Transactional
     public void recordWorkload(TrainerWorkloadRequest request) {
+        // Extract to local variables to avoid repeated getters
+        final String username = request.getUsername();
+        final int year = request.getTrainingDate().getYear();
+        final int month = request.getTrainingDate().getMonthValue();
+        final long duration = request.getDuration();
+        final WorkloadUpdateType actionType = request.getActionType();
+        final String firstName = request.getFirstName();
+        final String lastName = request.getLastName();
+        final boolean active = request.isActive();
+
         log.info("Recording workload for trainer: {}, Year={}, Month={}, Duration={}, Action={}",
-                request.getUsername(),
-                request.getTrainingDate().getYear(),
-                request.getTrainingDate().getMonthValue(),
-                request.getDuration(),
-                request.getActionType());
+                username, year, month, duration, actionType);
 
-        int year = request.getTrainingDate().getYear();
-        int month = request.getTrainingDate().getMonthValue();
+        long delta = actionType == WorkloadUpdateType.ADD ? duration : -duration;
 
-        TrainerWorkload workload = repository.findByUsernameAndTrainingYearAndTrainingMonth(
-                request.getUsername(), year, month)
-                .orElse(TrainerWorkload.builder()
-                        .username(request.getUsername())
-                        .firstName(request.getFirstName())
-                        .lastName(request.getLastName())
-                        .isActive(request.isActive())
-                        .trainingYear(year)
-                        .trainingMonth(month)
-                        .trainingDuration(0L)
-                        .build());
+        try {
+            // Lock existing row if present to prevent lost updates
+            TrainerWorkload workload = repository.findForUpdate(username, year, month)
+                    .orElse(TrainerWorkload.builder()
+                            .username(username)
+                            .firstName(firstName)
+                            .lastName(lastName)
+                            .isActive(active)
+                            .trainingYear(year)
+                            .trainingMonth(month)
+                            .trainingDuration(0L)
+                            .build());
 
-        long delta = request.getActionType() == WorkloadUpdateType.ADD ? request.getDuration() : -request.getDuration();
-        workload.setTrainingDuration(Math.max(0, workload.getTrainingDuration() + delta));
-        
-        // Update trainer info in case it changed
-        workload.setFirstName(request.getFirstName());
-        workload.setLastName(request.getLastName());
-        workload.setActive(request.isActive());
+            workload.setTrainingDuration(Math.max(0, workload.getTrainingDuration() + delta));
+            // Update trainer info in case it changed
+            workload.setFirstName(firstName);
+            workload.setLastName(lastName);
+            workload.setActive(active);
 
-        repository.save(workload);
-        log.info("Workload successfully recorded for trainer: {}", request.getUsername());
+            repository.save(workload);
+        } catch (DataIntegrityViolationException e) {
+            // Handle potential race on insert due to unique constraint: retry with lock and update
+            TrainerWorkload workload = repository.findForUpdate(username, year, month)
+                    .orElseThrow();
+            workload.setTrainingDuration(Math.max(0, workload.getTrainingDuration() + delta));
+            workload.setFirstName(firstName);
+            workload.setLastName(lastName);
+            workload.setActive(active);
+            repository.save(workload);
+        }
+
+        log.info("Workload successfully recorded for trainer: {}", username);
     }
 
     public TrainerWorkloadResponse getWorkload(String username) {
@@ -64,20 +81,27 @@ public class TrainerWorkloadService {
             return new TrainerWorkloadResponse(username, "", "", false, new ArrayList<>());
         }
 
-        TrainerWorkload first = workloads.get(0);
-        
+        // Determine the latest record for trainer info (max year, then month)
+        TrainerWorkload latest = workloads.stream()
+                .max(Comparator.comparingInt(TrainerWorkload::getTrainingYear)
+                        .thenComparingInt(TrainerWorkload::getTrainingMonth))
+                .orElse(workloads.get(0));
+
+        // Group by year and sort years/months explicitly
         Map<Integer, List<TrainerWorkload>> groupedByYear = workloads.stream()
                 .collect(Collectors.groupingBy(TrainerWorkload::getTrainingYear));
 
         List<TrainerWorkloadResponse.YearlyWorkload> yearlyWorkloads = groupedByYear.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey()) // sort years ascending
                 .map(yearEntry -> {
                     List<TrainerWorkloadResponse.MonthlyWorkload> monthlyWorkloads = yearEntry.getValue().stream()
+                            .sorted(Comparator.comparingInt(TrainerWorkload::getTrainingMonth))
                             .map(w -> new TrainerWorkloadResponse.MonthlyWorkload(w.getTrainingMonth(), w.getTrainingDuration()))
                             .collect(Collectors.toList());
                     return new TrainerWorkloadResponse.YearlyWorkload(yearEntry.getKey(), monthlyWorkloads);
                 })
                 .collect(Collectors.toList());
 
-        return new TrainerWorkloadResponse(username, first.getFirstName(), first.getLastName(), first.isActive(), yearlyWorkloads);
+        return new TrainerWorkloadResponse(username, latest.getFirstName(), latest.getLastName(), latest.isActive(), yearlyWorkloads);
     }
 }
