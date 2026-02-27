@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TrainerWorkloadRequest implements Serializable {
+public class WorkloadRequest implements Serializable {
     private String username;
     private String firstName;
     private String lastName;

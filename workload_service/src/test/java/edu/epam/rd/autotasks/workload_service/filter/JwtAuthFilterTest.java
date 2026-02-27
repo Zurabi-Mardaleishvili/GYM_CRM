@@ -72,16 +72,4 @@ class JwtAuthFilterTest {
         verify(filterChain).doFilter(request, response);
         assert SecurityContextHolder.getContext().getAuthentication() == null;
     }
-
-    @Test
-    void shouldNotFilter_H2Console() {
-        when(request.getRequestURI()).thenReturn("/h2-console/test");
-        assert filter.shouldNotFilter(request);
-    }
-
-    @Test
-    void shouldNotFilter_OtherUri() {
-        when(request.getRequestURI()).thenReturn("/workloads/user");
-        assert !filter.shouldNotFilter(request);
-    }
 }

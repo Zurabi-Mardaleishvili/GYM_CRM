@@ -1,8 +1,8 @@
 package edu.epam.rd.autotasks.workload_service.messaging;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import edu.epam.rd.autotasks.workload_service.dto.TrainerWorkloadRequest;
-import edu.epam.rd.autotasks.workload_service.service.TrainerWorkloadService;
+import edu.epam.rd.autotasks.workload_service.dto.WorkloadRequest;
+import edu.epam.rd.autotasks.workload_service.service.WorkloadService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -15,25 +15,25 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class TrainerWorkloadListenerTest {
+class WorkloadListenerTest {
 
     @Mock
-    private TrainerWorkloadService trainerWorkloadService;
+    private WorkloadService workloadService;
 
     @Mock
     private ObjectMapper objectMapper;
 
     @InjectMocks
-    private TrainerWorkloadListener listener;
+    private WorkloadListener listener;
 
     @Test
     void receive_Success() throws Exception {
         String payload = "{\"username\":\"trainer.user\"}";
-        TrainerWorkloadRequest request = new TrainerWorkloadRequest();
-        when(objectMapper.readValue(eq(payload), eq(TrainerWorkloadRequest.class))).thenReturn(request);
+        WorkloadRequest request = new WorkloadRequest();
+        when(objectMapper.readValue(eq(payload), eq(WorkloadRequest.class))).thenReturn(request);
 
         listener.receive(payload);
 
-        verify(trainerWorkloadService).recordWorkload(request);
+        verify(workloadService).recordWorkload(request);
     }
 }

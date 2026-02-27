@@ -28,6 +28,11 @@ spring:
     user: admin
     password: admin
 
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/my_mongodb
+      auto-index-creation: true
+
 eureka:
   client:
     service-url:

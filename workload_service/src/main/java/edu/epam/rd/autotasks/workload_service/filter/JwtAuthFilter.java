@@ -24,12 +24,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
 
-    @Override
-    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
-        String uri = request.getRequestURI();
-        // Explicitly skip public endpoints
-        return uri.startsWith("/h2-console");
-    }
 
     @Override
     protected void doFilterInternal(
