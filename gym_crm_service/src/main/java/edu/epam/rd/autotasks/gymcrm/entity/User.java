@@ -19,7 +19,7 @@ import java.util.List;
 @Table(name = "users")
 public class User implements UserDetails {
 
-    private enum Role {USER, ADMIN}
+    public enum Role {USER, ADMIN}
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

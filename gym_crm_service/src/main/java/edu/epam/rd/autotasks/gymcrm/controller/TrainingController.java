@@ -24,4 +24,12 @@ public class TrainingController {
         trainingService.createTraining(trainingCreateDto);
         return ResponseEntity.status(201).build();
     }
+
+    // In TrainingController.java
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTraining(@PathVariable Long id) {
+        trainingService.deleteTraining(id);
+        return ResponseEntity.ok().build();
+    }
+
 }

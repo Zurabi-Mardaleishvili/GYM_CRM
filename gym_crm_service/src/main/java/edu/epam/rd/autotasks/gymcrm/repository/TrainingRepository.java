@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TrainingRepository extends JpaRepository<Training, Long> {
@@ -38,7 +39,6 @@ public interface TrainingRepository extends JpaRepository<Training, Long> {
             @Param("trainingTypeId") Long trainingTypeId);
 
 
-
     @Query("""
         SELECT new edu.epam.rd.autotasks.gymcrm.dto.training.TrainerTrainingListItemDto(
             tr.trainingName,
@@ -60,4 +60,16 @@ public interface TrainingRepository extends JpaRepository<Training, Long> {
             @Param("traineeName") String traineeName);
 
     List<Training> findAllByTraineeUserUsername(String username);
+
+    @Query("SELECT t FROM Training t " +
+            "JOIN t.trainee tr JOIN tr.user tu " +
+            "JOIN t.trainer r JOIN r.user ru " +
+            "WHERE tu.username = :traineeUsername " +
+            "AND ru.username = :trainerUsername " +
+            "AND t.trainingDate = :date " +
+            "ORDER BY t.id DESC")
+    List<Training> findAllByTraineeUsernameAndTrainerUsernameAndDate(
+            @Param("traineeUsername") String traineeUsername,
+            @Param("trainerUsername") String trainerUsername,
+            @Param("date") LocalDate date);
 }
