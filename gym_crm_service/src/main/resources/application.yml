@@ -5,9 +5,10 @@ spring:
   application:
     name: main-service
 
-
-  profiles:
-    active: dev
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
 
   jpa:
     hibernate:
@@ -19,9 +20,9 @@ spring:
         highlight_sql: true
 
   activemq:
-    broker-url: tcp://localhost:61616
-    user: admin
-    password: admin
+    broker-url: ${SPRING_ACTIVEMQ_BROKER_URL}
+    user: ${SPRING_ACTIVEMQ_USER}
+    password: ${SPRING_ACTIVEMQ_PASSWORD}
 
   mvc:
     servlet:
@@ -37,7 +38,7 @@ management:
     health:
       show-details: always
 
-  prometheus:
+  Prometheus:
     metrics:
       export:
         enabled: true
@@ -48,15 +49,15 @@ app:
       path: src/main/resources/seed.json
 
   auth:
-    max-attempts: 3
-    block-duration-ms: 300000 # 5 minutes
-    jwt-expiration: 36000000 # 10 hours
-    jwt-secret: SECURE_RANDOM_SUPER_DUPER_STRONG_SECRET_KEY
+    max-attempts: ${AUTH_MAX_ATTEMPTS}
+    block-duration-ms: ${AUTH_BLOCK_DURATION}
+    jwt-expiration: ${AUTH_JWT_EXPIRATION}
+    jwt-secret: ${AUTH_JWT_SECRET}
 
 eureka:
   client:
     service-url:
-      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+      defaultZone: ${EUREKA_URI}
     fetch-registry: true
     register-with-eureka: true
 

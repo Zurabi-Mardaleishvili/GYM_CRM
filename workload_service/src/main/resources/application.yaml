@@ -24,19 +24,19 @@ spring:
       path: /h2-console
 
   activemq:
-    broker-url: tcp://localhost:61616
-    user: admin
-    password: admin
+    broker-url: ${SPRING_ACTIVEMQ_BROKER_URL}
+    user: ${SPRING_ACTIVEMQ_USER}
+    password: ${SPRING_ACTIVEMQ_PASSWORD}
 
   data:
     mongodb:
-      uri: mongodb://localhost:27017/my_mongodb
+      uri: ${SPRING_DATA_MONGODB_URI}
       auto-index-creation: true
 
 eureka:
   client:
     service-url:
-      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+      defaultZone: ${EUREKA_URI}
     fetch-registry: true
     register-with-eureka: true
 
