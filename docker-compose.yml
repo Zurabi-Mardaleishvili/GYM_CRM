@@ -1,0 +1,111 @@
+services:
+  postgresql:
+    image: postgres:16
+    container_name: postgresql
+    environment:
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  mongodb:
+    image: mongo:6
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - backend
+
+
+  activemq:
+    image: rmohr/activemq
+    container_name: activemq
+    environment:
+      ACTIVEMQ_USER: ${SPRING_ACTIVEMQ_USER}
+      ACTIVEMQ_PASSWORD: ${SPRING_ACTIVEMQ_PASSWORD}
+    ports:
+      - "8161:8161"
+      - "61616:61616"
+    networks:
+      - backend
+
+  discovery-service:
+    build:
+      context: ./discovery_service
+      dockerfile: Dockerfile
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    environment:
+      EUREKA_CLIENT_REGISTER_WITH_EUREKA: "false"
+      EUREKA_CLIENT_FETCH_REGISTRY: "false"
+    networks:
+      - backend
+
+  main-service:
+    build:
+      context: ./gym_crm_service
+      dockerfile: Dockerfile
+    container_name: main-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+
+      SPRING_ACTIVEMQ_BROKER_URL: tcp://activemq:61616
+      SPRING_ACTIVEMQ_USER: ${SPRING_ACTIVEMQ_USER}
+      SPRING_ACTIVEMQ_PASSWORD: ${SPRING_ACTIVEMQ_PASSWORD}
+
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+
+      AUTH_MAX_ATTEMPTS: ${AUTH_MAX_ATTEMPTS}
+      AUTH_BLOCK_DURATION: ${AUTH_BLOCK_DURATION}
+      AUTH_JWT_EXPIRATION: ${AUTH_JWT_EXPIRATION}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET}
+    networks:
+      - backend
+    depends_on:
+      - postgresql
+      - activemq
+      - discovery-service
+
+  workload-service:
+    build:
+      context: ./workload_service
+      dockerfile: Dockerfile
+    container_name: workload-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/${MONGO_INITDB_DATABASE}
+
+      SPRING_ACTIVEMQ_BROKER_URL: tcp://activemq:61616
+      SPRING_ACTIVEMQ_USER: ${SPRING_ACTIVEMQ_USER}
+      SPRING_ACTIVEMQ_PASSWORD: ${SPRING_ACTIVEMQ_PASSWORD}
+
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+    networks:
+      - backend
+    depends_on:
+      - mongodb
+      - activemq
+      - discovery-service
+
+volumes:
+  postgresql_data:
+  mongodb_data:
+
+networks:
+  backend:
+    driver: bridge

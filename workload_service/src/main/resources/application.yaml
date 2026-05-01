@@ -1,0 +1,45 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: workload-service
+
+  datasource:
+    url: jdbc:h2:mem:workload_db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: name
+    password: password
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  activemq:
+    broker-url: ${SPRING_ACTIVEMQ_BROKER_URL}
+    user: ${SPRING_ACTIVEMQ_USER}
+    password: ${SPRING_ACTIVEMQ_PASSWORD}
+
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
+      auto-index-creation: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI}
+    fetch-registry: true
+    register-with-eureka: true
+
+app:
+  auth:
+    jwt-secret: SECURE_RANDOM_SUPER_DUPER_STRONG_SECRET_KEY
